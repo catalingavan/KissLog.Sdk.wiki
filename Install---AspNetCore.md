@@ -46,3 +46,27 @@ public class Startup
     }
 }
 ```
+
+3. Accessing **ILogger** from Controller and/or services
+```
+using Microsoft.AspNetCore.Mvc;
+using KissLog;
+
+namespace MyApplication.AspNetCore.Controllers
+{
+    public class HomeController : Controller
+    {
+        private readonly ILogger _logger;
+        public HomeController(ILogger logger)
+        {
+            _logger = logger;
+        }
+
+        public IActionResult Index()
+        {
+            _logger.Info("Hello World! from AspNet Core application");
+            return View();
+        }
+    }
+}
+```
