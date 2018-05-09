@@ -48,6 +48,8 @@ public class Startup
 ```
 
 3. Accessing **ILogger** from Controller and/or services
+> Because ILogger is registered using IoC, you can retrieve it using constructor injection in any class
+
 ```
 using Microsoft.AspNetCore.Mvc;
 using KissLog;
