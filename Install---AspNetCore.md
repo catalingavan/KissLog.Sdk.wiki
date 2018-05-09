@@ -1,3 +1,5 @@
+On the AspNetCore project (host)
+
 1. Install NuGet package **KissLog.AspNetCore**
 
 `PM> Install-Package KissLog.AspNetCore`
