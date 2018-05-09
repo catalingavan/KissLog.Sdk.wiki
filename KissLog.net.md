@@ -101,15 +101,11 @@ There are already some build-in `listeners` which allows you to save the log mes
 
 * **Text Files**
 ```
-KissLogConfiguration.Listeners.Add(
-    new KissLog.Listeners.LocalTextFileListener(/*..*/)
-);
+new LocalTextFileListener()
 ```
 * **KissLog.net** cloud or on-premisses
 ```
-KissLogConfiguration.Listeners.Add(
-    new KissLog.Apis.v1.Listeners.KissLogApiListener(/*..*/)
-);
+new KissLogApiListener()
 ```
 
 ### ILogListener
@@ -127,6 +123,44 @@ namespace KissLog
         LogListenerParser Parser { get; }
 
         void OnFlush(FlushLogArgs args);
+    }
+}
+```
+
+### Registering ILogListener
+> Listeners are registered using `KissLogConfiguration` container.
+
+> Listeners are automatically "notified" at the end of each Http Request, and they receive all the log messages captured for that request
+
+In **Global.asax** for AspNet Mvc / AspNet WebApi
+```
+public class MvcApplication : System.Web.HttpApplication
+{
+    protected void Application_Start()
+    {
+        // register listeners
+        KissLogConfiguration.Listeners.Add(new LocalTextFileListener());
+        KissLogConfiguration.Listeners.Add(new KissLogApiListener());
+    }
+}
+```
+
+In **Startup.cs** for AspNetCore
+```
+public class Startup
+{
+    public void Configure(IApplicationBuilder app, IHostingEnvironment env)
+    {
+        app.UseMvc(routes =>
+        {
+            routes.MapRoute(
+                name: "default",
+                template: "{controller=Home}/{action=Index}/{id?}");
+        });
+		
+        // register listeners
+        KissLogConfiguration.Listeners.Add(new LocalTextFileListener());
+        KissLogConfiguration.Listeners.Add(new KissLogApiListener());
     }
 }
 ```
