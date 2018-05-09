@@ -1,0 +1,65 @@
+On the AspNet WebApi project (host)
+
+1. Install NuGet package **KissLog.AspNet.WebApi**
+
+`PM> Install-Package KissLog.AspNet.WebApi`
+
+2. Update **Global.asax**
+
+```
+public class WebApiApplication : System.Web.HttpApplication
+{
+    protected void Application_Start()
+    {
+        // code removed for simplicity
+    }
+
+    // Register HttpModule
+    public static KissLog.AspNet.Web.KissLogHttpModule KissLogHttpModule = new KissLog.AspNet.Web.KissLogHttpModule();
+
+    public override void Init()
+    {
+        base.Init();
+
+        KissLogHttpModule.Init(this);
+    }
+}
+```
+
+3. Update **WebApiConfig.cs**
+```
+public static class WebApiConfig
+{
+    public static void Register(HttpConfiguration config)
+    {
+        // Add KissLog exception filter
+        GlobalConfiguration.Configuration.Filters.Add(new KissLog.AspNet.WebApi.KissLogWebApiExceptionFilterAttribute());
+
+        // Code removed for simplicity
+    }
+}
+```
+
+4. Accessing **ILogger** from Controller
+
+```
+using KissLog;
+
+namespace MyApplication.AspNetWebApi.Controllers
+{
+    public class ValuesController : ApiController
+    {
+        private readonly ILogger _logger;
+        public ValuesController()
+        {
+            _logger = KissLog.AspNet.Web.LoggerFactory.GetInstance();
+        }
+
+        public IEnumerable<string> Get()
+        {
+            _logger.Info("Hello World! from AspNet WebApi application");
+            return new string[] { "value1", "value2" };
+        }
+    }
+}
+```
