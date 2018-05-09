@@ -1,6 +1,6 @@
 ## KissLog.net
 
-KissLog goal is to create a lightweight, adaptive and straightforward solution to integrate logging and error handling in .NET applications.
+KissLog represents a lightweight, adaptive and straightforward solution to integrate logging and error handling in .NET applications.
 
 ### Install instructions
 * [AspNetCore](https://github.com/catalingavan/KissLog/wiki/Install-AspNet.WebApi)
