@@ -7,7 +7,7 @@ KissLog goal is to create a lightweight, adaptive and straightforward solution t
 * [AspNet Mvc](https://github.com/catalingavan/KissLog/wiki/Install-AspNet.Mvc)
 * [AspNet WebApi](https://github.com/catalingavan/KissLog/wiki/Install-AspNet.WebApi)
 
-### Usage
+### Basic usage
 
 ```
 public class MyService
