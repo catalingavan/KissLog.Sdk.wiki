@@ -6,7 +6,7 @@ KissLog captures all the information for a specific `HttpRequest`, regardless if
 
 You have the possibility to persist only _successful requests_, _unsuccessful requests_, or _all requests_.
 
-When [TODO: persisting the logs](https://github.com/catalingavan/KissLog-net/wiki), you will have access to the following information:
+When [persisting the logs](https://github.com/catalingavan/KissLog-net/wiki/Listeners), you will have access to the following information:
 
 | General | Request | Response | Log Messages |
 | :--- | :--- | :--- | :--- |
