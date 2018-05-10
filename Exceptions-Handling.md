@@ -1,4 +1,4 @@
-### Capturing Exceptions
+## Capturing Exceptions
 
 KissLog captures automatically all the unhandled exceptions for a web application.
 
@@ -10,7 +10,7 @@ By following the [Install instructions](https://github.com/catalingavan/KissLog-
 
 - AspNet WebApi <br>`KissLogHttpModule : IHttpModule` <br> `KissLogWebApiExceptionFilterAttribute : ExceptionFilterAttribute` 
 
-### Exception Details
+## Exception Details
 
 When an exception is logged, `ex.InnerException` and `ex.GetBaseException()` are automatically logged, recursively (infinite loop is handled).
 
