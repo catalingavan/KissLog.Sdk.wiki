@@ -3,6 +3,8 @@
   - [AspNetCore](https://github.com/catalingavan/KissLog-net/wiki/Install-AspNet.WebApi)
   - [AspNet.Mvc](https://github.com/catalingavan/KissLog-net/wiki/Install-AspNet.Mvc)
   - [AspNet.WebApi](https://github.com/catalingavan/KissLog-net/wiki/Install-AspNet.WebApi)
+- How It Works
+  - [Basic Usage](https://github.com/catalingavan/KissLog-net/wiki/Basic-Usage)
 - Components
   - [ILogger](https://github.com/catalingavan/KissLog-net/wiki#ilogger)
   - [ILogListener](https://github.com/catalingavan/KissLog-net/wiki#iloglistener)
