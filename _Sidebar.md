@@ -8,6 +8,7 @@
   - [Exceptions Handling](https://github.com/catalingavan/KissLog-net/wiki/Exceptions-Handling)
   - [Requests Tracking](https://github.com/catalingavan/KissLog-net/wiki/Requests-Tracking)
   - [Listeners](https://github.com/catalingavan/KissLog-net/wiki/Listeners)
+  - [Filtering Data](https://github.com/catalingavan/KissLog-net/wiki/Filtering-Data)
 - Components
   - [ILogger](https://github.com/catalingavan/KissLog-net/wiki/Components-:-ILogger)
   - [ILogListener](https://github.com/catalingavan/KissLog-net/wiki/Components-:-ILogListener)
