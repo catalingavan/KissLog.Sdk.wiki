@@ -4,7 +4,7 @@ Inconsistent application behaviour can be determined by observing all the reques
 
 KissLog captures all the information for a specific `HttpRequest`, regardless if it was successful or not.
 
-You have the possibility to persist only _successful requests_, or _unsuccessfully requests_, or _all requests_.
+You have the possibility to persist only _successful requests_, _unsuccessfully requests_, or _all requests_.
 
 When [TODO: persisting the logs](https://github.com/catalingavan/KissLog-net/wiki), you will have access to the following information:
 
