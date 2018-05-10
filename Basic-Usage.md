@@ -1,6 +1,6 @@
 ### Verbosity Levels
 
-KissLog `ILogger` exposes the most of the common logging levels used in an application.
+KissLog [ILogger](https://github.com/catalingavan/KissLog-net/wiki/Components-:-ILogger) exposes the most of the common logging levels used in an application.
 
 Verbosity levels have been inspired from [AspNetCore Logging Documentation](http://vibrantcode.com/AspNetDocsPreview/fundamentals/logging.html#logging-verbosity-levels)
 
