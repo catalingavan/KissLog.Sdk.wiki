@@ -4,7 +4,7 @@ You can create almost any logic you need. Here are some examples, from which you
 
 ### Logging only exceptions
 
-In this example, the ILogListener will not log the data if the request was successful.
+ILogListener will not log the data if the request was successful.
 
 ```
 KissLogConfiguration.Listeners.Add(new LocalTextFileListener
@@ -15,7 +15,7 @@ KissLogConfiguration.Listeners.Add(new LocalTextFileListener
 
 ### Ignoring the request based on Url
 
-In this example, the ILogListener will not log the data if the Request Url contains `/api/companies/`
+ILogListener will not log the data if the Request Url contains `/api/companies/`
 
 ```
 KissLogConfiguration.Listeners.Add(new LocalTextFileListener
@@ -28,7 +28,7 @@ KissLogConfiguration.Listeners.Add(new LocalTextFileListener
 ```
 ### Ignoring the request based on Response Content-Type
 
-In this example, if the Response Content-Type header contains `text/javascript` or `text/css`, the data won't be persisted.
+If the Response Content-Type header contains `text/javascript` or `text/css`, the data won't be persisted.
 
 ```
 KissLogConfiguration.Listeners.Add(new LocalTextFileListener
@@ -42,7 +42,7 @@ KissLogConfiguration.Listeners.Add(new LocalTextFileListener
 
 ### Obfuscating data
 
-In this example, if one of the request parameters contains the key `X-ApiSecret`, the value will be obfuscated.
+If one of the request parameters contains the key `X-ApiSecret`, the value will be obfuscated.
 
 ```
 var parser = new LogListenerParser();
