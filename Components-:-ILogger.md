@@ -30,7 +30,7 @@ logger.Debug("Hello world");
 
 Always create the `ILogger` instance using the specified Factory methods.
 
-> KissLog can be easily integrated using [IoC containers](/), and, in most of the situations, you won't need to create the ILogger instance manually.
+> KissLog can be easily integrated using [IoC containers](https://github.com/catalingavan/KissLog-net/wiki/IoC), and, in most of the situations, you won't need to create the ILogger instance manually.
 
 ## Multiple ILoggers
 
