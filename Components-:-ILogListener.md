@@ -32,3 +32,57 @@ new KissLogApiListener()
 ```
 
 You can [register the listeners](https://github.com/catalingavan/KissLog-net/wiki/Listeners#registering-listeners) by using `KissLogConfiguration.Listeners` container.
+
+## Custom ILogListener
+
+Here is a basic example of a ILogListener which saves the logs data in Database, as JSON serialized strings.
+
+```
+using MyApplication.EntityFramework;
+using KissLog;
+using Newtonsoft.Json;
+
+namespace MyApplication.AspNetCore.Listeners
+{
+    public class DatabaseLogListener : ILogListener
+    {
+        public int MinimumResponseHttpStatusCode { get; set; } = 0;
+        public LogLevel MinimumLogMessageLevel { get; set; } = LogLevel.Trace;
+        public LogListenerParser Parser { get; set; } = new LogListenerParser();
+
+        public void OnFlush(FlushLogArgs args)
+        {
+            // specific runtime condition to determine if we should log the request or not
+            if (Parser.ShouldLog(args.WebRequestProperties, this) == false)
+                return;
+
+            string webRequestJson = JsonConvert.SerializeObject(args.WebRequestProperties);
+            string logMessagesJson = JsonConvert.SerializeObject(args.MessagesGroups);
+
+            var requestLog = new RequestLog
+            {
+                WebRequestJson = webRequestJson,
+                LogMessagesJson = logMessagesJson
+            };
+
+            using (ServicesDbContext db = new ServicesDbContext())
+            {
+                db.RequestLogs.Add(requestLog);
+                db.SaveChanges();
+            }
+        }
+    }
+}
+```
+
+Registering the Listener
+
+```
+public class MvcApplication : System.Web.HttpApplication
+{
+    protected void Application_Start()
+    {
+        KissLogConfiguration.Listeners.Add(new DatabaseLogListener());
+    }
+}
+```
