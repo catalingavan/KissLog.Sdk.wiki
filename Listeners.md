@@ -78,4 +78,4 @@ public class MyService
 ```
 Each time Listeners are notified, the `ILogger` instance resets the Log messages captured.
 
-> For a Web application, we suggest you do not trigger the Listeners manually, as this will happen automatically at the end of request.
+> For a Web application, we suggest you do not trigger the Listeners manually.
