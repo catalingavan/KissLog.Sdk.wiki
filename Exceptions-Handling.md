@@ -24,7 +24,7 @@ A common example is when `EntityFramework` throws `DbEntityValidationException` 
 
 When you need to log more info about the captured exception, you can use `KissLogConfiguration.AppendExceptionDetails` callback.
 
-By modifying `AppendExceptionDetails` callback, you have access to the captured exception, and you can append additional information at the generated log message.
+By modifying `AppendExceptionDetails` callback, you have access to the exception, and you can append additional information at the generated log message.
 
 Example:
 
