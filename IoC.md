@@ -2,13 +2,13 @@
 
 KissLog supports easily integration with most of the IoC frameworks available.
 
-For `AspNetCore` applications, you don't have to do anything, because the `ILogger` is automatically registered.
-
 - [Ninject](https://github.com/catalingavan/KissLog-net/wiki/IoC-:-Ninject)
 
 - [Autofac](https://github.com/catalingavan/KissLog-net/wiki/IoC-:-Autofac)
 
 - [Unity](https://github.com/catalingavan/KissLog-net/wiki/IoC-:-Unity)
+
+For `AspNetCore` applications, you don't have to do anything, because the `ILogger` is automatically registered.
 
 After registering `ILogger` using IoC, you can simply retrieve it as a parameter.
 
