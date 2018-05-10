@@ -3,6 +3,10 @@
   - [AspNetCore](https://github.com/catalingavan/KissLog-net/wiki/Install-AspNetCore)
   - [AspNet.Mvc](https://github.com/catalingavan/KissLog-net/wiki/Install-AspNet.Mvc)
   - [AspNet.WebApi](https://github.com/catalingavan/KissLog-net/wiki/Install-AspNet.WebApi)
+- [IoC](https://github.com/catalingavan/KissLog-net/wiki/IoC)
+  - [Ninject](https://github.com/catalingavan/KissLog-net/wiki/IoC-:-Ninject)
+  - [Autofac](https://github.com/catalingavan/KissLog-net/wiki/IoC-:-Autofac)
+  - [Unity](https://github.com/catalingavan/KissLog-net/wiki/IoC-:-Unity)
 - How It Works
   - [Basic Usage](https://github.com/catalingavan/KissLog-net/wiki/Basic-Usage)
   - [Exceptions Handling](https://github.com/catalingavan/KissLog-net/wiki/Exceptions-Handling)
