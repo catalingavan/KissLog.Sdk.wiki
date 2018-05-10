@@ -1,6 +1,6 @@
 By extending the `LogListenerParser`, you can specify, for each ILogListener, what data to log - if any at all.
 
-You can create almost any logic you need. Here are some examples, from which you can adapt.
+You can create almost any logic you need. Here are some examples, from which you can start.
 
 ### Logging only exceptions
 
