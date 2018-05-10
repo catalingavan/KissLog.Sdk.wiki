@@ -13,6 +13,7 @@
   - [Requests Tracking](https://github.com/catalingavan/KissLog-net/wiki/Requests-Tracking)
   - [Listeners](https://github.com/catalingavan/KissLog-net/wiki/Listeners)
   - [Filtering Data](https://github.com/catalingavan/KissLog-net/wiki/Filtering-Data)
+- [Integrating in Legacy Applications](https://github.com/catalingavan/KissLog-net/wiki/Integrating-in-Legacy-Applications)
 - Components
   - [ILogger](https://github.com/catalingavan/KissLog-net/wiki/Components-:-ILogger)
   - [ILogListener](https://github.com/catalingavan/KissLog-net/wiki/Components-:-ILogListener)
