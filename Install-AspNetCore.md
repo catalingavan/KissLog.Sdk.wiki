@@ -37,6 +37,7 @@ public class Startup
 	app.UseSession();
 		
 	// register KissLog middleware
+	// make sure it is added after Session and StaticFiles
 	app.UseKissLogMiddleware();
 		
         app.UseMvc(routes =>
