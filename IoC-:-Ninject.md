@@ -1,4 +1,4 @@
-### Injecting ILogger using Ninject
+## Injecting ILogger using Ninject
 
 Update **NinjectWebCommon.cs**
 
