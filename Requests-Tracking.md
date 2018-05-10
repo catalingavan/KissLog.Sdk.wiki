@@ -10,4 +10,4 @@ When [persisting the logs](https://github.com/catalingavan/KissLog-net/wiki/List
 
 | General | Request | Response | Log Messages |
 | :--- | :--- | :--- | :--- |
-| UserAgent <br> HttpMethod <br> Uri <br> IP Address <br> MachineName <br> StartTime <br> EndTime <br>Duration | Headers <br> Cookies <br> QueryString <br> FormData <br> InputStream <br> ServerVariables <br> Claims | HttpStatusCode <br> Headers | _log messages_ <br> _Exceptions_ |
+| UserAgent <br> HttpMethod <br> Uri <br> IP Address <br> MachineName <br> StartTime <br> EndTime <br>Duration | Headers <br> Cookies <br> QueryString <br> FormData <br> InputStream <br> ServerVariables <br> Claims | HttpStatusCode <br> Headers | _Log messages_ <br> _Exceptions_ |
