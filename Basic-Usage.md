@@ -24,3 +24,35 @@ Each log method accepts different parameter values.
 | `System.Exception`  | `_logger.Error(ex);` <br><br> `ex.InnerException` and `ex.GetBaseException()` are automatically logged as well  |
 | `Args`  | `_logger.Info(new Args("String value", product, ex));` <br><br> Logs all the arguments in one message, applying for each parameter the specific formatter.  |
 
+### Usage Example
+
+```
+using KissLog;
+
+public class MyService
+{
+    private readonly ILogger _logger;
+    public MyService(ILogger logger)
+    {
+        _logger = logger;
+    }
+	
+    public Bar()
+    {
+        _logger.Info("Info message");
+		
+        _logger.Debug(new { EmailAddress = "user@example.com" });
+		
+        _logger.Warn(new Args("Product price is too high", 100.6m));
+		
+        try
+        {
+            // code
+        }
+        catch(Exception ex)
+        {
+            _logger.Error(ex);
+        }
+    }
+}
+```
