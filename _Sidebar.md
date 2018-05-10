@@ -12,3 +12,4 @@
 - Components
   - [ILogger](https://github.com/catalingavan/KissLog-net/wiki/Components-:-ILogger)
   - [ILogListener](https://github.com/catalingavan/KissLog-net/wiki/Components-:-ILogListener)
+  - [LogListenerParser](https://github.com/catalingavan/KissLog-net/wiki/Components-:-LogListenerParser)
