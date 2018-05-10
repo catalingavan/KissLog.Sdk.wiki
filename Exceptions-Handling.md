@@ -1,11 +1,13 @@
 ### Capturing Exceptions
 
-KissLog captures automatically all the unhandled exceptions for a web application, by using `.NET` specific hooks.
+KissLog captures automatically all the unhandled exceptions for a web application.
 
-By following the [Install instructions](https://github.com/catalingavan/KissLog-net/wiki/Install-AspNet.WebApi), these hooks are integrated in the application.
+All the captured exceptions are automatically logged.
 
-- AspNetCore: <br>`KissLogMiddleware` Middleware
+By following the [Install instructions](https://github.com/catalingavan/KissLog-net/wiki/Install-AspNet.WebApi), specific `.NET` hooks are integrated in the application:
 
-- AspNet Mvc: <br>`KissLogHttpModule` IHttpModule and `KissLogWebMvcExceptionFilterAttribute` HandleErrorAttribute
+- AspNetCore <br>`KissLogMiddleware`
 
-- AspNet WebApi: <br>`KissLogHttpModule` IHttpModule and `KissLogWebApiExceptionFilterAttribute` ExceptionFilterAttribute
+- AspNet Mvc <br>`KissLogHttpModule : IHttpModule` <br> `KissLogWebMvcExceptionFilterAttribute : HandleErrorAttribute`
+
+- AspNet WebApi <br>`KissLogHttpModule : IHttpModule` <br> `KissLogWebApiExceptionFilterAttribute : ExceptionFilterAttribute` 
