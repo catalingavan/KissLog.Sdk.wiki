@@ -68,13 +68,6 @@ If you are using IoC framework, this should happen at composition root.
 
 Everything else will stay the same, because in the application, you are still using `IMyLogger` interface. Nothing has changed.
 
-You can use all the KissLog features like normal.
-
-- [Exceptions Handling](https://github.com/catalingavan/KissLog-net/wiki/Exceptions-Handling)
-- [Requests Tracking](https://github.com/catalingavan/KissLog-net/wiki/Requests-Tracking)
-- [Listeners](https://github.com/catalingavan/KissLog-net/wiki/Listeners)
-- [Filtering Data](https://github.com/catalingavan/KissLog-net/wiki/Filtering-Data)
-
 ```
 namespace MyApplication.Services
 {
@@ -122,3 +115,10 @@ namespace MyApplication.AspNetMvc.Controllers
     }
 }
 ```
+
+You can use all the KissLog features like normal.
+
+- [Exceptions Handling](https://github.com/catalingavan/KissLog-net/wiki/Exceptions-Handling)
+- [Requests Tracking](https://github.com/catalingavan/KissLog-net/wiki/Requests-Tracking)
+- [Listeners](https://github.com/catalingavan/KissLog-net/wiki/Listeners)
+- [Filtering Data](https://github.com/catalingavan/KissLog-net/wiki/Filtering-Data)
