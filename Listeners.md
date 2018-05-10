@@ -2,7 +2,7 @@
 
 At the end of each `HttpRequest`, KissLog notifies all listeners to persist the data - this happens automatically.
 
-A [TODO:Listener](/) represents a class which persists the log messages to a storage location (Text File, Database, Cloud etc).
+A [Listener](https://github.com/catalingavan/KissLog-net/wiki/Components-:-ILogListener) represents a class which persists the log messages to a storage location (Text File, Database, Cloud etc).
 
 Each Listener, in particular, can be configured, at runtime, to:
 - filter the requests based on the `Response.HttpStatusCode`
