@@ -1,3 +1,5 @@
+# What is KissLog.net?
+
 KissLog represents a lightweight, adaptive and straightforward solution to integrate logging and error handling in .NET applications.
 
 Besides logging messages, KissLog automatically captures all the unhandled exceptions triggered by an application.
