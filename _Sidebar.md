@@ -7,6 +7,7 @@
   - [Basic Usage](https://github.com/catalingavan/KissLog-net/wiki/Basic-Usage)
   - [Exceptions Handling](https://github.com/catalingavan/KissLog-net/wiki/Exceptions-Handling)
   - [Requests Tracking](https://github.com/catalingavan/KissLog-net/wiki/Requests-Tracking)
+  - [Listeners](https://github.com/catalingavan/KissLog-net/wiki/Listeners)
 - Components
   - [ILogger](https://github.com/catalingavan/KissLog-net/wiki#ilogger)
   - [ILogListener](https://github.com/catalingavan/KissLog-net/wiki#iloglistener)
