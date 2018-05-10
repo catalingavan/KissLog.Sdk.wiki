@@ -9,5 +9,5 @@
   - [Requests Tracking](https://github.com/catalingavan/KissLog-net/wiki/Requests-Tracking)
   - [Listeners](https://github.com/catalingavan/KissLog-net/wiki/Listeners)
 - Components
-  - [ILogger](https://github.com/catalingavan/KissLog-net/wiki#ilogger)
+  - [ILogger](https://github.com/catalingavan/KissLog-net/wiki/Components-:-ILogger)
   - [ILogListener](https://github.com/catalingavan/KissLog-net/wiki#iloglistener)
