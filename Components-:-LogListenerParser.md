@@ -9,88 +9,19 @@ By default, LogListenerParser:
 - ignores `text/javascript` and `text/css` Content-Type
 - obfuscates `Password` keys (if any were found)
 
-
-## Examples
-
-- Persisting only exceptions
-
-In this example, the ILogListener will not log the data if the request was successful.
+A LogListenerParser is assigned to an ILogListener, trough `Parser` property.
 
 ```
-KissLogConfiguration.Listeners.Add(new LocalTextFileListener
+public class MvcApplication : System.Web.HttpApplication
 {
-    MinimumResponseHttpStatusCode = 400
-});
-```
-
-- Ignoring the request based on Url
-
-In this example, the ILogListener will not log the data if the Request Url contains `/swagger/` or `browserLink`
-
-```
-KissLogConfiguration.Listeners.Add(new LocalTextFileListener
-{
-    Parser = new LogListenerParser
+    protected void Application_Start()
     {
-        UrlsToIgnore = new List<string> { "/swagger/", "browserLink" }
-    },
-});
-```
-
-- Ignoring the request based on Response Content-Type
-
-In this example, if the Response Content-Type header contains `text/javascript` or `text/css`, the data won't be persisted.
-
-```
-KissLogConfiguration.Listeners.Add(new LocalTextFileListener
-{
-    Parser = new LogListenerParser
-    {
-        ContentTypesToIgnore = new List<string> { "text/javascript", "text/css" }
-    },
-});
-```
-
-- Creating a custom LogListenerParser
-
-In this example, if the request Url contains `/swagger/`, and is not an exception, the data won't be persisted.
-
-```
-namespace MyApplication.AspNetCore.Listeners
-{
-    public class CustomListenerParser : LogListenerParser
-    {
-        public override bool ShouldLog(WebRequestProperties webRequestProperties, ILogListener logListener)
+        KissLogConfiguration.Listeners.Add(new LocalTextFileListener
         {
-            if (webRequestProperties.Url.PathAndQuery.ToLowerInvariant().StartsWith("/swagger/"))
-            {
-                if ((int) webRequestProperties.Response.HttpStatusCode < 400)
-                    return false;
-            }
-
-            return base.ShouldLog(webRequestProperties, logListener);
-        }
+            Parser = new LogListenerParser()
+        });
     }
 }
 ```
 
-```
-KissLogConfiguration.Listeners.Add(new LocalTextFileListener
-{
-    Parser = new CustomListenerParser(),
-});
-```
-
-- Obfuscating specific parameters
-
-In this example, if one of the request parameters contains the key `X-ApiSecret`, the value will be obfuscated.
-
-```
-var parser = new LogListenerParser();
-parser.KeysToObfuscate.Add("X-ApiSecret");
-
-KissLogConfiguration.Listeners.Add(new LocalTextFileListener
-{
-    Parser = parser
-});
-```
+You can find [some examples](https://github.com/catalingavan/KissLog-net/wiki/Filtering-Data) of how you can extend the default functionality.
