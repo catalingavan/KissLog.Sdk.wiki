@@ -26,7 +26,7 @@ Each log method accepts different parameter values.
 
 ### Usage Example
 
-```
+```csharp
 using KissLog;
 
 public class MyService
