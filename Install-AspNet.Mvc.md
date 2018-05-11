@@ -6,7 +6,7 @@ On the AspNetMvc project (host)
 
 2. Update **Global.asax**
 
-```
+```csharp
 public class MvcApplication : System.Web.HttpApplication
 {
     protected void Application_Start()
@@ -31,7 +31,7 @@ public class MvcApplication : System.Web.HttpApplication
 
 3. Accessing **ILogger** from Controller
 
-```
+```csharp
 using KissLog;
 using System.Web.Mvc;
 
