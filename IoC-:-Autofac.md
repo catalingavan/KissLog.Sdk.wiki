@@ -1,6 +1,6 @@
 ## Injecting ILogger using Autofac
 
-```
+```csharp
 using Autofac;
 using Autofac.Integration.Mvc;
 
