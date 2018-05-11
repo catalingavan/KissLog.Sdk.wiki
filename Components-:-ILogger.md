@@ -8,21 +8,24 @@ All the log messages captured for a particular request, are stored under this in
 To access the instance of the ILogger, you use any of the following Factory methods, depending on what framework the application is built.
 
 - AspNet Core
-```
+
+```csharp
 ILogger logger = KissLog.AspNetCore.LoggerFactory.GetInstance(httpContextAccessor);
 
 logger.Debug("Hello world");
 ```
 
 - AspNet Mvc / AspNet WebApi
-```
+
+```csharp
 ILogger logger = KissLog.AspNet.Web.LoggerFactory.GetInstance();
 
 logger.Debug("Hello world");
 ```
 
 - Windows Services / Console applications
-```
+
+```csharp
 ILogger logger = KissLog.WindowsApplication.LoggerFactory.CreateLogger();
 
 logger.Debug("Hello world");
@@ -40,7 +43,7 @@ Requesting multiple times the ILogger using the Factory methods, will always ret
 
 You can create multiple ILogger instances, by specifying different `categoryName` arguments for Factory methods.
 
-```
+```csharp
 ILogger logger = LoggerFactory.GetInstance("Authentication");
 logger.Debug("authentication specific messages");
 
