@@ -2,7 +2,7 @@
 
 Unity Configuration
 
-```
+```csharp
 namespace MyApplication
 {
     public class IoC
@@ -24,7 +24,7 @@ namespace MyApplication
 
 **Global.asax**
 
-```
+```csharp
 public class MvcApplication : HttpApplication
 {
     protected void Application_Start()
