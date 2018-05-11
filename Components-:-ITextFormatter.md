@@ -1,6 +1,6 @@
 ## ITextFormatter
 
-ITextFormatter is an interface used by `LocalTextFileListener`, to format the log messages output.
+ITextFormatter is an interface used by [LocalTextFileListener](https://github.com/catalingavan/KissLog-net/wiki/Listeners-:-LocalTextFileListener), to format the log messages output.
 
 ```csharp
 namespace KissLog
