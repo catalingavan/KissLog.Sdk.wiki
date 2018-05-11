@@ -28,7 +28,7 @@ By modifying `AppendExceptionDetails` callback, you have access to the exception
 
 Example:
 
-```
+```csharp
 KissLogConfiguration.AppendExceptionDetails = (Exception ex) =>
 {
     if (ex is DbEntityValidationException dbException)
