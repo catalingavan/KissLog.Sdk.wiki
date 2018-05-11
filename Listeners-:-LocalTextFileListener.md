@@ -4,6 +4,8 @@
 
 To use it, you'll have to provide an [ITextFormatter](https://github.com/catalingavan/KissLog-net/wiki/Components-:-ITextFormatter) instance, and specify the `logs` directory path.
 
+Like any other Listener, you have the flexibility to [filter what data](https://github.com/catalingavan/KissLog-net/wiki/Filtering-Data) gets persisted.
+
 ```csharp
 public class MvcApplication : System.Web.HttpApplication
 {
