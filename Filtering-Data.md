@@ -6,7 +6,7 @@ You can create almost any logic you need. Here are some examples, from which you
 
 ILogListener will not log the data if the request was successful.
 
-```
+```csharp
 KissLogConfiguration.Listeners.Add(new LocalTextFileListener
 {
     MinimumResponseHttpStatusCode = 400
@@ -17,7 +17,7 @@ KissLogConfiguration.Listeners.Add(new LocalTextFileListener
 
 ILogListener will not log the data if the Request Url contains `/api/companies/`
 
-```
+```csharp
 KissLogConfiguration.Listeners.Add(new LocalTextFileListener
 {
     Parser = new LogListenerParser
@@ -30,7 +30,7 @@ KissLogConfiguration.Listeners.Add(new LocalTextFileListener
 
 If the Response Content-Type header contains `text/javascript` or `text/css`, the data won't be persisted.
 
-```
+```csharp
 KissLogConfiguration.Listeners.Add(new LocalTextFileListener
 {
     Parser = new LogListenerParser
@@ -44,7 +44,7 @@ KissLogConfiguration.Listeners.Add(new LocalTextFileListener
 
 If one of the request parameters contains the key `X-ApiSecret`, the value will be obfuscated.
 
-```
+```csharp
 var parser = new LogListenerParser();
 parser.KeysToObfuscate.Add("X-ApiSecret");
 
@@ -58,7 +58,7 @@ KissLogConfiguration.Listeners.Add(new LocalTextFileListener
 
 In this example, if the request Url contains `/api/companies/`, and is not an exception, the data won't be persisted.
 
-```
+```csharp
 namespace MyApplication.AspNetCore.Listeners
 {
     public class CustomListenerParser : LogListenerParser
@@ -77,7 +77,7 @@ namespace MyApplication.AspNetCore.Listeners
 }
 ```
 
-```
+```csharp
 KissLogConfiguration.Listeners.Add(new LocalTextFileListener
 {
     Parser = new CustomListenerParser(),
