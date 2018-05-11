@@ -56,6 +56,8 @@ In Windows Services / Console Applications, where there is no `HttpRequest`, the
 
 If you want to trigger the Listeners manually, you can use the following method:
 
+`Logger.NotifyListeners(logger);`
+
 ```
 using KissLog;
 
@@ -72,7 +74,7 @@ public class MyService
         _logger.Info("Info message");
 	
         // notifies the Listeners
-        Logger.NotifyListeners(logger);
+        Logger.NotifyListeners(_logger);
     }
 }
 ```
