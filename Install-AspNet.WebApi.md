@@ -6,7 +6,7 @@ On the AspNet WebApi project (host)
 
 2. Update **Global.asax**
 
-```
+```csharp
 public class WebApiApplication : System.Web.HttpApplication
 {
     protected void Application_Start()
@@ -27,7 +27,8 @@ public class WebApiApplication : System.Web.HttpApplication
 ```
 
 3. Update **WebApiConfig.cs**
-```
+
+```csharp
 public static class WebApiConfig
 {
     public static void Register(HttpConfiguration config)
@@ -42,7 +43,7 @@ public static class WebApiConfig
 
 4. Accessing **ILogger** from Controller
 
-```
+```csharp
 using KissLog;
 
 namespace MyApplication.AspNetWebApi.Controllers
