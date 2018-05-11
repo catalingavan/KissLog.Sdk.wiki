@@ -1,23 +1,10 @@
-# What is KissLog.net?
+# KissLog.Net Wiki
 
-KissLog represents a lightweight, adaptive and straightforward solution to integrate logging and error handling in .NET applications.
+This Wiki contains information and examples of how to use KissLog logging framework.
 
-Some of the main features of KissLog are:
+<br>
 
-:small_blue_diamond: It is lightweight. The only required dependency is `Newtonsoft.Json`
-
-:small_blue_diamond: It is easy to install and configure, even for existing - legacy applications.
-
-:small_blue_diamond: Automatically captures all the unhandled exceptions.
-
-:small_blue_diamond: Tracks all the requests made by an application - successful or unsuccessful.
-
-:small_blue_diamond: You have full control over data.
-
-:small_blue_diamond: Provides ready-to-use [KissLog.net](https://kisslog.net) cloud or on-premises integration.
-
-
-Basic Usage
+**Basic Usage**
 
 | Level  | Usage |
 | :--- | :--- |
