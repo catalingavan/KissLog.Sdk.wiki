@@ -4,7 +4,7 @@ Lets assume the following scenario:
 
 In the current application, there already exists an `IMyLogger` interface used to log messages.
 
-```
+```csharp
 namespace MyApplication.Core.Logging
 {
     public interface IMyLogger
@@ -28,7 +28,7 @@ The Adapter acts as `IMyLogger` interface, because it implements it.
 
 But, the actual implementation is _redirected_ to `KissLog.ILogger` instance.
 
-```
+```csharp
 using MyApplication.Core.Logging;
 using KissLog;
 
@@ -68,7 +68,7 @@ If you are using IoC framework, this should happen at composition root.
 
 Everything else will stay the same, because in the application, you are still using `IMyLogger` interface. Nothing has changed.
 
-```
+```csharp
 namespace MyApplication.Services
 {
     public class MyService
@@ -88,7 +88,7 @@ namespace MyApplication.Services
 }
 ```
 
-```
+```csharp
 using MyApplication.Core.Logging;
 using MyApplication.Services;
 using System.Web.Mvc;
