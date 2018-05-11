@@ -17,4 +17,5 @@
 - Components
   - [ILogger](https://github.com/catalingavan/KissLog-net/wiki/Components-:-ILogger)
   - [ILogListener](https://github.com/catalingavan/KissLog-net/wiki/Components-:-ILogListener)
+    - [KissLogApiListener](https://github.com/catalingavan/KissLog-net/wiki/Listeners-:-KissLogApiListener)
   - [LogListenerParser](https://github.com/catalingavan/KissLog-net/wiki/Components-:-LogListenerParser)
