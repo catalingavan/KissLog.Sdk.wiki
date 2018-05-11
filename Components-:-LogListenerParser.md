@@ -11,7 +11,7 @@ By default, LogListenerParser:
 
 A LogListenerParser is assigned to an ILogListener, trough `Parser` property.
 
-```
+```csharp
 public class MvcApplication : System.Web.HttpApplication
 {
     protected void Application_Start()
