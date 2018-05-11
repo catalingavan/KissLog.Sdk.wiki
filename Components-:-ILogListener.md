@@ -22,17 +22,9 @@ namespace KissLog
 
 KissLog comes with build-in listeners, which allows you to persist the log messages to:
 
-* **Text Files**
+* **Local Text Files**, using [LocalTextFileListener](https://github.com/catalingavan/KissLog-net/wiki/Listeners-:-LocalTextFileListener)
 
-```csharp
-new LocalTextFileListener()
-```
-
-* **[KissLog.net](https://kisslog.net)** cloud or on-premisses
-
-```csharp
-new KissLogApiListener()
-```
+* **[KissLog.net](https://kisslog.net)** cloud or on-premisses application, using [KissLogApiListener](https://github.com/catalingavan/KissLog-net/wiki/Listeners-:-KissLogApiListener)
 
 You can [register the listeners](https://github.com/catalingavan/KissLog-net/wiki/Listeners#registering-listeners) by using `KissLogConfiguration.Listeners` container.
 
