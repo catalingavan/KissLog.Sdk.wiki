@@ -2,7 +2,7 @@
 
 Update **NinjectWebCommon.cs**
 
-```
+```csharp
 using KissLog;
 
 namespace MyApplication.App_Start
