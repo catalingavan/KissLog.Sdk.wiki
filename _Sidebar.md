@@ -18,4 +18,6 @@
   - [ILogger](https://github.com/catalingavan/KissLog-net/wiki/Components-:-ILogger)
   - [ILogListener](https://github.com/catalingavan/KissLog-net/wiki/Components-:-ILogListener)
     - [KissLogApiListener](https://github.com/catalingavan/KissLog-net/wiki/Listeners-:-KissLogApiListener)
+    - [LocalTextFileListener](https://github.com/catalingavan/KissLog-net/wiki/Listeners-:-LocalTextFileListener)
   - [LogListenerParser](https://github.com/catalingavan/KissLog-net/wiki/Components-:-LogListenerParser)
+  - [ITextFormatter](https://github.com/catalingavan/KissLog-net/wiki/Components-:-ITextFormatter)
