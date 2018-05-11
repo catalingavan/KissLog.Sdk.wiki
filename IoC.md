@@ -12,7 +12,7 @@ For `AspNetCore` applications, you don't have to do anything, because the `ILogg
 
 After registering `ILogger` using IoC, you can simply retrieve it as a parameter.
 
-```
+```csharp
 using KissLog;
 using System.Web.Mvc;
 
@@ -42,7 +42,7 @@ If you don't have an IoC framework installed, you can use the "Poor Man's Inject
 
 Please note that we get the `ILogger` instance from `Controller`, and pass it to the services as Constructor Injection.
 
-```
+```csharp
 using KissLog;
 
 public class MyService
@@ -60,7 +60,7 @@ public class MyService
 }
 ```
 
-```
+```csharp
 using KissLog;
 using System.Web.Mvc;
 
