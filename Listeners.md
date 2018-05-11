@@ -17,7 +17,8 @@ An application can have any number of `Listeners` configured.
 Listeners are registered using `KissLogConfiguration.Listeners` container.
 
 In **Global.asax** for AspNet Mvc / AspNet WebApi
-```
+
+```csharp
 public class MvcApplication : System.Web.HttpApplication
 {
     protected void Application_Start()
@@ -30,7 +31,8 @@ public class MvcApplication : System.Web.HttpApplication
 ```
 
 In **Startup.cs** for AspNetCore
-```
+
+```csharp
 public class Startup
 {
     public void Configure(IApplicationBuilder app, IHostingEnvironment env)
@@ -48,6 +50,7 @@ public class Startup
     }
 }
 ```
+
 ### Notifying Listeners Manually
 
 By default, Listeners are triggered automatically at the end of `HttpRequest`. This helps improving performance, by avoiding multiple IO / Database / REST operations.
@@ -58,7 +61,7 @@ If you want to trigger the Listeners manually, you can use the following method:
 
 `Logger.NotifyListeners(logger);`
 
-```
+```csharp
 using KissLog;
 
 public class MyService
@@ -78,6 +81,7 @@ public class MyService
     }
 }
 ```
+
 Each time Listeners are notified, the `ILogger` instance resets the Log messages captured.
 
 > For a Web application, we suggest you do not trigger the Listeners manually.
