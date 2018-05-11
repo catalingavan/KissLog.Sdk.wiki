@@ -4,7 +4,7 @@ ILogListener is the component which allows you to create any persisting implemen
 
 By implementing this interface, you can write any custom storage method.
 
-```
+```csharp
 namespace KissLog
 {
     public interface ILogListener
@@ -23,11 +23,14 @@ namespace KissLog
 KissLog comes with build-in listeners, which allows you to persist the log messages to:
 
 * **Text Files**
-```
+
+```csharp
 new LocalTextFileListener()
 ```
+
 * **[KissLog.net](https://kisslog.net)** cloud or on-premisses
-```
+
+```csharp
 new KissLogApiListener()
 ```
 
@@ -35,9 +38,9 @@ You can [register the listeners](https://github.com/catalingavan/KissLog-net/wik
 
 ## Custom ILogListener
 
-Here is a basic example of a ILogListener which saves the logs data in Database, as JSON serialized strings.
+A basic example of an ILogListener which saves the logs data in Database, as JSON serialized strings.
 
-```
+```csharp
 using MyApplication.EntityFramework;
 using KissLog;
 using Newtonsoft.Json;
@@ -77,7 +80,7 @@ namespace MyApplication.AspNetCore.Listeners
 
 Registering the Listener
 
-```
+```csharp
 public class MvcApplication : System.Web.HttpApplication
 {
     protected void Application_Start()
