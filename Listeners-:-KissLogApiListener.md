@@ -27,4 +27,4 @@ You get the `ApplicationId` identifier from [KissLog.net](https://kisslog.net) a
 
 ![ApplicationId](https://preview.ibb.co/iLoiWJ/2.png)
 
-`KissLog.Environment` is optional, and, if defined, it should match one of the Environments defined for the organization.
+`KissLog.Environment` is optional (can be `null`), and, if specified, it should match one of the Environments defined for the organization.
