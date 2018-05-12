@@ -1,3 +1,15 @@
+There can be any number of Log targets defined for an application.
+
+KissLog comes with two built-in log targets:
+
+- [LocalTextFileListener](https://github.com/catalingavan/KissLog-net/wiki/Listeners-:-LocalTextFileListener), used to save log messages to Text files
+
+![Text Log output](https://preview.ibb.co/nw9cad/3.png)
+
+- [KissLogApiListener](https://github.com/catalingavan/KissLog-net/wiki/Listeners-:-KissLogApiListener), used to save log messages to Cloud
+
+![Cloud output](https://preview.ibb.co/b7Styy/frame_2.png)
+
 ### Notifying Listeners
 
 At the end of each `HttpRequest`, KissLog notifies all listeners to persist the data - this happens automatically.
