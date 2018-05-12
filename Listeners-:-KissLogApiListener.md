@@ -2,6 +2,8 @@
 
 `KissLogApiListener` is the built-in listener for KissLog, which saves the log messages to [KissLog.net](https://kisslog.net) cloud or on-premises application.
 
+![Cloud output](https://preview.ibb.co/b7Styy/frame_2.png)
+
 To use this listener, you need to provide the `ApplicationId` and `Environment` identifiers for the application.
 
 The log messages are sent asynchronously using REST apis.
@@ -23,7 +25,7 @@ public class MvcApplication : System.Web.HttpApplication
 }
 ```
 
-You get the `ApplicationId` identifier from [KissLog.net](https://kisslog.net) application details page.
+You find the `ApplicationId` identifier from [KissLog.net](https://kisslog.net) application details page.
 
 ![ApplicationId](https://preview.ibb.co/iLoiWJ/2.png)
 
