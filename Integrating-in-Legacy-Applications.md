@@ -1,3 +1,5 @@
+[Home](https://github.com/catalingavan/KissLog-net/wiki/Home) \ **Legacy Applications**
+
 You can integrate KissLog in existing Applications, which contains legacy code - without breaking existing functionality.
 
 Lets assume the following scenario:
