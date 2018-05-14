@@ -77,3 +77,5 @@ namespace MyApplication.AspNetCore.Controllers
     }
 }
 ```
+
+That's all. For next step, [add a log listener](https://github.com/catalingavan/KissLog-net/wiki/Listeners).
