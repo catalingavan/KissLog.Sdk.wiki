@@ -1,3 +1,5 @@
+[Home](https://github.com/catalingavan/KissLog-net/wiki/Home) \ How it Works \ **Requests Tracking**
+
 Logging only Exceptions is not always a complete solution.
 
 Inconsistent application behaviour can be determined by observing all the requests, in general.
