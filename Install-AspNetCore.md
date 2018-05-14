@@ -1,3 +1,5 @@
+[Home](https://github.com/catalingavan/KissLog-net/wiki/Home) \ [Install Instructions](https://github.com/catalingavan/KissLog-net/wiki/Install-Instructions) \ **AspNetCore**
+
 On the AspNetCore project (host)
 
 1. Install NuGet package **KissLog.AspNetCore**
