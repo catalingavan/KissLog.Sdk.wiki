@@ -1,3 +1,5 @@
+[Home](https://github.com/catalingavan/KissLog-net/wiki/Home) \ Components \ **LocalTextFileListener**
+
 ## LocalTextFileListener
 
 `LocalTextFileListener` is the built-in listener which saves the log messages to local text files.
