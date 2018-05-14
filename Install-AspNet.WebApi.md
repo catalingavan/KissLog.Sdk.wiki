@@ -1,3 +1,5 @@
+[Home](https://github.com/catalingavan/KissLog-net/wiki/Home) \ [Install Instructions](https://github.com/catalingavan/KissLog-net/wiki/Install-Instructions) \ **AspNet WebApi**
+
 On the AspNet WebApi project (host)
 
 1. Install NuGet package **KissLog.AspNet.WebApi**
