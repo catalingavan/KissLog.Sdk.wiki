@@ -1,3 +1,5 @@
+[Home](https://github.com/catalingavan/KissLog-net/wiki/Home)
+
 # KissLog.Net Wiki
 
 This Wiki contains information and examples of how to use KissLog logging framework.
