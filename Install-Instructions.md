@@ -1,4 +1,4 @@
-**Install Instructions**
+[Home](https://github.com/catalingavan/KissLog-net/wiki/Home) \ **Install Instructions**
 
 ### For root / host projects
 
