@@ -1,3 +1,5 @@
+[Home](https://github.com/catalingavan/KissLog-net/wiki/Home) \ Components \ **ITextFormatter**
+
 ## ITextFormatter
 
 ITextFormatter is an interface used by [LocalTextFileListener](https://github.com/catalingavan/KissLog-net/wiki/Listeners-:-LocalTextFileListener), to format the log messages output.
