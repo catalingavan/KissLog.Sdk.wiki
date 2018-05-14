@@ -1,3 +1,5 @@
+[Home](https://github.com/catalingavan/KissLog-net/wiki/Home) \ [IoC](https://github.com/catalingavan/KissLog-net/wiki/IoC) \ **Ninject**
+
 ## Injecting ILogger using Ninject
 
 Update **NinjectWebCommon.cs**
