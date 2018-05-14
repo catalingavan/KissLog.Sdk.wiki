@@ -1,3 +1,5 @@
+[Home](https://github.com/catalingavan/KissLog-net/wiki/Home) \ Components \ **ILogListener**
+
 ## ILogListener
 
 ILogListener is the component which allows you to create any persisting implementation for the log messages.
