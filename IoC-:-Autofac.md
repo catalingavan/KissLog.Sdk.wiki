@@ -1,3 +1,5 @@
+[Home](https://github.com/catalingavan/KissLog-net/wiki/Home) \ [IoC](https://github.com/catalingavan/KissLog-net/wiki/IoC) \ **Autofac**
+
 ## Injecting ILogger using Autofac
 
 ```csharp
