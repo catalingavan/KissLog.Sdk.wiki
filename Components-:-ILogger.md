@@ -1,3 +1,5 @@
+[Home](https://github.com/catalingavan/KissLog-net/wiki/Home) \ Components \ **ILogger**
+
 ## ILogger
 
 ILogger is the principal component used to store log messages, including exceptions.
