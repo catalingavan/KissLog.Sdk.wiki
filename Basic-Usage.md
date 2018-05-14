@@ -1,3 +1,5 @@
+[Home](https://github.com/catalingavan/KissLog-net/wiki/Home) \ How it Works \ **Basic Usage**
+
 ### Verbosity Levels
 
 KissLog [ILogger](https://github.com/catalingavan/KissLog-net/wiki/Components-:-ILogger) exposes the most of the common logging levels used in an application.
