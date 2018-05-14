@@ -1,3 +1,5 @@
+[Home](https://github.com/catalingavan/KissLog-net/wiki/Home) \ How it Works \ **Exceptions Handling**
+
 ## Capturing Exceptions
 
 KissLog captures automatically all the unhandled exceptions for a web application.
