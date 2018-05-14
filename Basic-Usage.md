@@ -73,3 +73,10 @@ public class MyService
     }
 }
 ```
+
+#### Related topics
+
+- [Exceptions Handling](https://github.com/catalingavan/KissLog-net/wiki/Exceptions-Handling)
+- [Log targets](https://github.com/catalingavan/KissLog-net/wiki/Listeners)
+- [Requests Tracking](https://github.com/catalingavan/KissLog-net/wiki/Requests-Tracking)
+- [Filtering Data](https://github.com/catalingavan/KissLog-net/wiki/Filtering-Data)
