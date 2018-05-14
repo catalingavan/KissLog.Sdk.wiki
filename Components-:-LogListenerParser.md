@@ -1,3 +1,5 @@
+[Home](https://github.com/catalingavan/KissLog-net/wiki/Home) \ Components \ **LogListenerParser**
+
 ## LogListenerParser
 
 LogListenerParser is the component integrated in [ILogListener](https://github.com/catalingavan/KissLog-net/wiki/Components-:-ILogListener), which allows you to filter, obfuscate, remove or modify the data before it gets persisted.
