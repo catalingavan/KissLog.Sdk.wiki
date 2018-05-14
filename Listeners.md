@@ -1,3 +1,5 @@
+[Home](https://github.com/catalingavan/KissLog-net/wiki/Home) \ How it Works \ **Listeners**
+
 There can be any number of Log targets defined for an application.
 
 KissLog comes with two built-in log targets:
