@@ -1,4 +1,4 @@
-[Home](https://github.com/catalingavan/KissLog-net/wiki/Home)
+**Home**
 
 # KissLog.Net Wiki
 
