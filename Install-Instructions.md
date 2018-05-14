@@ -1,3 +1,5 @@
+[Install Instructions](https://github.com/catalingavan/KissLog-net/wiki/Install-Instructions)
+
 ### For root / host projects
 
 To integrate KissLog, follow the installation steps specific with the used framework.
