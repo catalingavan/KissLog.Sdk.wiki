@@ -1,5 +1,7 @@
 [Home](https://github.com/catalingavan/KissLog-net/wiki/Home) \ How it Works \ **Listeners**
 
+A Listener is the component which allows you to persist the [request information](https://github.com/catalingavan/KissLog-net/wiki/Requests-Tracking) and log messages.
+
 There can be any number of Log targets defined for an application.
 
 KissLog comes with two built-in log targets:
