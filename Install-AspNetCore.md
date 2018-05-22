@@ -10,6 +10,8 @@ On the AspNetCore project (host)
 
 ```csharp
 using MyApplication.AspNetCore;
+using KissLog;
+using KissLog.AspNetCore;
 
 public class Startup
 {
