@@ -31,12 +31,20 @@ public class WebApiApplication : System.Web.HttpApplication
 3. Update **WebApiConfig.cs**
 
 ```csharp
+using KissLog.AspNet.WebApi;
+using System.Web.Http.ExceptionHandling;
+
 public static class WebApiConfig
 {
     public static void Register(HttpConfiguration config)
     {
+        // Code removed for simplicity
+
+        // Add KissLog Exception logger
+        config.Services.Replace(typeof(IExceptionLogger), new KissLogExceptionLogger());
+        
         // Add KissLog exception filter
-        GlobalConfiguration.Configuration.Filters.Add(new KissLog.AspNet.WebApi.KissLogWebApiExceptionFilterAttribute());
+        config.Filters.Add(new KissLogWebApiExceptionFilterAttribute());
 
         // Code removed for simplicity
     }
