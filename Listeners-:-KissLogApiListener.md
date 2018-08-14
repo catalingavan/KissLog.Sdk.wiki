@@ -6,7 +6,7 @@
 
 ![Cloud output](https://preview.ibb.co/b7Styy/frame_2.png)
 
-To use this listener, you need to provide the `ApplicationId` and `Environment` identifiers for the application.
+To use this listener, you need to provide the `OrganizationId`, `ApplicationId` and `Environment` identifiers for the application.
 
 The log messages are sent asynchronously using REST apis.
 
@@ -20,6 +20,7 @@ public class MvcApplication : System.Web.HttpApplication
     protected void Application_Start()
     {
         KissLogConfiguration.Listeners.Add(new KissLogApiListener(
+            ConfigurationManager.AppSettings["KissLog.OrganizationId"],
             ConfigurationManager.AppSettings["KissLog.ApplicationId"],
             ConfigurationManager.AppSettings["KissLog.Environment"]        
         ));
