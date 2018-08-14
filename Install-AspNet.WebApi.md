@@ -16,6 +16,22 @@ public class WebApiApplication : System.Web.HttpApplication
         // code removed for simplicity
     }
 
+    protected void Application_Error(object sender, EventArgs e)
+    {
+        Exception exception = Server.GetLastError();
+        if (exception != null)
+        {
+            var logger = LoggerFactory.GetInstance();
+
+            // log exceptions which are triggered by initial startup code
+            if (!logger.WillHandleTheRequest())
+            {
+                logger.Error(exception);
+                Logger.NotifyListeners(logger);
+            }
+        }
+    }
+
     // Register HttpModule
     public static KissLog.AspNet.Web.KissLogHttpModule KissLogHttpModule = new KissLog.AspNet.Web.KissLogHttpModule();
 
