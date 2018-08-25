@@ -1,5 +1,9 @@
 [Home](https://github.com/catalingavan/KissLog-net/wiki/Home) \ [Install Instructions](https://github.com/catalingavan/KissLog-net/wiki/Install-Instructions) \ **AspNet Mvc**
 
+[View sample application](https://github.com/catalingavan/KissLog-net-samples/tree/master/KissLog.Samples.AspNetMvc)
+
+**Installation steps**
+
 On the AspNetMvc project (host)
 
 1. Install NuGet package **KissLog.AspNet.Mvc**
