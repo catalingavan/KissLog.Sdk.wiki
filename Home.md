@@ -4,6 +4,8 @@
 
 This Wiki contains information and examples of how to use KissLog logging framework.
 
+[View sample applications](https://github.com/catalingavan/KissLog-net-samples)
+
 <br>
 
 **Basic Usage**
