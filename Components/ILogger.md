@@ -24,8 +24,8 @@ Calling **LoggerFactory.GetInstance()** multiple times will return the same ILog
 
 | Framework | Usage |
 | --- | --- |
-| AspNet Core | `ILogger logger = KissLog.AspNetCore.LoggerFactory.GetInstance(httpContextAccessor);` |
-| AspNet WebApi | `ILogger logger = KissLog.AspNet.Web.LoggerFactory.GetInstance();` |
-| AspNet Mvc | `ILogger logger = KissLog.AspNet.Web.LoggerFactory.GetInstance();` |
+| AspNet Core | ILogger logger = KissLog.AspNetCore.LoggerFactory.GetInstance(httpContextAccessor); |
+| AspNet WebApi | ILogger logger = KissLog.AspNet.Web.LoggerFactory.GetInstance(); |
+| AspNet Mvc | ILogger logger = KissLog.AspNet.Web.LoggerFactory.GetInstance(); |
 
 > ILogger can be easily integrated using Dependency Injection, and, in most of the situations, you won't need to create the ILogger instance manually.
