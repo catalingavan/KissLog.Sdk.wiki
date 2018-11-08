@@ -67,7 +67,7 @@ namespace KissLog.Samples.AspNetMvc
             if (exception != null)
             {
                 var logger = LoggerFactory.GetInstance();
-				logger.Error(exception);
+                logger.Error(exception);
             }
         }
  

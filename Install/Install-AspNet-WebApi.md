@@ -53,7 +53,7 @@ namespace KissLog.Samples.WebApi
             if (exception != null)
             {
                 var logger = LoggerFactory.GetInstance();
-				logger.Error(exception);
+                logger.Error(exception);
             }
         }
  
