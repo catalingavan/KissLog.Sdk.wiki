@@ -5,7 +5,7 @@ Steps
 * [Install NuGet Package](Install-AspNet-WebApi#1-Install-NuGet-Package)
 * [Update web.config](Install-AspNet-WebApi#2-Update-webConfig)
 * [Update Global.asax](Install-AspNet-WebApi#3-Update-GlobalAsax)
-* [Access WebApiConfig.cs](Install-AspNet-WebApi#4-UpdateWebApiConfigCs)
+* [Access WebApiConfig.cs](Install-AspNet-WebApi#4-Update-WebApiConfigCs)
 * [Access ILogger](Install-AspNet-WebApi#5-Access-ILogger-from-ApiController)
 
 ### 1. Install NuGet Package
