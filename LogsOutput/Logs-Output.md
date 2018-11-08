@@ -45,8 +45,6 @@ KissLog comes with two built-in listeners:
 
 Log Listeners are registered at Application startup code, using `KissLogConfiguration.Listeners` container.
 
-> An application can have multiple log listeners registered
-
 ```csharp
 private void RegisterKissLogListeners()
 {
