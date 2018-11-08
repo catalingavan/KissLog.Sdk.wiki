@@ -10,11 +10,8 @@
 
 ## Configuration
 
-* [Logs output](Logs-Output)
-  * [Local text files](LocalTextFileListener)
-  * [KissLog cloud](KissLogApiListener)
-  * [Custom output](Custom-output)
-
-<br>
-
-* [Dependency Injection](Dependency-Injection)
+- [Logs output](Logs-Output)
+  - [Local text files](LocalTextFileListener)
+  - [KissLog cloud](KissLogApiListener)
+  - [Custom output](Custom-output)
+- [Dependency Injection](Dependency-Injection)
