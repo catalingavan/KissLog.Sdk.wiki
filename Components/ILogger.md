@@ -1,7 +1,7 @@
 # ILogger
 
 | NuGet Package | Namespace |
-| --- | --- |
+|  :--- |  :--- |
 | KissLog | KissLog |
 
 ```csharp

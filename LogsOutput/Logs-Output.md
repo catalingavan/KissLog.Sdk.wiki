@@ -16,7 +16,7 @@ Contents
 ## ILogListener
 
 | NuGet Package | Namespace |
-| --- | --- |
+|  :--- |  :--- |
 | KissLog | KissLog |
 
 ```csharp
