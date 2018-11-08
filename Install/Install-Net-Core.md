@@ -2,10 +2,10 @@ These steps describe how to install and configure KissLog for a .NET Core applic
 
 Steps
 
-* [Install NuGet Package](Install-Net-Core#Install-NuGet-Package)
-* [Update appSettings.json](Install-Net-Core#Update-appSettings-json)
-* [Update Startup.cs](Install-Net-Core#Update-Startup-cs)
-* [Access ILogger](Install-Net-Core#Access-ILogger-from-HomeController)
+* [Install NuGet Package](Install-Net-Core#1-Install-NuGet-Package)
+* [Update appSettings.json](Install-Net-Core#2-Update-appSettingsjson)
+* [Update Startup.cs](Install-Net-Core#3-Update-Startupcs)
+* [Access ILogger](Install-Net-Core#4-Access-ILogger-from-HomeController)
 
 ### 1. Install NuGet Package
 
