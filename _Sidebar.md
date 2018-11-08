@@ -8,10 +8,16 @@
 
 - [ILogger](ILogger)
 
+## [Logs output](Logs-Output)
+
+- [Local text files](LocalTextFileListener)
+- [KissLog cloud](KissLogApiListener)
+- [Custom output](Custom-output)
+
 ## Configuration
 
-- [Logs output](Logs-Output)
-  - [Local text files](LocalTextFileListener)
-  - [KissLog cloud](KissLogApiListener)
-  - [Custom output](Custom-output)
 - [Dependency Injection](Dependency-Injection)
+  - [.NET Core](Dependency-Injection#Net-Core)
+  - [Unity](Dependency-Injection#Unity)
+  - [Ninject](Dependency-Injection#Ninject)
+  - [Autofac](Dependency-Injection#Autofac)
