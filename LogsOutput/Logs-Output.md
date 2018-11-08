@@ -7,8 +7,8 @@ This significantly improves the application throughput, avoiding frequent I/O, N
 Contents
 
 * [ILogListener](Logs-Output#ILogListener)
-* [Registering ILogListener](Logs-Output#Registering-Log-Listeners)
-* [FlushLogArgs argument](Logs-Output#FlushLogArgs)
+* [Registering log listeners](Logs-Output#Registering-Log-Listeners)
+* [Toggle log listeners](Logs-Output#Toggle-Log-Listeners)
 
 ## ILogListener
 
@@ -31,7 +31,7 @@ ILogListener represents the component used by KissLog to persist the logs.
 
 Implementing this contract, developers can create custom output locations for the log messages.
 
-## Registering Log Listeners
+## Registering log listeners
 
 Log Listeners are registered at Application startup code, using `KissLogConfiguration.Listeners` container.
 
@@ -53,25 +53,81 @@ private void RegisterKissLogListeners()
 }
 ```
 
-## FlushLogArgs
+## Toggle log listeners
 
-FlushLogArgs holds all the information captured by KissLog for an Http Request.
+Log Listeners can be instructed to omit specific logs, based on several criterias:
 
-This argument is provided for `ILogListener.OnFlush()` method.
+1. **Response Status Code**
+
+By setting MinimumResponseHttpStatusCode, a Log Listener will activate only if the specified condition is met.
+
+In the example bellow, the listener will execute only if the Response was unsuccessful.
 
 ```csharp
-public class FlushLogArgs
+KissLogConfiguration.Listeners.Add(
+    new LocalTextFileListener(new MyTextFormatter(), Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Logs"))
+    {
+        // capture only Status Code >= 400
+        MinimumResponseHttpStatusCode = 400
+    }
+);
+```
+
+2. **Log levels**
+
+By setting MinimumLogMessageLevel, a Log Listener will persist only the messages of which Log Level criteria is met.
+
+In the example bellow, the listener will discard the log messages where Log Level < Warning, respectively Trace, Debug and Information.
+
+**Note:** Even if all the log messages are discarded, the listener will still get activated.
+
+```csharp
+KissLogConfiguration.Listeners.Add(
+    new LocalTextFileListener(new MyTextFormatter(), Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Logs"))
+    {
+        // keep Warning, Error and Critical messages
+        MinimumLogMessageLevel = LogLevel.Warning
+    }
+);
+```
+
+3. **Custom rules**
+
+Developers can define custom rules for a log listener, by extending `LogListenerParser` class.
+
+A common scenario is when an API is executed successively, therefore logging all the requests is unnecessary.
+
+In the example bellow, the listener will ignore *"/api/healthCheck"* request, unless it was unsuccessful.
+
+Creating **MyLogListenerParser.cs**
+
+```csharp
+public class MyLogListenerParser : LogListenerParser
 {
-    // StartDateTime, EndDateTime, Uri, Claims, Headers, Request properties, Response properties
-    public WebRequestProperties WebRequestProperties { get; }
+    public override bool ShouldLog(FlushLogArgs args, ILogListener logListener)
+    {
+        WebRequestProperties webProperties = args.WebRequestProperties;
+        int responseStatusCode = (int)webProperties.Response.HttpStatusCode;
+        string localPath = webProperties.Url.LocalPath;
 
-    // Log messages
-    public IEnumerable<LogMessagesGroup> MessagesGroups { get; }
+        if(string.Compare(localPath, "/api/healthCheck", true) == 0)
+        {
+            if (responseStatusCode == 200)
+                return false;
+        }
 
-    // Last error captured - if any
-    public string ErrorMessage { get; }
-
-    // Logged files
-    public IEnumerable<LoggerFile> Files { get; }
+        return base.ShouldLog(args, logListener);
+    }
 }
+```
+
+Registering the custom parser
+
+```csharp
+KissLogConfiguration.Listeners.Add(
+    new LocalTextFileListener(new MyTextFormatter(), Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Logs"))
+    {
+        Parser = new MyLogListenerParser()
+    }
+);
 ```
