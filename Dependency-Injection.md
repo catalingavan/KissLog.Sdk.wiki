@@ -15,9 +15,9 @@ Examples
 
 For .NET Core appplications, ILogger is already registered on the DI Container as part of Install process.
 
-Startup.cs
+Update **Startup.cs**
 
-```C
+```csharp
 using KissLog.AspNetCore;
 
 namespace KissLog.Samples.AspNetCore
@@ -40,7 +40,7 @@ namespace KissLog.Samples.AspNetCore
 
 Update **UnityContainer**
 
-```C
+```csharp
 using KissLog;
 
 namespace MyApplication
@@ -63,7 +63,7 @@ namespace MyApplication
 
 Update **NinjectWebCommon.cs**
 
-```C
+```csharp
 using KissLog;
 
 namespace MyApplication.App_Start
@@ -85,7 +85,7 @@ namespace MyApplication.App_Start
 
 Update **ContainerBuilder**
 
-```C
+```csharp
 using KissLog;
 
 namespace MyApplication

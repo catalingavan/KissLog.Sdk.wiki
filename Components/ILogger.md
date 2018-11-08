@@ -4,7 +4,7 @@
 | --- | --- |
 | KissLog | KissLog |
 
-```C
+```csharp
 public interface ILogger
 ```
 
