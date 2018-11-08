@@ -64,8 +64,6 @@ private void RegisterKissLogListeners()
 
 Log Listeners can be instructed to omit specific logs, based on several criterias:
 
-***
-
 1. **Response Status Code**
 
 By setting MinimumResponseHttpStatusCode, a Log Listener will activate only if the specified condition is met.

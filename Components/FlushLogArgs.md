@@ -1,3 +1,7 @@
+| NuGet Package | Namespace |
+| --- | --- |
+| KissLog | KissLog |
+
 ```csharp
 public class FlushLogArgs
 {
