@@ -2,8 +2,8 @@
 public interface ILogger
 ```
 
-**NuGet Package** [KissLog](https://www.nuget.org/packages/KissLog/) <br>
-**Namespace** KissLog
+**NuGet Package** &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [KissLog](https://www.nuget.org/packages/KissLog/) <br>
+**Namespace** &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; KissLog
 
 ILogger represents the principal component used to write log messages.
 
@@ -20,12 +20,12 @@ ILogger exposes all the log levels defined and used by [.NET Framework](https://
 
 | Level | Usage |
 | --- | --- |
-| Trace | `_logger.Trace("Database connection opened");` |
-| Debug | `_logger.Debug("Two factor authentication started");` |
-| Information | `_logger.Info($"Recover password email sent for email {emailAddress}");` |
-| Warning | `_logger.Warn($"Cache entry for {key} was not found");` |
-| Error | `_logger.Error($"User with Id = {userId} was not found");` <br> `_logger.Error(ex);` |
-| Critical | `_logger.Critical("There is not enough space on the disk. Save failed.");` |
+| Trace | _logger.Trace("Database connection opened"); |
+| Debug | _logger.Debug("Two factor authentication started"); |
+| Information | _logger.Info($"Recover password email sent for email {emailAddress}"); |
+| Warning | _logger.Warn($"Cache entry for {key} was not found"); |
+| Error | _logger.Error($"User with Id = {userId} was not found"); <br> _logger.Error(ex); |
+| Critical | _logger.Critical("There is not enough space on the disk. Save failed."); |
 
 ## Log arguments
 
@@ -33,10 +33,10 @@ Each log method accepts multiple arguments overloads.
 
 | Argument | Usage |
 | --- | --- |
-| string | `_logger.Info("String value");` |
-| object | `_logger.Warn(new { Id = 10, Price = 100.4M, Name = "Product 1" });` |
-| System.Exception | `_logger.Error(ex);` |
-| Args | `_logger.Dubug(new Args("Creating product", 30, product));` |
+| string | _logger.Info("String value"); |
+| object | _logger.Warn(new { Id = 10, Price = 100.4M, Name = "Product 1" }); |
+| System.Exception | _logger.Error(ex); |
+| Args | _logger.Dubug(new Args("Creating product", 30, product)); |
 
 ## Logging files
 
@@ -48,9 +48,9 @@ The temporary files are automaticaly discarded at the end of the Http Request.
 
 | Argument | Usage |
 | --- | --- |
-| `byte[]` content | `byte[] archive = System.IO.File.ReadAllBytes(@"C:\Files\bootstrap.zip");` <br> `_logger.LogAsFile(archive, "Bootstrap.zip");` |
-| `string` content | `string xml = System.IO.File.ReadAllText(@"C:\Files\cd_catalog.xml");` <br> `_logger.LogAsFile(xml, "Catalog.xml");` |
-| filePath | `string path = @"C:\Users\demousr\Downloads\Invoice-16-11-2017.pdf";` <br> `_logger.LogFile(path, "Invoice.pdf");` |
+| `byte[]` content | byte[] archive = File.ReadAllBytes(@"C:\Files\bootstrap.zip"); <br> _logger.LogAsFile(archive, "Bootstrap.zip"); |
+| `string` content | string xml = File.ReadAllText(@"C:\Files\cd_catalog.xml"); <br> _logger.LogAsFile(xml, "Catalog.xml"); |
+| filePath | string path = @"C:\Files\Invoice-16-11-2017.pdf"; <br> _logger.LogFile(path, "Invoice.pdf"); |
 
 ## Acquiring ILogger instance
 
@@ -62,7 +62,7 @@ Calling **LoggerFactory.GetInstance()** multiple times will return the same ILog
 
 | Framework | Usage |
 | --- | --- |
-| AspNet Core | ILogger logger = KissLog.AspNetCore.LoggerFactory.GetInstance(httpContextAccessor); |
+| AspNet Core | ILogger logger = KissLog.AspNetCore.LoggerFactory.GetInstance(); |
 | AspNet WebApi | ILogger logger = KissLog.AspNet.Web.LoggerFactory.GetInstance(); |
 | AspNet Mvc | ILogger logger = KissLog.AspNet.Web.LoggerFactory.GetInstance(); |
 
