@@ -1,7 +1,3 @@
-| NuGet Package | Namespace |
-|  :--- |  :--- |
-| KissLog | KissLog.Listeners |
-
 ```csharp
 public interface ITextFormatter
 {
@@ -10,9 +6,12 @@ public interface ITextFormatter
 }
 ```
 
-ITextFormatter interface defines the string output format of the log messages.
+**NuGet Package** &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [KissLog](https://www.nuget.org/packages/KissLog/) <br>
+**Namespace** &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; KissLog.Listeners
 
-This interface is used by [LocalTextFileListener](LocalTextFileListener) log listener to format the log messages.
+ITextFormatter interface defines the text format of the log files.
+
+This interface is used by [LocalTextFileListener](LocalTextFileListener).
 
 Contents
 
@@ -46,3 +45,7 @@ public class MyTextFormatter : ITextFormatter
     }
 }
 ```
+
+### Related references
+
+* [LocalTextFileListener](LocalTextFileListener)

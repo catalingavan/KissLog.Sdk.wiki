@@ -1,10 +1,9 @@
-| NuGet Package | Namespace |
-|  :--- |  :--- |
-| KissLog.Apis.v1 | KissLog.Apis.v1.Listeners |
-
 ```csharp
 public class KissLogApiListener : ILogListener
 ```
+
+**NuGet Package** &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [KissLog](https://www.nuget.org/packages/KissLog.Apis.v1/) <br>
+**Namespace** &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; KissLog.Apis.v1.Listeners
 
 KissLogApiListener represents a log listener which saves the log messages to KissLog cloud / on-premises.
 
@@ -41,3 +40,7 @@ KissLogConfiguration.Listeners.Add(
     )
 );
 ```
+
+### Related references
+
+* [ILogListener](ILogListener)

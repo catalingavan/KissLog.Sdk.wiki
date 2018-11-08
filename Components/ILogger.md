@@ -19,7 +19,7 @@ Contents
 ILogger exposes all the log levels defined and used by [.NET Framework](https://docs.microsoft.com/en-us/aspnet/core/fundamentals/logging/?view=aspnetcore-2.1#log-level) and other similar third-party logging providers.
 
 | Level | Usage |
-| --- | --- |
+| :--- | :--- |
 | Trace | _logger.Trace("Database connection opened"); |
 | Debug | _logger.Debug("Two factor authentication started"); |
 | Information | _logger.Info($"Recover password email sent for email {emailAddress}"); |
@@ -32,7 +32,7 @@ ILogger exposes all the log levels defined and used by [.NET Framework](https://
 Each log method accepts multiple arguments overloads.
 
 | Argument | Usage |
-| --- | --- |
+| :--- | :--- |
 | string | _logger.Info("String value"); |
 | object | _logger.Warn(new { Id = 10, Price = 100.4M, Name = "Product 1" }); |
 | System.Exception | _logger.Error(ex); |
@@ -47,7 +47,7 @@ When a file is logged, a temporary copy is created. The original file is not alt
 The temporary files are automaticaly discarded at the end of the Http Request.
 
 | Argument | Usage |
-| --- | --- |
+| :--- | :--- |
 | `byte[]` content | byte[] archive = File.ReadAllBytes(@"C:\Files\bootstrap.zip"); <br> _logger.LogAsFile(archive, "Bootstrap.zip"); |
 | `string` content | string xml = File.ReadAllText(@"C:\Files\cd_catalog.xml"); <br> _logger.LogAsFile(xml, "Catalog.xml"); |
 | filePath | string path = @"C:\Files\Invoice-16-11-2017.pdf"; <br> _logger.LogFile(path, "Invoice.pdf"); |
@@ -61,7 +61,7 @@ To retreive the ILogger instance, use one of the build-in Factory methods.
 Calling **LoggerFactory.GetInstance()** multiple times will return the same ILogger instance per Http Request.
 
 | Framework | Usage |
-| --- | --- |
+| :--- | :--- |
 | AspNet Core | ILogger logger = KissLog.AspNetCore.LoggerFactory.GetInstance(); |
 | AspNet WebApi | ILogger logger = KissLog.AspNet.Web.LoggerFactory.GetInstance(); |
 | AspNet Mvc | ILogger logger = KissLog.AspNet.Web.LoggerFactory.GetInstance(); |

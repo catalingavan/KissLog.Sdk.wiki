@@ -1,7 +1,3 @@
-| NuGet Package | Namespace |
-|  :--- |  :--- |
-| KissLog | KissLog |
-
 ```csharp
 public class FlushLogArgs
 {
@@ -19,6 +15,18 @@ public class FlushLogArgs
 }
 ```
 
-FlushLogArgs holds all the information captured by KissLog for an Http Request.
+**NuGet Package** &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [KissLog](https://www.nuget.org/packages/KissLog/) <br>
+**Namespace** &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; KissLog
 
-This argument is provided for log listeners, when implementing the `OnFlush()` method.
+FlushLogArgs holds all the information captured by KissLog for an Http Request, including:
+
+- Request / Response properties
+- Log messages
+- Application exceptions
+- Logged files
+
+This argument is provided for log listeners, when implementing the `OnFlush(FlushLogArgs args)` method.
+
+### Related references
+
+- [ILogListener](ILogListener)

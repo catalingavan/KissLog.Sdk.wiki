@@ -1,7 +1,3 @@
-| NuGet Package | Namespace |
-|  :--- |  :--- |
-| KissLog | KissLog |
-
 ```csharp
 public class LogListenerParser
 {
@@ -11,9 +7,12 @@ public class LogListenerParser
 }
 ```
 
-LogListenerParser is the component used by [ILogListener](Logs-Output#ILogListener) to determine if a request should be logged or not.
+**NuGet Package** &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [KissLog](https://www.nuget.org/packages/KissLog/) <br>
+**Namespace** &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; KissLog
 
-Developers can extend this class and apply custom rules for a log listeners.
+LogListenerParser is the component used by [ILogListener](ILogListener) to determine if a request should be logged or not.
+
+Developers can extend this class and apply custom rules for a log listener.
 
 Contents
 
@@ -40,3 +39,16 @@ public class MyLogListenerParser : LogListenerParser
     }
 }
 ```
+
+```csharp
+KissLogConfiguration.Listeners.Add(
+    new LocalTextFileListener(new MyTextFormatter(), Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Logs"))
+    {
+        Parser = new MyLogListenerParser()
+    }
+);
+```
+
+### Related references
+
+* [ILogListener](ILogListener)

@@ -19,7 +19,7 @@ PM> Install-Package KissLog.AspNetCore
 
 Replace `Organization ID` and `Application ID` with corresponding values from Application Settings page.
 
-```json
+```javascript
 {
     "KissLog.OrganizationId": "Organization ID",
     "KissLog.ApplicationId": "Application ID",

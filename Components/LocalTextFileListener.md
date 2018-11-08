@@ -1,10 +1,9 @@
-| NuGet Package | Namespace |
-|  :--- |  :--- |
-| KissLog | KissLog.Listeners |
-
 ```csharp
 public class LocalTextFileListener : ILogListener
 ```
+
+**NuGet Package** &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [KissLog](https://www.nuget.org/packages/KissLog/) <br>
+**Namespace** &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; KissLog.Listeners
 
 LocalTextFileListener represents a log listener which saves the log messages on text files.
 
@@ -37,3 +36,8 @@ KissLogConfiguration.Listeners.Add(
     )
 );
 ```
+
+### Related references
+
+* [ILogListener](ILogListener)
+* [ITextFormatter](ITextFormatter)

@@ -15,26 +15,7 @@ Contents
 
 ## ILogListener
 
-| NuGet Package | Namespace |
-|  :--- |  :--- |
-| KissLog | KissLog |
-
-```csharp
-public interface ILogListener
-{
-    int MinimumResponseHttpStatusCode { get; set; }
-    LogLevel MinimumLogMessageLevel { get; set; }
-    LogListenerParser Parser { get; }
-
-    void OnFlush(FlushLogArgs args);
-}
-```
-
-ILogListener represents the component used by KissLog to persist the logs.
-
-Implementing this contract, developers can create custom output locations for the log messages.
-
-> [FlushLogArgs](FlushLogArgs) argument contains all the information captured by KissLog for the current Http Request
+Log messages are saved using [ILogListener](ILogListener) targets.
 
 KissLog comes with two built-in listeners:
 
@@ -43,27 +24,20 @@ KissLog comes with two built-in listeners:
 
 ## Registering log listeners
 
-Log Listeners are registered at Application startup code, using `KissLogConfiguration.Listeners` container.
+Log listeners are registered at Application startup code, using `KissLogConfiguration.Listeners` container.
 
 ```csharp
-private void RegisterKissLogListeners()
+protected void Application_Start()
 {
-    KissLogConfiguration.Listeners.Add(new KissLogApiListener(
-        "Organization_Id",
-        "Application_Id",
-        "Production"
-    ));
+    KissLogConfiguration.Listeners.Add(new KissLogApiListener());
 
-    KissLogConfiguration.Listeners.Add(new LocalTextFileListener(
-        new TextFileFormatter(),
-        Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Logs")
-    ));
+    KissLogConfiguration.Listeners.Add(new LocalTextFileListener());
 }
 ```
 
 ## Toggle log listeners
 
-Log Listeners can be instructed to omit specific logs, based on several criterias:
+Log listeners can be instructed to omit specific logs, based on several criterias:
 
 1. [Response Status Code](Logs-Output#Response-Status-Code)
 2. [Log levels](Logs-Output#Log-levels)
@@ -143,3 +117,9 @@ KissLogConfiguration.Listeners.Add(
     }
 );
 ```
+
+### Related references
+
+- [ILogListener](ILogListener)
+- [KissLogApiListener](KissLogApiListener)
+- [LocalTextFileListener](LocalTextFileListener)

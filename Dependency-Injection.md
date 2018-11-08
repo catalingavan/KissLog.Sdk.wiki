@@ -2,7 +2,7 @@ Integrating KissLog with Dependency Injection frameworks is a simple process.
 
 When we register the ILogger, we simply instruct the IoC Container to execute the `LoggerFactory.GetInstance()` method anytime it is requested.
 
-> Calling **LoggerFactory.GetInstance()** multiple times will return the same ILogger instance per Http Request.
+Calling `LoggerFactory.GetInstance()` multiple times will return the same ILogger instance per Http Request.
 
 Examples
 
@@ -15,10 +15,10 @@ Examples
 
 For .NET Core appplications, ILogger is already registered on the DI Container as part of Install process.
 
-Update **Startup.cs**
+Implementation is found on **Startup.cs**
 
 ```csharp
-using KissLog.AspNetCore;
+using KissLog;
 
 namespace KissLog.Samples.AspNetCore
 {
