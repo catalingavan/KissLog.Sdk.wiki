@@ -8,6 +8,11 @@ public class LocalTextFileListener : ILogListener
 
 LocalTextFileListener represents a log listener which saves the log messages on text files.
 
+Contents
+
+* [Constructor](LocalTextFileListener#Constructor)
+* [Usage](LocalTextFileListener#Usage)
+
 ## Constructor
 
 ```csharp

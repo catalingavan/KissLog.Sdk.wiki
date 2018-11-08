@@ -8,6 +8,11 @@ public class KissLogApiListener : ILogListener
 
 KissLogApiListener represents a log listener which saves the log messages to KissLog cloud / on-premises.
 
+Contents
+
+* [Constructor](KissLogApiListener#Constructor)
+* [Usage](KissLogApiListener#Usage)
+
 ## Constructor
 
 ```csharp

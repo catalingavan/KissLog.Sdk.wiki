@@ -14,6 +14,10 @@ ITextFormatter interface defines the string output format of the log messages.
 
 This interface is used by [LocalTextFileListener](LocalTextFileListener) log listener to format the log messages.
 
+Contents
+
+* [Example](ITextFormatter#Example)
+
 ## Example
 
 KissLog does not provide a default ITextFormatter, but creating one is trivial.

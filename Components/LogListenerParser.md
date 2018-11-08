@@ -14,3 +14,29 @@ public class LogListenerParser
 LogListenerParser is the component used by [ILogListener](Logs-Output#ILogListener) to determine if a request should be logged or not.
 
 Developers can extend this class and apply custom rules for a log listeners.
+
+Contents
+
+* [Example](LogListenerParser#Example)
+
+## Example
+
+```csharp
+public class MyLogListenerParser : LogListenerParser
+{
+    public override bool ShouldLog(FlushLogArgs args, ILogListener logListener)
+    {
+        WebRequestProperties webProperties = args.WebRequestProperties;
+        int responseStatusCode = (int)webProperties.Response.HttpStatusCode;
+        string localPath = webProperties.Url.LocalPath;
+
+        if(string.Compare(localPath, "/api/healthCheck", true) == 0 && responseStatusCode < 400)
+        {
+            // we don't log successful /api/healthCheck requests
+            return false;
+        }
+
+        return base.ShouldLog(args, logListener);
+    }
+}
+```
