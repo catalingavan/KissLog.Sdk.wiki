@@ -6,10 +6,10 @@ When we register the ILogger, we simply instruct the IoC Container to execute th
 
 Examples
 
-* [.NET Core](DependencyInjection#net-core)
-* [Unity](DependencyInjection#Unity)
-* [Ninject](DependencyInjection#Ninject)
-* [Autofac](DependencyInjection#Autofac)
+* [.NET Core](Dependency-Injection#net-core)
+* [Unity](Dependency-Injection#Unity)
+* [Ninject](Dependency-Injection#Ninject)
+* [Autofac](Dependency-Injection#Autofac)
 
 ## .NET Core
 
