@@ -31,7 +31,7 @@ Calling **LoggerFactory.GetInstance()** multiple times will return the same ILog
 | AspNet WebApi | ILogger logger = KissLog.AspNet.Web.LoggerFactory.GetInstance(); |
 | AspNet Mvc | ILogger logger = KissLog.AspNet.Web.LoggerFactory.GetInstance(); |
 
-> ILogger can be easily integrated using Dependency Injection, and, in most of the situations, you won't need to create the ILogger instance manually.
+> ILogger can be easily integrated using [Dependency Injection](Dependency-Injection), and, in most of the situations, you won't need to create the ILogger instance manually.
 
 ## Log levels
 
