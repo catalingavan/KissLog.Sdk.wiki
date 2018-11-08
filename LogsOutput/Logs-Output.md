@@ -9,9 +9,9 @@ Contents
 * [ILogListener](Logs-Output#ILogListener)
 * [Registering log listeners](Logs-Output#Registering-Log-Listeners)
 * [Toggle log listeners](Logs-Output#Toggle-Log-Listeners)
-   1. [Response Status Code](Logs-Output#Response-Status-Code)
-   2. [Log levels](Logs-Output#Log-levels)
-   3. [Custom rules](Logs-Output#Custom-rules)
+  1. [Response Status Code](Logs-Output#Response-Status-Code)
+  2. [Log levels](Logs-Output#Log-levels)
+  3. [Custom rules](Logs-Output#Custom-rules)
 
 ## ILogListener
 
