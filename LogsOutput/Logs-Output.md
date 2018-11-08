@@ -31,6 +31,13 @@ ILogListener represents the component used by KissLog to persist the logs.
 
 Implementing this contract, developers can create custom output locations for the log messages.
 
+> [FlushLogArgs](FlushLogArgs) argument contains all the information captured by KissLog for the current Http Request
+
+KissLog comes with two built-in listeners:
+
+* [LocalTextFileListener](LocalTextFileListener)
+* [KissLogApiListener](KissLogApiListener)
+
 ## Registering log listeners
 
 Log Listeners are registered at Application startup code, using `KissLogConfiguration.Listeners` container.
@@ -57,6 +64,8 @@ private void RegisterKissLogListeners()
 
 Log Listeners can be instructed to omit specific logs, based on several criterias:
 
+***
+
 1. **Response Status Code**
 
 By setting MinimumResponseHttpStatusCode, a Log Listener will activate only if the specified condition is met.
@@ -72,6 +81,8 @@ KissLogConfiguration.Listeners.Add(
     }
 );
 ```
+
+***
 
 2. **Log levels**
 
@@ -90,6 +101,8 @@ KissLogConfiguration.Listeners.Add(
     }
 );
 ```
+
+***
 
 3. **Custom rules**
 
