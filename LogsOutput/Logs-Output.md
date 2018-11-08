@@ -9,6 +9,9 @@ Contents
 * [ILogListener](Logs-Output#ILogListener)
 * [Registering log listeners](Logs-Output#Registering-Log-Listeners)
 * [Toggle log listeners](Logs-Output#Toggle-Log-Listeners)
+   1. [Response Status Code](Logs-Output#Response-Status-Code)
+   2. [Log levels](Logs-Output#Log-levels)
+   3. [Custom rules](Logs-Output#Custom-rules)
 
 ## ILogListener
 
@@ -64,7 +67,11 @@ private void RegisterKissLogListeners()
 
 Log Listeners can be instructed to omit specific logs, based on several criterias:
 
-1. **Response Status Code**
+1. [Response Status Code](Logs-Output#Response-Status-Code)
+2. [Log levels](Logs-Output#Log-levels)
+3. [Custom rules](Logs-Output#Custom-rules)
+
+### Response Status Code
 
 By setting MinimumResponseHttpStatusCode, a Log Listener will activate only if the specified condition is met.
 
@@ -80,9 +87,7 @@ KissLogConfiguration.Listeners.Add(
 );
 ```
 
-***
-
-2. **Log levels**
+### Log levels
 
 By setting MinimumLogMessageLevel, a Log Listener will persist only the messages of which Log Level criteria is met.
 
@@ -100,15 +105,13 @@ KissLogConfiguration.Listeners.Add(
 );
 ```
 
-***
-
-3. **Custom rules**
+### Custom rules
 
 Developers can define custom rules for a log listener, by extending `LogListenerParser` class.
 
 A common scenario is when an API is executed successively, therefore logging all the requests is unnecessary.
 
-In the example bellow, the listener will ignore *"/api/healthCheck"* request, unless it was unsuccessful.
+In the example bellow, the listener will ignore successful "/api/healthCheck" requests.
 
 Creating **MyLogListenerParser.cs**
 
@@ -121,10 +124,10 @@ public class MyLogListenerParser : LogListenerParser
         int responseStatusCode = (int)webProperties.Response.HttpStatusCode;
         string localPath = webProperties.Url.LocalPath;
 
-        if(string.Compare(localPath, "/api/healthCheck", true) == 0)
+        if(string.Compare(localPath, "/api/healthCheck", true) == 0 && responseStatusCode < 400)
         {
-            if (responseStatusCode == 200)
-                return false;
+            // we don't log successful /api/healthCheck requests
+            return false;
         }
 
         return base.ShouldLog(args, logListener);
@@ -132,7 +135,7 @@ public class MyLogListenerParser : LogListenerParser
 }
 ```
 
-Registering the custom parser
+Providing the custom **MyLogListenerParser** to a log listener.
 
 ```csharp
 KissLogConfiguration.Listeners.Add(
