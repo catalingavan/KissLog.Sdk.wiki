@@ -7,7 +7,7 @@ public interface ILogger
 
 ILogger represents the principal component used to write log messages.
 
-Contents
+**Contents**
 
 * [Log levels](ILogger#Log-levels)
 * [Log arguments](ILogger#Log-arguments)
@@ -16,7 +16,7 @@ Contents
 
 ## Log levels
 
-ILogger exposes all the log levels defined and used by [.NET Framework](https://docs.microsoft.com/en-us/aspnet/core/fundamentals/logging/?view=aspnetcore-2.1#log-level) and other similar third-party logging providers.
+ILogger exposes all the log levels used by [.NET Framework](https://docs.microsoft.com/en-us/aspnet/core/fundamentals/logging/?view=aspnetcore-2.1#log-level).
 
 | Level | Usage |
 | :--- | :--- |
@@ -40,7 +40,7 @@ Each log method accepts multiple arguments overloads.
 
 ## Logging files
 
-ILogger exposes methods which allows developers to save blob content as files.
+ILogger exposes methods which allows developers to save raw data as files.
 
 When a file is logged, a temporary copy is created. The original file is not altered or referenced.
 
@@ -66,4 +66,4 @@ Calling **LoggerFactory.GetInstance()** multiple times will return the same ILog
 | AspNet WebApi | ILogger logger = KissLog.AspNet.Web.LoggerFactory.GetInstance(); |
 | AspNet Mvc | ILogger logger = KissLog.AspNet.Web.LoggerFactory.GetInstance(); |
 
-> ILogger can be integrated using [Dependency Injection](Dependency-Injection), and, in most of the situations, you won't need to create the ILogger instance manually.
+ILogger can be integrated using [Dependency Injection](Dependency-Injection), and, in most of the situations, you won't need to create the ILogger instance manually.

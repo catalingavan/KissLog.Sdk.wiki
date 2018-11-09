@@ -4,7 +4,7 @@ When we register the ILogger, we simply instruct the IoC Container to execute th
 
 Calling `LoggerFactory.GetInstance()` multiple times will return the same ILogger instance per Http Request.
 
-Examples
+**Examples**
 
 * [.NET Core](Dependency-Injection#net-core)
 * [Unity](Dependency-Injection#Unity)
@@ -15,7 +15,7 @@ Examples
 
 For .NET Core appplications, ILogger is already registered on the DI Container as part of Install process.
 
-Implementation is found on **Startup.cs**
+Implementation can be found on **Startup.cs**
 
 ```csharp
 using KissLog;

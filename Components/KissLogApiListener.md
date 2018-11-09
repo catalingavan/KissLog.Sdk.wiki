@@ -41,6 +41,8 @@ KissLogConfiguration.Listeners.Add(
 );
 ```
 
+---
+
 ### Related references
 
-* [ILogListener](ILogListener)
+* [ILogListener](ILogListener) - component used to persist the logs

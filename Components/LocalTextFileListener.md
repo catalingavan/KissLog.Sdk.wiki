@@ -37,7 +37,9 @@ KissLogConfiguration.Listeners.Add(
 );
 ```
 
+---
+
 ### Related references
 
-* [ILogListener](ILogListener)
-* [ITextFormatter](ITextFormatter)
+* [ILogListener](ILogListener) - component used to persist the logs
+* [ITextFormatter](ITextFormatter) - defines the text format of the log files

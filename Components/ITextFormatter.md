@@ -46,6 +46,8 @@ public class MyTextFormatter : ITextFormatter
 }
 ```
 
+---
+
 ### Related references
 
-* [LocalTextFileListener](LocalTextFileListener)
+* [LocalTextFileListener](LocalTextFileListener) - Local text files output

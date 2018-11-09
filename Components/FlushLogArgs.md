@@ -25,8 +25,10 @@ FlushLogArgs holds all the information captured by KissLog for an Http Request, 
 - Application exceptions
 - Logged files
 
-This argument is provided for log listeners, when implementing the `OnFlush(FlushLogArgs args)` method.
+This argument is passed for `ILogListener.OnFlush(FlushLogArgs args)` method.
+
+---
 
 ### Related references
 
-- [ILogListener](ILogListener)
+- [ILogListener](ILogListener) - component used to persist the logs

@@ -18,17 +18,21 @@ Implementing this contract, developers can create custom output locations for th
 
 Log listeners are registered at Application startup code, using `KissLogConfiguration.Listeners` container.
 
+Global.asax example:
+
 ```csharp
 protected void Application_Start()
 {
-    KissLogConfiguration.Listeners.Add(new KissLogApiListener(/* */));
-    KissLogConfiguration.Listeners.Add(new LocalTextFileListener(/* */));
+    KissLogConfiguration.Listeners.Add(new KissLogApiListener(/**/));
+    KissLogConfiguration.Listeners.Add(new LocalTextFileListener(/**/));
 }
 ```
 
+---
+
 ### Related references
 
-* [LogListenerParser](LogListenerParser)
-* [FlushLogArgs](FlushLogArgs)
-* [KissLogApiListener](KissLogApiListener)
-* [LocalTextFileListener](LocalTextFileListener)
+* [LogListenerParser](LogListenerParser) - determine if a request should be logged or not
+* [FlushLogArgs](FlushLogArgs) - holds all the information captured by KissLog for an Http Request
+* [KissLogApiListener](KissLogApiListener) - KissLog cloud output
+* [LocalTextFileListener](LocalTextFileListener) - Local text files output
