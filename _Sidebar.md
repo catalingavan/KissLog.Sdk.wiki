@@ -10,7 +10,7 @@
 
 ## [Logs output](Logs-Output)
 
-- [Local text files](LocalTextFileListener)
+- [Local text files](Local-text-files-output)
 - [KissLog cloud](KissLogApiListener)
 - [Custom output](Custom-output)
   - [MongoDb example](Custom-MongoDb-output)

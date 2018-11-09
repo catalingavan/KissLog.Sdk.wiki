@@ -37,6 +37,8 @@ KissLogConfiguration.Listeners.Add(
 );
 ```
 
+Please check * [local text files output](Local-text-files-output) for a complete example.
+
 ---
 
 ### Related references

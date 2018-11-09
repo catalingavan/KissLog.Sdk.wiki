@@ -124,7 +124,7 @@ KissLogConfiguration.Listeners.Add(
 
 ### Related references
 
-* [ILogListener](ILogListener) - component used to persist the logs
-* [KissLogApiListener](KissLogApiListener) - KissLog cloud output
-* [LocalTextFileListener](LocalTextFileListener) - Local text files output
+* [Local text files output](Local-text-files-output)
 * [Custom output](Custom-output) - Custom logs output
+* [KissLogApiListener](KissLogApiListener) - KissLog cloud output
+* [ILogListener](ILogListener) - component used to persist the logs
