@@ -9,9 +9,9 @@ Contents
 * [ILogListener](Logs-Output#ILogListener)
 * [Registering log listeners](Logs-Output#Registering-Log-Listeners)
 * [Toggle log listeners](Logs-Output#Toggle-Log-Listeners)
-  1. [Response Status Code](Logs-Output#Response-Status-Code)
-  2. [Log levels](Logs-Output#Log-levels)
-  3. [Custom rules](Logs-Output#Custom-rules)
+   1. [Response Status Code](Logs-Output#Response-Status-Code)
+   2. [Log levels](Logs-Output#Log-levels)
+   3. [Custom rules](Logs-Output#Custom-rules)
 
 ## ILogListener
 
@@ -19,8 +19,10 @@ Log messages are saved using [ILogListener](ILogListener) targets.
 
 KissLog comes with two built-in listeners:
 
-* [LocalTextFileListener](LocalTextFileListener)
-* [KissLogApiListener](KissLogApiListener)
+* [LocalTextFileListener](LocalTextFileListener) - Local text files output
+* [KissLogApiListener](KissLogApiListener) - KissLog cloud output
+
+Developers can implement the ILogListener interface to create [custom output targets](Custom-output).
 
 ## Registering log listeners
 
@@ -125,3 +127,4 @@ KissLogConfiguration.Listeners.Add(
 * [ILogListener](ILogListener) - component used to persist the logs
 * [KissLogApiListener](KissLogApiListener) - KissLog cloud output
 * [LocalTextFileListener](LocalTextFileListener) - Local text files output
+* [Custom output](Custom-output) - Custom logs output
