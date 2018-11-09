@@ -40,7 +40,7 @@ protected void Application_Start()
 }
 ```
 
-Please check [Custom MongoDb output](Custom-MongoDb-output) for a complete example.
+Please check [MongoDb output](Custom-MongoDb-output) for a complete example.
 
 ---
 

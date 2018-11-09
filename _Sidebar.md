@@ -13,7 +13,7 @@
 - [Local text files](LocalTextFileListener)
 - [KissLog cloud](KissLogApiListener)
 - [Custom output](Custom-output)
-  - [MongoDb output example](Custom-MongoDb-output)
+  - [MongoDb example](Custom-MongoDb-output)
 
 ## Configuration
 
