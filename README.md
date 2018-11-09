@@ -14,22 +14,27 @@ Some of the main features of KissLog are:
 
 Please check the [Wiki page](https://github.com/catalingavan/KissLog-net/wiki) for a complete documentation.
 
-**Quick guide**
+<br>
+
+**Checklist**
 
 * [Framework support](#Framework-support)
 * [Logging interface](#Logging-interface)
+* [Logging files](#Logging-files)
 * [Error reporting](#Error-reporting)
 * [Requests-tracking](#Requests-tracking)
 * [Logs target](#Logs-target)
 * [Focused for developers](#Focused-for-developers)
 
-### Framework support
+<br>
+
+## Framework support
 
 - [.NET Core](https://github.com/catalingavan/KissLog-net/wiki/Install-Net-Core)
 - [AspNet WebApi](https://github.com/catalingavan/KissLog-net/wiki/Install-AspNet-WebApi)
 - [AspNet MVC](https://github.com/catalingavan/KissLog-net/wiki/Install-AspNet-Mvc)
 
-### Logging interface
+## Logging interface
 
 ```csharp
 _logger.Info($"Recover password email sent for email {emailAddress}");
@@ -37,15 +42,27 @@ _logger.Info($"Recover password email sent for email {emailAddress}");
 _logger.Debug(new { Id = 10, Price = 100.4M, Name = "Product 1" });
 ```
 
-### Error reporting
+## Logging files
+
+KissLog exposes methods which allows developers to save and log raw data as files.
+
+```csharp
+byte[] archive = File.ReadAllBytes(@"C:\Files\bootstrap.zip");
+_logger.LogAsFile(archive, "Bootstrap.zip");
+
+string path = @"C:\Files\Invoice-16-11-2017.pdf";
+_logger.LogFile(path, "Invoice.pdf");
+```
+
+## Error reporting
 
 KissLog captures all the unhandled exceptions.
 
-### Requests tracking
+## Requests tracking
 
 KissLog monitors all the Http requests, regardless if they are successful or not.
 
-### Logs target
+## Logs target
 
 KissLog comes with built-in log targets, saving the logs on:
 
@@ -54,16 +71,16 @@ KissLog comes with built-in log targets, saving the logs on:
 
 Additionally, developers can create [custom output targets](https://github.com/catalingavan/KissLog-net/wiki/Custom-output) for saving the logs.
 
-### Focused for developers
+## Focused for developers
 
-KissLog abition is to create an unobtrusive and easy to use logging framework for .NET applications.
+KissLog abition is to create an unobtrusive logging solution for .NET applications.
 
 With this in mind, KissLog is built with the following principles:
 
-- it is easy to install for existing, legacy applications
+* it is easy to install for existing, legacy applications
 
-- it is lightweight, and it does not bring unnecessary dependencies
+* it is lightweight, and it does not bring unnecessary dependencies
 
-- transparent configuration (we try to avoid confusing xml settings)
+* transparent configuration (we try to avoid confusing xml settings)
 
-- it is highly customisable, being adaptive to application changes and specific scenarios
+* it is highly customisable, being adaptive to application changes and specific scenarios
