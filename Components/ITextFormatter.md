@@ -50,4 +50,4 @@ public class MyTextFormatter : ITextFormatter
 
 ### Related references
 
-* [LocalTextFileListener](LocalTextFileListener) - Local text files output
+* [LocalTextFileListener](LocalTextFileListener) - Local text files listener
