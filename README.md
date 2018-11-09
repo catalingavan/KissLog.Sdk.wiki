@@ -73,7 +73,7 @@ Additionally, developers can create [custom output targets](https://github.com/c
 
 ## Focused for developers
 
-KissLog abition is to create an unobtrusive logging solution for .NET applications.
+KissLog goal is to create an unobtrusive logging framework for .NET.
 
 With this in mind, KissLog is built with the following principles:
 
