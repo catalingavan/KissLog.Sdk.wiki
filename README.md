@@ -1,4 +1,4 @@
-# KissLog.Net
+# KissLog.net
 
 KissLog represents a complete logging and monitoring solution for .NET applications.
 
