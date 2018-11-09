@@ -1,4 +1,4 @@
-# KissLog-net Wiki
+# ![KissLog logo](https://kisslog.net/content/images/kissLogLogos/logo_32.png) KissLog-net Wiki
 
 Welcome to KissLog Wiki
 
