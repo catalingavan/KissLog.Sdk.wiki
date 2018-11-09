@@ -54,5 +54,5 @@ protected void Application_Start()
 
 ### Related references
 
-* [ILogListener](ILogListener) - component used to persist the logs
-* [LocalTextFileListener](LocalTextFileListener) - Local text files output
+* [ITextFormatter](ITextFormatter) - defines the text format of the log files
+* [LocalTextFileListener](LocalTextFileListener) - Local text files listener

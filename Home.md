@@ -16,7 +16,7 @@ If you can't find what you are looking for, please [open an issue](../issues/new
 
 ### Logs output
 
-- [Local text files](LocalTextFileListener)
+- [Local text files output](Local-text-files-output)
 - [KissLog cloud](KissLogApiListener)
 - [Custom MongoDb output](Custom-MongoDb-output)
 

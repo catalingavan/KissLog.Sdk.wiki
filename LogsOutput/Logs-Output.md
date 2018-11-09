@@ -19,8 +19,8 @@ Log messages are saved using [ILogListener](ILogListener) targets.
 
 KissLog comes with two built-in listeners:
 
-* [LocalTextFileListener](LocalTextFileListener) - Local text files output
-* [KissLogApiListener](KissLogApiListener) - KissLog cloud output
+* [LocalTextFileListener](LocalTextFileListener) - Local text files listener
+* [KissLogApiListener](KissLogApiListener) - KissLog cloud listener
 
 Developers can create [custom output targets](Custom-output) by implementing the ILogListener interface.
 
@@ -124,7 +124,7 @@ KissLogConfiguration.Listeners.Add(
 
 ### Related references
 
-* [Local text files output](Local-text-files-output)
+* [Local text files output](Local-text-files-output) - Local text files output
 * [Custom output](Custom-output) - Custom logs output
-* [KissLogApiListener](KissLogApiListener) - KissLog cloud output
+* [KissLogApiListener](KissLogApiListener) - KissLog cloud listener
 * [ILogListener](ILogListener) - component used to persist the logs

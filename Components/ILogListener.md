@@ -34,5 +34,4 @@ protected void Application_Start()
 
 * [LogListenerParser](LogListenerParser) - determine if a request should be logged or not
 * [FlushLogArgs](FlushLogArgs) - holds all the information captured by KissLog for an Http Request
-* [KissLogApiListener](KissLogApiListener) - KissLog cloud output
-* [LocalTextFileListener](LocalTextFileListener) - Local text files output
+* [Logs output](Logs-Output)
