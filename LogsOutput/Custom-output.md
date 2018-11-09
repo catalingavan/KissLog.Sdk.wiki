@@ -1,4 +1,6 @@
-To create a custom logs output, developers will need to implement the [ILogListener ](ILogListener) interface.
+To create a custom logs output, developers will implement the [ILogListener ](ILogListener) interface.
+
+A basic example of a custom log listener can look like this:
 
 ```csharp
 public class MyCustomLogListener : ILogListener

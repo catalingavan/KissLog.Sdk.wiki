@@ -22,7 +22,7 @@ KissLog comes with two built-in listeners:
 * [LocalTextFileListener](LocalTextFileListener) - Local text files output
 * [KissLogApiListener](KissLogApiListener) - KissLog cloud output
 
-Developers can implement the ILogListener interface to create [custom output targets](Custom-output).
+Developers can create [custom output targets](Custom-output) by implementing the ILogListener interface.
 
 ## Registering log listeners
 
