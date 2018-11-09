@@ -17,7 +17,7 @@ namespace MyApplication.Models
     public class RequestLog
     {
         public string Id { get; private set; }
-        public DateTime DateTime { get; private set; }
+        public DateTime DateTime { get; set; }
         public string UserAgent { get; set; }
         public string HttpMethod { get; set; }
         public string AbsoluteUri { get; set; }

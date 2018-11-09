@@ -1,5 +1,23 @@
-# KissLog.Net Wiki
+# KissLog-net Wiki
 
 Welcome to KissLog Wiki
 
-While we build this section, please find the SDK documentation on [KissLog.net](https://kisslog.net/Documentation/About).
+This section contains documentation and examples of using KissLog framework.
+
+If you can't find what you are looking for, please [open an issue](../issues/new).
+
+## Quick start
+
+### Install instructions
+
+- [.NET Core](Install-Net-Core)
+- [AspNet WebApi](Install-AspNet-WebApi)
+- [AspNet MVC](Install-AspNet-Mvc)
+
+### Logs output
+
+- [Local text files](LocalTextFileListener)
+- [KissLog cloud](KissLogApiListener)
+- [Custom MongoDb output](Custom-MongoDb-output)
+
+### [Basic usage](ILogger)
