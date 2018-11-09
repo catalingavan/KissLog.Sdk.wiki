@@ -2,8 +2,6 @@
 
 KissLog represents a complete logging and monitoring solution for .NET applications.
 
-<br>
-
 Some of the main features of KissLog are:
 
 &#128313; Centralized Logging, Diagnostics and Error Reporting
@@ -16,15 +14,22 @@ Some of the main features of KissLog are:
 
 Please check the [Wiki page](https://github.com/catalingavan/KissLog-net/wiki) for a complete documentation.
 
-<br>
+**Quick guide**
 
-### Install instructions
+* [Framework support](#Framework-support)
+* [Logging interface](#Logging-interface)
+* [Error reporting](#Error-reporting)
+* [Requests-tracking](#Requests-tracking)
+* [Logs target](#Logs-target)
+* [Focused for developers](#Focused-for-developers)
+
+### Framework support
 
 - [.NET Core](https://github.com/catalingavan/KissLog-net/wiki/Install-Net-Core)
 - [AspNet WebApi](https://github.com/catalingavan/KissLog-net/wiki/Install-AspNet-WebApi)
 - [AspNet MVC](https://github.com/catalingavan/KissLog-net/wiki/Install-AspNet-Mvc)
 
-### ILogger interface
+### Logging interface
 
 ```csharp
 _logger.Info($"Recover password email sent for email {emailAddress}");
@@ -40,7 +45,7 @@ KissLog captures all the unhandled exceptions.
 
 KissLog monitors all the Http requests, regardless if they are successful or not.
 
-### Logs output
+### Logs target
 
 KissLog comes with built-in log targets, saving the logs on:
 
