@@ -1,8 +1,8 @@
 Integrating KissLog with Dependency Injection frameworks is a simple process.
 
-When we register the ILogger, we simply instruct the IoC Container to execute the `LoggerFactory.GetInstance()` method anytime it is requested.
+When we register the ILogger, we simply instruct the IoC container to execute the `Logger.Factory.Get()` method anytime it is requested.
 
-Calling `LoggerFactory.GetInstance()` multiple times will return the same ILogger instance per Http Request.
+Calling `Logger.Factory.Get()` multiple times will return the same ILogger instance per Http Request.
 
 **Examples**
 
@@ -28,8 +28,7 @@ namespace KissLog.Samples.AspNetCore
         {
             services.AddScoped<ILogger>((context) =>
             {
-                IHttpContextAccessor httpContextAccessor = context.GetService<IHttpContextAccessor>();
-                return KissLog.AspNetCore.LoggerFactory.GetInstance(httpContextAccessor);
+                return Logger.Factory.Get();
             });
         }
     }
@@ -45,14 +44,14 @@ using KissLog;
 
 namespace MyApplication
 {
-    public static class UnityConfig 
+    public static class UnityConfig
     {
         private static void ConfigureContainer()
         {
             var container = new UnityContainer();
 
             container.RegisterType<ILogger>(
-                new InjectionFactory(u => KissLog.AspNet.Web.LoggerFactory.GetInstance())
+                new InjectionFactory(u => Logger.Factory.Get())
             );
         }
     }
@@ -74,7 +73,7 @@ namespace MyApplication.App_Start
         {
             kernel.Bind<ILogger>().ToMethod((context) =>
             {
-                return KissLog.AspNet.Web.LoggerFactory.GetInstance();
+                return Logger.Factory.Get();
             });
         }
     }
@@ -97,7 +96,7 @@ namespace MyApplication
             var builder = new ContainerBuilder();
 
             builder
-                .Register(p => KissLog.AspNet.Web.LoggerFactory.GetInstance())
+                .Register(p => Logger.Factory.Get())
                 .As<ILogger>();
         }
     }

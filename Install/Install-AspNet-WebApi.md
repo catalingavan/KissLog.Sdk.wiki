@@ -43,20 +43,20 @@ namespace KissLog.Samples.WebApi
         protected void Application_Start()
         {
             GlobalConfiguration.Configure(WebApiConfig.Register);
- 
+
             RegisterKissLogListeners();
         }
- 
+
         protected void Application_Error(object sender, EventArgs e)
         {
             Exception exception = Server.GetLastError();
             if (exception != null)
             {
-                var logger = LoggerFactory.GetInstance();
+                var logger = Logger.Factory.Get();
                 logger.Error(exception);
             }
         }
- 
+
         private void RegisterKissLogListeners()
         {
             // cloud listener
@@ -66,14 +66,14 @@ namespace KissLog.Samples.WebApi
                 ConfigurationManager.AppSettings["KissLog.Environment"]
             ));
         }
- 
+
         // Register HttpModule
         public static KissLogHttpModule KissLogHttpModule = new KissLogHttpModule();
- 
+
         public override void Init()
         {
             base.Init();
- 
+
             KissLogHttpModule.Init(this);
         }
     }
@@ -116,8 +116,7 @@ namespace KissLog.Samples.WebApi
 
 ```csharp
 using KissLog;
-using KissLog.AspNet.Web;
- 
+
 namespace KissLog.Samples.WebApi.Controllers
 {
     public class ValuesController : ApiController
@@ -125,14 +124,14 @@ namespace KissLog.Samples.WebApi.Controllers
         private readonly ILogger _logger;
         public ValuesController()
         {
-            _logger = LoggerFactory.GetInstance();
+            _logger = Logger.Factory.Get();
         }
- 
+
         // GET api/values
         public IEnumerable<string> Get()
         {
             _logger.Debug("Hello world from AspNet.WebApi!");
- 
+
             return new string[] { "value1", "value2" };
         }
     }

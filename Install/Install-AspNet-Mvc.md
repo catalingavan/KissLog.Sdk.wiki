@@ -66,7 +66,7 @@ namespace KissLog.Samples.AspNetMvc
             Exception exception = Server.GetLastError();
             if (exception != null)
             {
-                var logger = LoggerFactory.GetInstance();
+                var logger = Logger.Factory.Get();
                 logger.Error(exception);
             }
         }
@@ -88,8 +88,7 @@ namespace KissLog.Samples.AspNetMvc
 
 ```csharp
 using KissLog;
-using KissLog.AspNet.Web;
- 
+
 namespace KissLog.Samples.AspNetMvc.Controllers
 {
     public class HomeController : Controller
@@ -97,7 +96,7 @@ namespace KissLog.Samples.AspNetMvc.Controllers
         private readonly ILogger _logger;
         public HomeController()
         {
-            _logger = LoggerFactory.GetInstance();
+            _logger = Logger.Factory.Get();
         }
  
         public ActionResult Index()

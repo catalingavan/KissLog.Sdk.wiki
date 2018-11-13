@@ -60,10 +60,8 @@ To retreive the ILogger instance, use one of the build-in Factory methods.
 
 Calling **LoggerFactory.GetInstance()** multiple times will return the same ILogger instance per Http Request.
 
-| Framework | Usage |
-| :--- | :--- |
-| AspNet Core | ILogger logger = KissLog.AspNetCore.LoggerFactory.GetInstance(); |
-| AspNet WebApi | ILogger logger = KissLog.AspNet.Web.LoggerFactory.GetInstance(); |
-| AspNet Mvc | ILogger logger = KissLog.AspNet.Web.LoggerFactory.GetInstance(); |
+| Usage |
+| :--- |
+| ILogger logger = Logger.Factory.Get(string categoryName = "Default"); |
 
 ILogger can be integrated using [Dependency Injection](Dependency-Injection), and, in most of the situations, you won't need to create the ILogger instance manually.

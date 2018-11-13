@@ -51,8 +51,7 @@ namespace KissLog.Samples.AspNetCore
             services.AddSingleton<IHttpContextAccessor, HttpContextAccessor>();
             services.AddScoped<ILogger>((context) =>
             {
-                IHttpContextAccessor httpContextAccessor = context.GetService<IHttpContextAccessor>();
-                return KissLog.AspNetCore.LoggerFactory.GetInstance(httpContextAccessor);
+                return Logger.Factory.Get();
             });
 
             services.AddSession();
@@ -102,8 +101,7 @@ namespace KissLog.Samples.AspNetCore
 
 ```csharp
 using KissLog;
-using KissLog.AspNet.Web;
- 
+
 namespace KissLog.Samples.AspNetCore.Controllers
 {
     public class HomeController : Controller
