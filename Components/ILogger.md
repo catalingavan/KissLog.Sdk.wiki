@@ -54,14 +54,14 @@ The temporary files are automaticaly discarded at the end of the Http Request.
 
 ## Acquiring ILogger instance
 
-An ILogger instance is created automatically per each Http Request.
+An ILogger instance is created and shared automatically per each Http Request.
 
-To retreive the ILogger instance, use one of the build-in Factory methods.
+To retreive the ILogger, use `Logger.Factory.Get()` factory method.
 
-Calling **LoggerFactory.GetInstance()** multiple times will return the same ILogger instance per Http Request.
+Calling this method multiple times will return the same `ILogger` instance per Http Request.
 
 | Usage |
 | :--- |
-| ILogger logger = Logger.Factory.Get(string categoryName = "Default"); |
+| `ILogger logger = Logger.Factory.Get(string categoryName = "Default");` |
 
 ILogger can be integrated using [Dependency Injection](Dependency-Injection), and, in most of the situations, you won't need to create the ILogger instance manually.
