@@ -25,4 +25,5 @@
 
 ## Adapters
 
-- [log4net Adapter](log4net-KissLog-adapter)
+- [log4net adapter](log4net-KissLog-adapter)
+- [NLog adapter](NLog-KissLog-adapter)

@@ -1,6 +1,6 @@
 Apache [log4Net](https://logging.apache.org/log4net/) library represents a tool which helps the programmers to output log statements to a variety of output targets.
 
-KissLog provides `log4net` integration, which allows developers to save `log4net` messages to KissLog cloud.
+KissLog provides `log4net` integration, which allows developers to save `log4net` messages to KissLog.net cloud.
 
 Before starting, please make sure that KissLog has been installed by following the **Install Instructions**.
 
