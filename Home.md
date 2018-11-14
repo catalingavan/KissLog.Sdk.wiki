@@ -21,3 +21,8 @@ If you can't find what you are looking for, please [open an issue](../issues/new
 - [Custom MongoDb output](Custom-MongoDb-output)
 
 ### [Basic usage](ILogger)
+
+### Adapters
+
+- [log4net adapter](log4net-adapter)
+- [NLog adapter](NLog-adapter)
