@@ -22,3 +22,7 @@
   - [Unity](Dependency-Injection#Unity)
   - [Ninject](Dependency-Injection#Ninject)
   - [Autofac](Dependency-Injection#Autofac)
+
+## Adapters
+
+- [log4net Adapter](log4net-KissLog-adapter)
