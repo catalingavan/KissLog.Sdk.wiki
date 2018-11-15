@@ -4,7 +4,7 @@ Welcome to KissLog Wiki
 
 This section contains documentation and examples of using KissLog framework.
 
-If you can't find what you are looking for, please [open an issue](../issues/new).
+If you are in trouble, or if you have questions or suggestions, please [open an issue](../issues/new).
 
 ## Quick start
 
