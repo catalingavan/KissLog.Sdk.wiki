@@ -1,4 +1,4 @@
-# ![KissLog logo](https://kisslog.net/content/images/kissLogLogos/logo_32.png) KissLog.net on-premises
+# KissLog.net on-premises
 
 KissLog can be installed on-premises. This way, the logs will be saved and accessed from local network, only.
 
