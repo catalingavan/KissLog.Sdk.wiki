@@ -1,9 +1,12 @@
 ```csharp
 public class LogListenerParser
 {
+    public List<string> UrlsToIgnore = new List<string>();
+    public List<string> ContentTypesToIgnore = new List<string>();
+
     public virtual bool ShouldLog(FlushLogArgs args, ILogListener logListener);
     public virtual bool ShouldLog(LogMessage logMessage, ILogListener logListener);
-    public virtual void AlterDataBeforePersisting(FlushLogArgs args);
+    public virtual void BeforeFlush(FlushLogArgs args, ILogListener logListener);
 }
 ```
 

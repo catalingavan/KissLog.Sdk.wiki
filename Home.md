@@ -4,7 +4,7 @@ Welcome to KissLog Wiki
 
 This section contains documentation and examples of using KissLog framework.
 
-If you are in trouble, or if you have questions or suggestions, please [open an issue](https://github.com/catalingavan/KissLog-net/issues/new).
+If you are in trouble, or if you have questions or suggestions, please [open an issue](https://github.com/KissLog-net/KissLog.Sdk/issues).
 
 ## Quick start
 
