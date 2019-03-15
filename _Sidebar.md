@@ -27,3 +27,5 @@
 
 - [log4net adapter](log4net-adapter)
 - [NLog adapter](NLog-adapter)
+
+## [Change log](ChangeLog)

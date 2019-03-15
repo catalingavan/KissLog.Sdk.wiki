@@ -1,6 +1,6 @@
 ## KissLog 3.0.0
 
-Release date: 14-03-2019
+Release date: 15-03-2019
 
 ### Logger
 
