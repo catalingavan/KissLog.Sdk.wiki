@@ -1,3 +1,9 @@
+## KissLog 3.1.0
+
+Release date: 26-03-2019
+
+Starting with this version, Response.ContentLength will be automatically logged for all the HTTP requests.
+
 ## KissLog 3.0.0
 
 Release date: 15-03-2019
