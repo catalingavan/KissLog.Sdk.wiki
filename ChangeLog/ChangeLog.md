@@ -1,3 +1,39 @@
+## KissLog 3.1.1
+
+Release date: 27-03-2019
+
+### Options
+
+New methods and properties:
+
+```csharp
+public class Options
+{
+    // runtime handler used to include / exclude ResponseBody
+    ShouldLogResponseBody(Func<ILogListener, FlushLogArgs, bool, bool> handler) => defaultValue;
+}
+```
+
+Usage:
+
+```csharp
+void Application_Start()
+{
+    KissLogConfiguration.Options
+        .ShouldLogResponseBody((ILogListener listener, FlushLogArgs args, bool defaultValue) =>
+        {
+            if ((int) args.WebRequestProperties.Response.HttpStatusCode >= 400)
+            {
+                // explicitly log the ResponseBody if the HTTP request was unsuccessful
+                return true;
+            }
+
+            // use the defaultValue (which is calculated based on the Response Content-Type header)
+            return defaultValue;
+        });
+}
+```
+
 ## KissLog 3.1.0
 
 Release date: 26-03-2019
