@@ -1,4 +1,4 @@
-# ![KissLog logo](https://kisslog.net/content/images/kissLogLogos/logo_32.png) KissLog-net Wiki
+# ![KissLog logo](https://kisslog.net/cdn/KissLog/logos/32.png) KissLog-net Wiki
 
 Welcome to KissLog Wiki
 
@@ -26,3 +26,5 @@ If you are in trouble, or if you have questions or suggestions, please [open an 
 
 - [log4net adapter](log4net-adapter)
 - [NLog adapter](NLog-adapter)
+
+### [Change log](ChangeLog)
