@@ -8,16 +8,16 @@
 - [AspNet WebApi](Install-AspNet-WebApi)
 - [AspNet MVC](Install-AspNet-Mvc)
 
+## [Configuration](Configuration)
+
+- [Dependency Injection](Dependency-Injection)
+
 ## [Logs output](Logs-Output)
 
 - [Local text files](Local-text-files-output)
 - [KissLog cloud](KissLogApiListener)
-- [Custom output](Custom-output)
+- [Custom implementation](Custom-output)
   - [MongoDb example](Custom-MongoDb-output)
-
-## [Configuration](Configuration)
-
-- [Dependency Injection](Dependency-Injection)
 
 ## Adapters
 

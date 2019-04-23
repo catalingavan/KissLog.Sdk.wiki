@@ -1,5 +1,3 @@
-# Configuration
-
 KissLog can be configured by using the `KissLogConfiguration` class.
 
 ```csharp
