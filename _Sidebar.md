@@ -15,13 +15,9 @@
 - [Custom output](Custom-output)
   - [MongoDb example](Custom-MongoDb-output)
 
-## Configuration
+## [Configuration](Configuration)
 
 - [Dependency Injection](Dependency-Injection)
-  - [.NET Core](Dependency-Injection#Net-Core)
-  - [Unity](Dependency-Injection#Unity)
-  - [Ninject](Dependency-Injection#Ninject)
-  - [Autofac](Dependency-Injection#Autofac)
 
 ## Adapters
 
