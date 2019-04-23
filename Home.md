@@ -8,19 +8,19 @@ If you are in trouble, or if you have questions or suggestions, please [open an 
 
 ## Quick start
 
+### [Usage](Usage)
+
 ### Install instructions
 
 - [.NET Core](Install-Net-Core)
 - [AspNet WebApi](Install-AspNet-WebApi)
 - [AspNet MVC](Install-AspNet-Mvc)
 
-### Logs output(Logs-Output)
+### [Logs output](Logs-Output)
 
 - [Local text files output](Local-text-files-output)
 - [KissLog cloud](KissLogApiListener)
 - [Custom MongoDb output](Custom-MongoDb-output)
-
-### [Basic usage](Usage)
 
 ### Adapters
 

@@ -1,12 +1,12 @@
 ## [KissLog-net wiki](Home)
 
+## [Usage](Usage)
+
 ## Install Instructions
 
 - [.NET Core](Install-Net-Core)
 - [AspNet WebApi](Install-AspNet-WebApi)
 - [AspNet MVC](Install-AspNet-Mvc)
-
-## [Usage](Usage)
 
 ## [Logs output](Logs-Output)
 
