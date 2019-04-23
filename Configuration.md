@@ -1,6 +1,6 @@
 # Configuration
 
-KissLog is configured by using the `KissLogConfiguration` class.
+KissLog can be configured by using the `KissLogConfiguration` class.
 
 ```csharp
 public static class KissLogConfiguration
