@@ -274,3 +274,11 @@ public Startup()
         });
 }
 ```
+
+---
+
+### Related references
+
+* [Usage](Usage) - KissLog usage
+* [ILogger](ILogger) - Core logging component
+* [Logs output](Logs-Output) - How to save the logs

@@ -89,5 +89,6 @@ As a result, when saving the logs, the `ILogListener` will have access to all th
 
 ### Related references
 
+* [Configuration](Configuration) - KissLog configuration
 * [ILogger](ILogger) - Core logging component
 * [Logs output](Logs-Output) - How to save the logs
