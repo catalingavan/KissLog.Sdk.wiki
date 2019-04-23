@@ -6,7 +6,7 @@
 - [AspNet WebApi](Install-AspNet-WebApi)
 - [AspNet MVC](Install-AspNet-Mvc)
 
-## [Usage](ILogger)
+## [Usage](Usage)
 
 ## [Logs output](Logs-Output)
 
