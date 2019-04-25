@@ -35,11 +35,11 @@ You will not: (a) copy or use the Software in any manner except as expressly per
 
 ## 5. SOFTWARE UPDATES
 
-The Vendor shall be entitled from time to time to issue updates to the Software, but shall not be obligated to provide updates. This function is enabled for a period of 12 months starting from the initiation of the contract.
+For a period of 12 months starting from the initiation of the contract, the Vendor shall be entitled to issue updates to the Software, but shall not be obligated to provide updates.
 
-## 6. TECHNICAL SUPPORT
+## 6. REFUND POLICY
 
-Vendor shall provide techical support at its own discretion, without any guarantees or declarations. Vendor cannot accept liability for damage or loss of data, property or harware loss due to the provision of techincal support. Vendor reserves the right to decide that resolving the problem is beyond the scope of technical support. Vendor reserves the right to refuse, suspend or terminate the provision of techincal support at its own discretion.
+KissLog values any feedback from the customers and does everything to fix all possible issues. However, we have no refund policy on our Software. We do this because we offer free, fully functional Trial versions of the Software which can be used for the purpose of testing the Software.
 
 ## 7. TERMINATION
 

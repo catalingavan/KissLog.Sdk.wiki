@@ -1,6 +1,6 @@
 # KissLog Trial End-user License Agreement
 
-This is a trial (temporary) license which allows you to test KissLog on-premises.
+This is a trial (temporary) license which allows you to use KissLog on-premises for testing purposes.
 
 This document is a legal agreement (the "Agreement") between KISS Software SRL ("We", "Us", "Vendor") and you or the organization on whose behalf you are entering into this agreement ("You") in relation to KissLog.net on-premises (the "Software") you have downloaded or received in connection with this Agreement.
 
@@ -19,7 +19,7 @@ Subject to the payment of the fee required and subject to the Terms and Conditio
 
 ## 2. SOFTWARE DEPLOYMENT
 
-You may deploy and install the Software on any server which is directly under Your control.
+You may deploy and install the Software on any server which is directly under Your control, for the sole purpose of testing the Software for the duration of the Trial period.
 
 You may not deploy and/or install the Software on a customers server.
 
@@ -27,37 +27,33 @@ You may not deploy and/or install the Software on a customers server.
 
 The Software may only be used by applications, frameworks, or elements (collectively referred to as an "Application" or "Applications") that You develop.
 
-You may not use this Software by applications in Production - used by customers.
+You may not use this Software in Production environment.
 
 ## 4. RESTRICTIONS
 
 You will not: (a) copy or use the Software in any manner except as expressly permitted in this Agreement; (b) use or deploy the Software on any server in excess of the section 2; (c) transfer, sell, rent, lease, lend, distribute or sublicense the Software to any third party; (d) reverse engineer, disassemble, or decompile the Software (except to the extent such restrictions are prohibited by law); (e) alter, modify, enhance or prepare any derivative work from or of the Software; (f) alter or remove any proprietary notices in the SOftware; (g) make available to any third party the functionality of the Software.
 
-## 5. TECHNICAL SUPPORT
-
-Vendor shall provide techical support at its own discretion, without any guarantees or declarations. Vendor cannot accept liability for damage or loss of data, property or harware loss due to the provision of techincal support. Vendor reserves the right to decide that resolving the problem is beyond the scope of technical support. Vendor reserves the right to refuse, suspend or terminate the provision of techincal support at its own discretion.
-
-## 6. TERMINATION
+## 5. TERMINATION
 
 This License Agreement and Your right to use the Software will terminate immediately without notice if You fail to comply with the terms and conditions of this License Agreement. Upon termination, You agree to immediately cease using and destroy the Software, including all accompanying documents.
 
-## 7. DISCLAIMER OF WARRANTY
+## 6. DISCLAIMER OF WARRANTY
 
 The Author of this Software expresesly disclaims any warranty for the Software. The Software and any related documentation is provided "as is" without warranty of any kind, either express or implied, including, without limitation, the implied warranties or merchantability, fitness for a particular purpose, or non-infrigement. We do not guarantee that the operation of the Software or the code it produces will be uninterrupted or error-free, and you acknowledge that it is not technically practicable for us to do so.
 
-## 8. LIMITATION OF LIABILITIES
+## 7. LIMITATION OF LIABILITIES
 
 To the maximul extent permitted by applicable law, in no event shall we or our suppliers be liable for any special, incidental, indirect or consequential damages watsoever (including, without limitation, damages for loss of business profits, business interruption, loss of business information or any other pecuinary law) arising out of the use of or inability to use the software, even if we have been advised of the possibility of such damages. In any case, out entire liability under any provision of this license agreement shall be limited to the amount actually paid by you for the software.
 
-## 9. VERIFICATION
+## 8. VERIFICATION
 
 We or a certified auditor acting on Our behalf, may, upon its reasonable request and at its expense, audit You with respect to the use of the Software. Such audit may be conducted by mail, electronic means or through an in-person visit to Your place of business. Any such in-person audit shall be conducted during regular business hours at Your facilities and shall not unreasonably interfere with Your business activities. We shall not remove, copy, or redistribute any electronic material during the course of an audit. If an audit reveals that You are using the Software in a way that is in material violation of the terms of the License Agreement, then You shall pay Our reasonable costs of conducting the audit. In the case of a material violation, You agree to pay Us any amounts owing that are attributable to the unauthorized use. In the alternative, We reserve the right, at Our sole option, to terminate the licenses for the Software.
 
-## 10. THIRD PARTY SOFTWARE
+## 9. THIRD PARTY SOFTWARE
 
 The Software may contain third party open-source software which requires notices and/or additional terms and conditions. Such required third party software notices and/or additional terms and conditions are located in the NOTICES file accompanying the Software distribution (also available at https://kisslog.net/Overview/Third-Party-Licenses), and are made a part of and incorporated by reference into this Agreement. By accepting this Agreement, you are also accepting the additional terms and conditions, if any, set forth therein.
 
-## 11. MISCELLANEOUS
+## 10. MISCELLANEOUS
 
 The license granted herein applies only to the version of the Software available when purchased in connection with the terms of this License Agreement. Any previous or subsequent license granted to You for use of the Software shall be governed by the terms and conditions of the agreement entered in connection with purchase of that version of the Software. You agree that you will comply with all applicable laws and regulations with respect to the Software, including without limitation all export and re-export control laws and regulations.
 
