@@ -23,18 +23,17 @@ Subject to the payment of the free required and subject to the terms and conditi
 
 You may install and host the Software in connection with unlimited domains, sub-domains, on unlimited servers, which are directly under Your control.
 
-You may not redistribute the Software as part of a product, "appliance" or "virtual server". You may not redistribute the Software on any server which is not 
-directly under Your control.
+You may not redistribute the Software as part of a product, "appliance" or "virtual server". You may not redistribute the Software on any server which is not directly under Your control.
 
 ## 3. Software Usage
 
 The Software may only be used by applications, frameworks, or elements (collectively referred to as an "Application" or "Applications") that You develop.
 
-You are required to ensure that the Software is not reused by or with any applications other than those with wich You develop.
+You are required to ensure that the Software is not used by or with any applications other than those with wich You develop.
 
 ## 4. Restrictions and Copyright
 
-UNDER NO CIRCUMSTANCES MAY THE SOURCE CODE OR THE COMPILED PRODUCT BE USED AS THE BASIS FOR A PRODUCT THAT CONTAINS THE SAME, OR SUBSTANTIALLY THE SAME, FUNCTIONALITY AS THE SPFTWARE.
+UNDER NO CIRCUMSTANCES MAY THE SOURCE CODE OR THE COMPILED PRODUCT BE USED AS THE BASIS FOR A PRODUCT THAT CONTAINS THE SAME, OR SUBSTANTIALLY THE SAME, FUNCTIONALITY AS THE SOFTWARE.
 
 All title and copyrights in and to the Software (including but not limited to any JavaScript, CSS, images, text), and any copies of the Software are owned by Us.
 
@@ -77,7 +76,7 @@ We or a certified auditor acting on Our behalf, may, upon its reasonable request
 
 ## 10. Third Party Software
 
-The Software contains third party open-source software which requires notices and/or additional terms and conditions. Such required third party software notices and/or additional terms and conditions are located in the NOTICES file accompanying the Software distribution (also available at https://kisslog.net/Overview/Third-Party-Licenses), and are made a part of and incorporated by reference into this Agreement. By accepting this Agreement, you are also accepting the additional terms and conditions, if any, set forth therein.
+The Software contains third party open-source software which requires notices and/or additional terms and conditions. Such required third party software notices and/or additional terms and conditions are available at https://kisslog.net/Overview/Third-Party-Licenses, and are part of this Agreement. By accepting this Agreement, you are also accepting the additional terms and conditions, if any, set forth therein.
 
 ## 11. Miscellaneous
 
