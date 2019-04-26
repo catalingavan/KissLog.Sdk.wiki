@@ -51,8 +51,6 @@ You may not:
 1. alter or remove any proprietary notices in the Software
 1. make available to any third party the functionality of the Software
 
-
-
 ## 5. Limited Warranty
 
 NO WARRANTIES. We expressly disclaim any warranty for the Software. The Software and any related documentation is provided "as is" without warranty of any kind, either expressed or implied, including, without limitation, the implied warranties of merchantability, fitness for a particular purpose, or non-infringement.
@@ -81,7 +79,7 @@ We or a certified auditor acting on Our behalf, may, upon its reasonable request
 
 The Software contains third party open-source software which requires notices and/or additional terms and conditions. Such required third party software notices and/or additional terms and conditions are located in the NOTICES file accompanying the Software distribution (also available at https://kisslog.net/Overview/Third-Party-Licenses), and are made a part of and incorporated by reference into this Agreement. By accepting this Agreement, you are also accepting the additional terms and conditions, if any, set forth therein.
 
-## 11. MISCELLANEOUS
+## 11. Miscellaneous
 
 You agree to be identified as a customer of ours and You agree that We may refer to You by name, trade name and trademark, if applicable, and may briefly describe Your business in our marketing materials and web site.
 
