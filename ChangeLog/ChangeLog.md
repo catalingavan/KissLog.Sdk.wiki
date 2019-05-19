@@ -1,3 +1,87 @@
+## KissLog 3.2.0
+
+Release date: 19-05-2019
+
+### Breaking changes
+
+*Environment* configuration has been removed.
+
+Old usage:
+
+```chsarp
+KissLogConfiguration.Listeners.Add(new KissLogApiListener(
+    Configuration["KissLog.OrganizationId"],
+    Configuration["KissLog.ApplicationId"],
+    Configuration["KissLog.Environment"]
+));
+```
+
+New usage:
+
+```chsarp
+KissLogConfiguration.Listeners.Add(new KissLogApiListener(new KissLog.Apis.v1.Auth.Application(
+    Configuration["KissLog.OrganizationId"],
+    Configuration["KissLog.ApplicationId"])
+));
+```
+
+### Options
+
+New methods and properties:
+
+```csharp
+public class Options
+{
+    // runtime handler used add search keywords for a request
+    AddRequestKeywords(Func<FlushLogArgs, IEnumerable<string>> handler) => null;
+}
+```
+
+Usage:
+
+```csharp
+void Application_Start()
+{
+    KissLogConfiguration.Options
+        .AddRequestKeywords((FlushLogArgs args) =>
+        {
+            if ((int)args.WebRequestProperties.Response.HttpStatusCode >= 400)
+            {
+                if(args.WebRequestProperties.Url.LocalPath.Contains("/checkout/process"))
+                {
+                    // find "/checkout/process" unsuccessful Request
+                    // by searching for "checkoutFailed" keyword
+                    return new[] { "checkoutFailed" };
+                }
+            }
+
+            return null;
+        });
+}
+```
+
+### General improvements and fixes
+
+Creating multiple log categories would not work in some scenarios.
+This issue has been fixed.
+
+```csharp
+public void Foo(string sqlScript)
+{
+    Logger.Factory.Get().Debug("Foo started");
+
+    Logger.Factory.Get("EntityFramework").Debug(new Args("ExecuteSqlCommand script", sqlScript));
+
+    _db.Database.ExecuteSqlCommand(new RawSqlString(sqlScript));
+
+    Logger.Factory.Get().Debug("Foo completed");
+
+    return View();
+}
+```
+
+`KissLogApiListener` has been improved.
+
 ## KissLog 3.1.1
 
 Release date: 27-03-2019
