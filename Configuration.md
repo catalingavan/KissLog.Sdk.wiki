@@ -15,10 +15,9 @@ Represents the collection of log listeners.
 ```csharp
 public Startup()
 {
-    KissLogConfiguration.Listeners.Add(new KissLogApiListener(
+    KissLogConfiguration.Listeners.Add(new KissLogApiListener(new KissLog.Apis.v1.Auth.Application(
         Configuration["KissLog.OrganizationId"],
-        Configuration["KissLog.ApplicationId"],
-        null
+        Configuration["KissLog.ApplicationId"])
     ));
 
     KissLogConfiguration.Listeners.Add(

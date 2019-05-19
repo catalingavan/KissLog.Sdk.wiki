@@ -15,28 +15,20 @@ Contents
 ## Constructor
 
 ```csharp
-public class KissLogApiListener(string organizationId, string applicationId, string environment)
+public class KissLogApiListener(KissLog.Apis.v1.Auth.Application application)
 ```
 
 **Parameters**
 
-1. `string` organizationId <br>
-   Organization ID identifier found on Application Configuration page
-
-2. `string` applicationId <br>
-   Application ID identifier found on Application Configuration page
-
-3. `string` environment (optional) <br>
-   The current environment on which the application is running
+1. `KissLog.Apis.v1.Auth.Application` application <br>
+   Application identifier found on Application Configuration page
 
 ## Usage
 
 ```csharp
-KissLogConfiguration.Listeners.Add(
-    new KissLogApiListener(
+KissLogConfiguration.Listeners.Add(new KissLogApiListener(new KissLog.Apis.v1.Auth.Application(
         "Organization ID",
-        "Application ID",
-        "Production"
+        "Application ID")
     )
 );
 ```
