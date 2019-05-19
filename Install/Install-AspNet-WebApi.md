@@ -25,7 +25,6 @@ Replace `Organization ID` and `Application ID` with corresponding values from Ap
   <appSettings>
     <add key="KissLog.OrganizationId" value="Organization ID" />
     <add key="KissLog.ApplicationId" value="Application ID" />
-    <add key="KissLog.Environment" value="" />
   </appSettings>
 </configuration>
 ```
@@ -44,7 +43,7 @@ namespace KissLog.Samples.WebApi
         {
             GlobalConfiguration.Configure(WebApiConfig.Register);
 
-            RegisterKissLogListeners();
+            ConfigureKissLog();
         }
 
         protected void Application_Error(object sender, EventArgs e)
@@ -57,13 +56,12 @@ namespace KissLog.Samples.WebApi
             }
         }
 
-        private void RegisterKissLogListeners()
+        private void ConfigureKissLog()
         {
-            // cloud listener
-            KissLogConfiguration.Listeners.Add(new KissLogApiListener(
+            // KissLog cloud listener
+            KissLogConfiguration.Listeners.Add(new KissLogApiListener(new KissLog.Apis.v1.Auth.Application(
                 ConfigurationManager.AppSettings["KissLog.OrganizationId"],
-                ConfigurationManager.AppSettings["KissLog.ApplicationId"],
-                ConfigurationManager.AppSettings["KissLog.Environment"]
+                ConfigurationManager.AppSettings["KissLog.ApplicationId"])
             ));
         }
 

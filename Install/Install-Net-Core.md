@@ -22,8 +22,7 @@ Replace `Organization ID` and `Application ID` with corresponding values from Ap
 ```javascript
 {
     "KissLog.OrganizationId": "Organization ID",
-    "KissLog.ApplicationId": "Application ID",
-    "KissLog.Environment": null
+    "KissLog.ApplicationId": "Application ID"
 }
 ```
 
@@ -61,6 +60,8 @@ namespace KissLog.Samples.AspNetCore
 
         public void Configure(IApplicationBuilder app, IHostingEnvironment env)
         {
+            ConfigureKissLog();
+
             if (env.IsDevelopment())
             {
                 app.UseDeveloperExceptionPage();
@@ -80,17 +81,14 @@ namespace KissLog.Samples.AspNetCore
                     name: "default",
                     template: "{controller=Home}/{action=Index}/{id?}");
             });
-
-            RegisterKissLogListeners();
         }
 
-        private void RegisterKissLogListeners()
+        private void ConfigureKissLog()
         {
-            // cloud listener
-            KissLogConfiguration.Listeners.Add(new KissLogApiListener(
+            // KissLog cloud listener
+            KissLogConfiguration.Listeners.Add(new KissLogApiListener(new KissLog.Apis.v1.Auth.Application(
                 Configuration["KissLog.OrganizationId"],
-                Configuration["KissLog.ApplicationId"],
-                Configuration["KissLog.Environment"]
+                Configuration["KissLog.ApplicationId"])
             ));
         }
     }
