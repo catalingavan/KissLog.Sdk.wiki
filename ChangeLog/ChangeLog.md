@@ -19,12 +19,9 @@ public class Startup
                 Configuration["KissLog.ApplicationId"])
             ));
 
-            options.Listeners.Add(
-                new LocalTextFileListener(
-                    new TextFileFormatter(),
-                    Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Logs")
-                )
-            );
+            options.Options.ShouldLogResponseBody((logListener, logArgs, defaultValue) => {
+                return logArgs.WebRequestProperties.Response.HttpStatusCode >= System.Net.HttpStatusCode.BadRequest;
+            });
         });
 
         app.UseMvc();
