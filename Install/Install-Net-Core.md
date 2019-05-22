@@ -60,8 +60,6 @@ namespace KissLog.Samples.AspNetCore
 
         public void Configure(IApplicationBuilder app, IHostingEnvironment env)
         {
-            ConfigureKissLog();
-
             if (env.IsDevelopment())
             {
                 app.UseDeveloperExceptionPage();
@@ -71,9 +69,13 @@ namespace KissLog.Samples.AspNetCore
 
             app.UseSession();
 
-            // make sure it is added after app.UseStaticFiles() and app.UseSession(),
-            // and before app.UseMvc()
-            app.UseKissLogMiddleware();
+            // make sure it is added after app.UseStaticFiles() and app.UseSession(), and before app.UseMvc()
+            app.UseKissLogMiddleware(options => {
+                options.Listeners.Add(new KissLogApiListener(new KissLog.Apis.v1.Auth.Application(
+                    Configuration["KissLog.OrganizationId"],
+                    Configuration["KissLog.ApplicationId"])
+                ));
+            });
 
             app.UseMvc(routes =>
             {
@@ -81,15 +83,6 @@ namespace KissLog.Samples.AspNetCore
                     name: "default",
                     template: "{controller=Home}/{action=Index}/{id?}");
             });
-        }
-
-        private void ConfigureKissLog()
-        {
-            // KissLog cloud listener
-            KissLogConfiguration.Listeners.Add(new KissLogApiListener(new KissLog.Apis.v1.Auth.Application(
-                Configuration["KissLog.OrganizationId"],
-                Configuration["KissLog.ApplicationId"])
-            ));
         }
     }
 }

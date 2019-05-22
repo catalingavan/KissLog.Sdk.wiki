@@ -1,3 +1,38 @@
+## KissLog.AspNetCore 2.2.1
+
+Release date: 21-05-2019
+
+Implemented `app.UseKissLogMiddleware(options)` overload.
+
+Usage
+
+```chsarp
+public class Startup
+{
+    public void Configure(IApplicationBuilder app, IHostingEnvironment env)
+    {
+        app.UseStaticFiles();
+
+        app.UseKissLogMiddleware(options => {
+            options.Listeners.Add(new KissLogApiListener(new KissLog.Apis.v1.Auth.Application(
+                Configuration["KissLog.OrganizationId"],
+                Configuration["KissLog.ApplicationId"])
+            ));
+
+            options.Listeners.Add(
+                new LocalTextFileListener(
+                    new TextFileFormatter(),
+                    Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Logs")
+                )
+            );
+        });
+
+        app.UseMvc();
+    }
+}
+
+```
+
 ## KissLog 3.2.0
 
 Release date: 19-05-2019
