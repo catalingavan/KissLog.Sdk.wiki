@@ -1,4 +1,4 @@
-These steps describe how to install and configure KissLog for a .NET Windows / Console applications.
+These steps describe how to install and configure KissLog for a Windows / Console application.
 
 Steps
 

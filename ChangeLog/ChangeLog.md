@@ -1,6 +1,6 @@
 ## KissLog 3.3.0
 
-Implemented logging integration with Windows / Console applications.
+Implemented logging integration for Windows / Console applications.
 
 Usage
 
