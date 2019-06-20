@@ -1,3 +1,38 @@
+## KissLog 3.3.0
+
+Implemented logging integration with Windows / Console applications.
+
+Usage
+
+```csharp
+namespace ConsoleApp_sample
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            ILogger logger = new Logger(url: "Main");
+
+            try
+            {
+                logger.Debug("Hello world from Console application!");
+            }
+            catch (Exception ex)
+            {
+                logger.Error(ex);
+                throw;
+            }
+            finally
+            {
+                Logger.NotifyListeners(logger);
+            }
+        }
+    }
+}
+```
+
+![Console app logs](https://kisslog.net/cdn/wiki/ConsoleApp/example.png "Console app logs")
+
 ## KissLog.AspNetCore 2.2.1
 
 Release date: 21-05-2019

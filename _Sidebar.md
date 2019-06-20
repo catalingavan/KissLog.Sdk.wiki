@@ -2,11 +2,14 @@
 
 ## [Usage](Usage)
 
+- [Windows / Console apps](Usage-for-WindowsApps)
+
 ## Install Instructions
 
 - [.NET Core](Install-Net-Core)
 - [AspNet WebApi](Install-AspNet-WebApi)
 - [AspNet MVC](Install-AspNet-Mvc)
+- [Windows / Console apps](Install-WindowsApp)
 
 ## [Configuration](Configuration)
 

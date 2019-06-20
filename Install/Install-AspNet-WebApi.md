@@ -18,7 +18,7 @@ PM> Install-Package KissLog.AspNet.WebApi
 
 ### 2. Update web.config
 
-Replace `Organization ID` and `Application ID` with corresponding values from Application Settings page.
+Replace `Organization ID` and `Application ID` with corresponding values from KissLog account page.
 
 ```xml
 <configuration>

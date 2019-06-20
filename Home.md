@@ -10,11 +10,14 @@ If you are in trouble, or if you have questions or suggestions, please [open an 
 
 ### [Usage](Usage)
 
+- [Windows / Console apps](Usage-for-WindowsApps)
+
 ### Install instructions
 
 - [.NET Core](Install-Net-Core)
 - [AspNet WebApi](Install-AspNet-WebApi)
 - [AspNet MVC](Install-AspNet-Mvc)
+- [Windows / Console apps](Install-WindowsApp)
 
 ## [Configuration](Configuration)
 
