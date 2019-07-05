@@ -66,6 +66,11 @@ namespace KissLog.Samples.AspNetMvc
             {
                 var logger = Logger.Factory.Get();
                 logger.Error(exception);
+
+                if(logger.AutoFlush() == false)
+                {
+                    Logger.NotifyListeners(logger);
+                }
             }
         }
  

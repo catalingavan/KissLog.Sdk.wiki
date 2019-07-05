@@ -1,3 +1,54 @@
+## KissLog 3.4.0
+
+Release date: 05-07-2019
+
+### Improvements
+
+Implemented `logger.AddCustomProperty(key, value)` method.
+
+Custom properties can be viewed from the RequestLog view, and they can be accessed from within the Alerts JavaScript context.
+
+Usage
+
+```csharp
+[HttpPost]
+public IActionResult CompleteCheckout(CheckoutViewModel model)
+{
+    ILogger logger = Logger.Factory.Get();
+
+    logger.AddCustomProperty("IsHighPriority", true);
+    logger.AddCustomProperty("BillingValue", 1320.04);
+    logger.AddCustomProperty("Customer", "Ante Manufacturing Com");
+}
+```
+
+![Custom properties](https://kisslog.net/cdn/wiki/RequestLog/customProperties.png "Custom properties")
+
+### Breaking changes
+
+For **.NET MVC** and **.NET WebApi** applications, `Application_Error` method needs to be updated to ensure that KissLog logs startup exceptions.
+
+This is achieved by using the `Logger.NotifyListeners(logger)` method.
+
+New usage:
+
+```chsarp
+protected void Application_Error(object sender, EventArgs e)
+{
+    Exception exception = Server.GetLastError();
+    if (exception != null)
+    {
+        var logger = Logger.Factory.Get();
+        logger.Error(exception);
+
+        if(logger.AutoFlush() == false)
+        {
+            Logger.NotifyListeners(logger);
+        }
+    }
+}
+```
+
 ## KissLog 3.3.0
 
 Implemented logging integration for Windows / Console applications.

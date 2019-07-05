@@ -24,6 +24,8 @@ PM> Install-Package KissLog.Apis.v1
 
 Register the KissLog cloud listener at application startup.
 
+Please make sure you update the `KissLogApiListener.UseAsync` property to **false**;
+
 ```csharp
 using KissLog;
 using KissLog.Apis.v1.Listeners;

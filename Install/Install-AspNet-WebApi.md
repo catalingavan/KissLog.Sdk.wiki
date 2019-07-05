@@ -53,6 +53,11 @@ namespace KissLog.Samples.WebApi
             {
                 var logger = Logger.Factory.Get();
                 logger.Error(exception);
+
+                if(logger.AutoFlush() == false)
+                {
+                    Logger.NotifyListeners(logger);
+                }
             }
         }
 
