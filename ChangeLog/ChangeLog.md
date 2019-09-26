@@ -1,3 +1,29 @@
+## KissLog.AspNetCore 2.4.2
+
+Release date: 26-09-2019
+
+Commit: https://github.com/KissLog-net/KissLog.Sdk/commit/8c9e2885f1629b6118932f25774d05ce7261fcda
+
+Fixes: https://github.com/KissLog-net/KissLog.Sdk/issues/15
+
+KissLog.AspNetCore is now compatible with **.NET Core 3.0**
+
+## KissLog.AspNet.Mvc 3.4.1
+
+Release date: 26-09-2019
+
+Commit: https://github.com/KissLog-net/KissLog.Sdk/commit/8c9e2885f1629b6118932f25774d05ce7261fcda
+
+Added exception handling when trying to read Request/Response stream.
+
+## KissLog.AspNet.WebApi 3.4.1
+
+Release date: 26-09-2019
+
+Commit: https://github.com/KissLog-net/KissLog.Sdk/commit/8c9e2885f1629b6118932f25774d05ce7261fcda
+
+Added exception handling when trying to read Request/Response stream.
+
 ## KissLog 3.4.0
 
 Release date: 05-07-2019
