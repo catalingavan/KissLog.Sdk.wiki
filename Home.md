@@ -19,7 +19,7 @@ If you are in trouble, or if you have questions or suggestions, please [open an 
 - [AspNet MVC](Install-AspNet-Mvc)
 - [Windows / Console apps](Install-WindowsApp)
 
-## [Configuration](Configuration)
+### [Configuration](Configuration)
 
 - [Dependency Injection](Dependency-Injection)
 

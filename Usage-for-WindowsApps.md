@@ -1,4 +1,4 @@
-For Windows / Console applications, we need to create and flush the **ILogger** manually.
+For Windows / Console applications, we need to create and flush the [ILogger](ILogger) manually.
 
 This can be achieved by using a **try-catch-finally** block.
 
@@ -28,7 +28,7 @@ class Program
 }
 ```
 
-The captured log messages will be persisted only when the `Logger.NotifyListeners(logger)` method is invoked.
+Flushing the logger in the **finally** block ensures that the `ILogListener.OnFlush(FlushLogArgs args)` method will get invoked.
 
 ## Acquire logger instance
 
@@ -36,9 +36,9 @@ The captured log messages will be persisted only when the `Logger.NotifyListener
 ILogger logger = new Logger(url: "MethodName");
 ```
 
-The `url` parameter is used to identify the method which is being logged.
+The `url` parameter is used as an identifier of the current method which is being executed.
 
-Each different method should create and flush a different instance of **ILogger**.
+Each different method should create and flush a different instance of [ILogger](ILogger).
 
 ```csharp
 class Program
@@ -47,23 +47,33 @@ class Program
     {
         ILogger logger = new Logger(url: "Foo");
 
-        // foo
-
-        Logger.NotifyListeners(logger);
+        try
+        {
+            // execute foo
+        }
+        finally
+        {
+            Logger.NotifyListeners(logger);
+        }
     }
 
     static void Bar()
     {
         ILogger logger = new Logger(url: "Bar");
 
-        // bar
-
-        Logger.NotifyListeners(logger);
+        try
+        {
+            // execute bar
+        }
+        finally
+        {
+            Logger.NotifyListeners(logger);
+        }
     }
 }
 ```
 
-## Example
+## Full example
 
 ```csharp
 namespace ConsoleApp_sample
@@ -93,13 +103,14 @@ namespace ConsoleApp_sample
 
         static void ConfigureKissLog()
         {
-            KissLogConfiguration.Listeners.Add(new KissLogApiListener(new KissLog.Apis.v1.Auth.Application(
-                "0337cd29-a56e-42c1-a48a-e900f3116aa8",
-                "c49f1fa1-00b8-4a43-8bc6-b327c08fb229")
-            )
-            {
-                UseAsync = false
-            });
+            string organizationId = "0337cd29-a56e-42c1-a48a-e900f3116aa8";
+            string applicationId = "c49f1fa1-00b8-4a43-8bc6-b327c08fb229";
+
+            KissLogConfiguration.Listeners.Add(
+                new KissLogApiListener(new KissLog.Apis.v1.Auth.Application(organizationId,applicationId))
+                {
+                    UseAsync = false
+                });
         }
     }
 }

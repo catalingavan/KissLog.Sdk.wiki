@@ -1,25 +1,21 @@
 ```csharp
-public class LogListenerParser
+namespace KissLog
 {
-    public List<string> UrlsToIgnore = new List<string>();
-    public List<string> ContentTypesToIgnore = new List<string>();
+    public class LogListenerParser
+    {
+        public List<string> UrlsToIgnore;
+        public List<string> ContentTypesToIgnore;
 
-    public virtual bool ShouldLog(FlushLogArgs args, ILogListener logListener);
-    public virtual bool ShouldLog(LogMessage logMessage, ILogListener logListener);
-    public virtual void BeforeFlush(FlushLogArgs args, ILogListener logListener);
+        public virtual void BeforeFlush(FlushLogArgs args, ILogListener logListener);
+        public virtual bool ShouldLog(FlushLogArgs args, ILogListener logListener);
+        public virtual bool ShouldLog(LogMessage logMessage, ILogListener logListener);
+    }
 }
 ```
-
-**NuGet Package** &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [KissLog](https://www.nuget.org/packages/KissLog/) <br>
-**Namespace** &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; KissLog
 
 LogListenerParser is the component used by [ILogListener](ILogListener) to determine if a request should be logged or not.
 
 Developers can extend this class and apply custom rules for a log listener.
-
-Contents
-
-* [Example](LogListenerParser#Example)
 
 ## Example
 
@@ -54,6 +50,6 @@ KissLogConfiguration.Listeners.Add(
 
 ---
 
-### Related references
+Related references
 
-* [ILogListener](ILogListener) - component used to persist the logs
+- [ILogListener](ILogListener) - component used by KissLog to save the logs

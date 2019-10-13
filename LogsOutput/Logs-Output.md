@@ -1,130 +1,161 @@
-During an Http Request, ILogger stores the log messages in memory.
+KissLog saves the logs by using log listeners.
 
-Only at the end of the request, the captured information will be persisted to the output locations.
+Log listeners are registered at Application startup, using `KissLogConfiguration.Listeners` container.
 
-This significantly improves the application throughput, avoiding frequent I/O, Network or Database operations.
+An application can use any number of log listeners.
 
-Contents
-
-* [ILogListener](Logs-Output#ILogListener)
-* [Registering log listeners](Logs-Output#Registering-Log-Listeners)
-* [Toggle log listeners](Logs-Output#Toggle-Log-Listeners)
-   1. [Response Status Code](Logs-Output#Response-Status-Code)
-   2. [Log levels](Logs-Output#Log-levels)
-   3. [Custom rules](Logs-Output#Custom-rules)
-
-## ILogListener
-
-Log messages are saved using [ILogListener](ILogListener) targets.
-
-KissLog comes with two built-in listeners:
-
-* [LocalTextFileListener](LocalTextFileListener) - Local text files listener
-* [KissLogApiListener](KissLogApiListener) - KissLog cloud listener
-
-Developers can create [custom output targets](Custom-output) by implementing the ILogListener interface.
-
-## Registering log listeners
-
-Log listeners are registered at Application startup code, using `KissLogConfiguration.Listeners` container.
+Example of registering log listeners:
 
 ```csharp
 protected void Application_Start()
 {
-    KissLogConfiguration.Listeners.Add(new KissLogApiListener());
+    // KissLog.net cloud listener
+    KissLogConfiguration.Listeners.Add(new KissLogApiListener(new KissLog.Apis.v1.Auth.Application(
+        ConfigurationManager.AppSettings["KissLog.OrganizationId"],
+        ConfigurationManager.AppSettings["KissLog.ApplicationId"])
+    ));
 
-    KissLogConfiguration.Listeners.Add(new LocalTextFileListener());
+    // local text file listener
+    KissLogConfiguration.Listeners.Add(new LocalTextFileListener(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Logs"))
+    {
+        FlushTrigger = FlushTrigger.OnFlush
+    });
 }
 ```
 
-## Toggle log listeners
+## How it works
 
-Log listeners can be instructed to omit specific logs, based on several criterias:
+KissLog notifies the log listeners on three events:
 
-1. [Response Status Code](Logs-Output#Response-Status-Code)
-2. [Log levels](Logs-Output#Log-levels)
-3. [Custom rules](Logs-Output#Custom-rules)
+1. At the beggining of the HTTP request
 
-### Response Status Code
+2. Each time a log message is created
 
-By setting MinimumResponseHttpStatusCode, a Log Listener will activate only if the specified condition is met.
+3. At the end of the HTTP request
 
-In the example bellow, the listener will execute only if the Response was unsuccessful.
+## Built-in log listeners
 
-```csharp
-KissLogConfiguration.Listeners.Add(
-    new LocalTextFileListener(new MyTextFormatter(), Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Logs"))
-    {
-        // capture only Status Code >= 400
-        MinimumResponseHttpStatusCode = 400
-    }
-);
-```
+KissLog comes with several built-in log listeners:
 
-### Log levels
+### [KissLogApiListener](KissLogApiListener)
 
-By setting MinimumLogMessageLevel, a Log Listener will persist only the messages of which Log Level criteria is met.
-
-In the example bellow, the listener will discard the log messages where Log Level < Warning, respectively Trace, Debug and Information.
-
-**Note:** Even if all the log messages are discarded, the listener will still get activated.
+This listener saves the logs to KissLog.net / on-premises server.
 
 ```csharp
-KissLogConfiguration.Listeners.Add(
-    new LocalTextFileListener(new MyTextFormatter(), Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Logs"))
-    {
-        // keep Warning, Error and Critical messages
-        MinimumLogMessageLevel = LogLevel.Warning
-    }
-);
-```
-
-### Custom rules
-
-Developers can define custom rules for a log listener, by extending `LogListenerParser` class.
-
-A common scenario is when an API is executed successively, therefore logging all the requests is unnecessary.
-
-In the example bellow, the listener will ignore successful "/api/healthCheck" requests.
-
-Creating **MyLogListenerParser.cs**
-
-```csharp
-public class MyLogListenerParser : LogListenerParser
+protected void Application_Start()
 {
-    public override bool ShouldLog(FlushLogArgs args, ILogListener logListener)
+    KissLogConfiguration.Listeners.Add(new KissLogApiListener(new KissLog.Apis.v1.Auth.Application(
+        ConfigurationManager.AppSettings["KissLog.OrganizationId"],
+        ConfigurationManager.AppSettings["KissLog.ApplicationId"])
+    ));
+}
+```
+
+### [LocalTextFileListener](LocalTextFileListener)
+
+This listener saves the logs to local text files.
+
+```csharp
+protected void Application_Start()
+{
+    KissLogConfiguration.Listeners.Add(new LocalTextFileListener(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Logs"))
     {
-        WebRequestProperties webProperties = args.WebRequestProperties;
-        int responseStatusCode = (int)webProperties.Response.HttpStatusCode;
-        string localPath = webProperties.Url.LocalPath;
+        FlushTrigger = FlushTrigger.OnFlush // OnFlush | OnMessage
+    });
+}
+```
 
-        if(string.Compare(localPath, "/api/healthCheck", true) == 0 && responseStatusCode < 400)
-        {
-            // we don't log successful /api/healthCheck requests
-            return false;
-        }
+### [NLogTargetListener](NLogTargetListener)
 
-        return base.ShouldLog(args, logListener);
+This listener saves the logs to the NLog targets defined in NLog.config.
+
+This is useful when you want to use both KissLog.net and NLog targets in the same application.
+
+```csharp
+protected void Application_Start()
+{
+    KissLogConfiguration.Listeners.Add(new NLogTargetListener());
+}
+```
+
+## Creating custom listeners
+
+Custom log listeners can be created by implementing the [ILogListener](ILogListener) interface.
+
+```csharp
+public interface ILogListener
+{
+    int MinimumResponseHttpStatusCode { get; }
+    LogLevel MinimumLogMessageLevel { get; }
+    LogListenerParser Parser { get; }
+
+    // is triggered at the beggining of the HTTP request
+    void OnBeginRequest(HttpRequest httpRequest, ILogger logger);
+
+    // is triggered each time a log message is created
+    void OnMessage(LogMessage message, ILogger logger);
+
+    // is triggered at the end of the HTTP request
+    void OnFlush(FlushLogArgs args, ILogger logger);
+}
+```
+
+The persistance logic can be implemented by any of these three events.
+
+For example, a **TextLogListener** can write the logs as soon as they get created, by using the `void OnMessage(LogMessage message)` event.
+
+An **SqlLogListener** can write the logs only at the end of the HTTP request, by using the `void OnFlush(FlushLogArgs args)`, therefore reducing the database overhead.
+
+### Custom example
+
+Below we created a custom log listener which writes the logs to the `Debug` console.
+
+```csharp
+public class DebugOutputListener : ILogListener
+{
+    public int MinimumResponseHttpStatusCode { get; set; } = 0;
+    public LogLevel MinimumLogMessageLevel { get; set; } = LogLevel.Trace;
+    public LogListenerParser Parser { get; set; } = new LogListenerParser();
+
+    public void OnBeginRequest(HttpRequest httpRequest, ILogger logger)
+    {
+        Debug.WriteLine($"{httpRequest.HttpMethod.ToUpper()} {httpRequest.Url.PathAndQuery}");
+    }
+
+    public void OnMessage(LogMessage message, ILogger logger)
+    {
+        Debug.WriteLine($"{message.LogLevel} {message.Message}");
+    }
+
+    public void OnFlush(FlushLogArgs args, ILogger logger)
+    {
+        HttpRequest request = args.WebProperties.Request;
+        HttpResponse response = args.WebProperties.Response;
+
+        int httpStatusCode = (int)response.HttpStatusCode;
+        string duration = (response.EndDateTime - request.StartDateTime).TotalMilliseconds;
+
+        Debug.WriteLine($"{httpStatusCode} Duration: {duration}ms");
     }
 }
 ```
 
-Providing the custom **MyLogListenerParser** to a log listener.
+Registering the custom log listener:
 
 ```csharp
-KissLogConfiguration.Listeners.Add(
-    new LocalTextFileListener(new MyTextFormatter(), Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Logs"))
-    {
-        Parser = new MyLogListenerParser()
-    }
-);
+protected void Application_Start()
+{
+    KissLogConfiguration.Listeners.Add(new DebugOutputListener());
+}
 ```
+
+Please check the custom [MongoDbListener](Custom-MongoDbListener) for a more complex example.
 
 ---
 
-### Related references
+Related references
 
-* [Local text files output](Local-text-files-output) - Local text files output
-* [Custom output](Custom-output) - Custom logs output
-* [KissLogApiListener](KissLogApiListener) - KissLog cloud listener
-* [ILogListener](ILogListener) - component used to persist the logs
+- [KissLogApiListener](KissLogApiListener) - saves the logs to KissLog.net cloud / on-premises
+- [LocalTextFileListener](LocalTextFileListener) - saves the logs on local text files
+- [Custom output](Custom-output) - create custom log listeners
+- [ILogListener](ILogListener) - component used by KissLog to save the logs

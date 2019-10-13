@@ -1,34 +1,48 @@
 ```csharp
-public class FlushLogArgs
+namespace KissLog.FlushArgs
 {
-    // StartDateTime, EndDateTime, Uri, Claims, Headers, Request properties, Response properties
-    public WebRequestProperties WebRequestProperties { get; }
-
-    // Log messages
-    public IEnumerable<LogMessagesGroup> MessagesGroups { get; }
-
-    // Last error captured - if any
-    public string ErrorMessage { get; }
-
-    // Logged files
-    public IEnumerable<LoggerFile> Files { get; }
+    public class FlushLogArgs
+    {
+        public bool IsCreatedByHttpRequest { get; set; }
+        public WebProperties WebProperties { get; set; }
+        public IEnumerable<LogMessagesGroup> MessagesGroups { get; set; }
+        public IEnumerable<CapturedException> CapturedExceptions { get; set; }
+        public IEnumerable<LoggerFile> Files { get; set; }
+        public IEnumerable<KeyValuePair<string, object>> CustomProperties { get; set; }
+    }
 }
 ```
 
-**NuGet Package** &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [KissLog](https://www.nuget.org/packages/KissLog/) <br>
-**Namespace** &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; KissLog
-
-FlushLogArgs holds all the information captured by KissLog for an Http Request, including:
+This object holds all the information captured by KissLog, including:
 
 - Request / Response properties
-- Log messages
+- All the log messages
 - Application exceptions
 - Logged files
+- Custom properties
 
-This argument is passed for `ILogListener.OnFlush(FlushLogArgs args)` method.
+[ILogListener](ILogListener) receives this argument at `OnFlush()` method.
+
+```csharp
+public class ConsoleOutputListener : ILogListener
+{
+    public void OnFlush(FlushLogArgs args, ILogger logger)
+    {
+        HttpRequest request = args.WebProperties.Request;
+        HttpResponse response = args.WebProperties.Response;
+        IList<LogMessage> logMessages = args.MessagesGroups.SelectMany(p => p.Messages).OrderBy(p => p.DateTime).ToList();
+
+        string url = request.Url.LocalPath;
+        int httpStatusCode = (int)response.HttpStatusCode;
+
+        // save the information
+    }
+}
+```
 
 ---
 
-### Related references
+Related references
 
-- [ILogListener](ILogListener) - component used to persist the logs
+- [ILogListener](ILogListener) - component used by KissLog to save the logs
+- [WebProperties](WebProperties) - holds the HTTP Request and HTTP Response information captured by KissLog

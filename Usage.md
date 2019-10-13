@@ -1,94 +1,97 @@
 **KissLog** NuGet package represents the core library used for logging.
 
-`ILogger` represents the principal component used to write log messages.
+[ILogger](ILogger) represents the principal component used to write log messages.
 
 ## Basic usage
 
 ```csharp
-using KissLog;
-
-public class Service
+public void Foo(string productId, double price)
 {
-    private readonly ILogger _logger;
-    public Service()
-    {
-        // acquire logger instance
-        _logger = Logger.Factory.Get();
-    }
+    ILogger logger = Logger.Factory.Get();
 
-    public void Foo(string productId, double price)
-    {
-        // write log messages
-        logger.Debug($"Foo begin with args: {productId}, {price}");
-    }
+    logger.Debug($"Foo begin with args: {productId}, {price}");
 }
 ```
 
 ## Acquire logger instance
 
 ```csharp
-ILogger logger = Logger.Factory.Get([string categoryName = "Default"]);
-```
-
-`ILogger` instance is acquired by using the `Logger.Factory.Get()` factory method.
-
-An `ILogger` instance is created automatically and shared for each HTTP request.
-
-As result, calling `Logger.Factory.Get()` multiple times will return the same `ILogger` instance.
-
-```csharp
-using KissLog;
-
-public class Service
+public void Foo()
 {
-    private readonly ILogger _logger;
-    public Service()
-    {
-        _logger = Logger.Factory.Get();
-    }
+    ILogger logger = Logger.Factory.Get([string categoryName = "Default"]);
 }
 ```
 
 ## Log files
 
-You can log files in a similar way you log messages.
-
-When a file is logged, a temporary copy is created. The original file is not altered or referenced, and it can be safely manipulated afterwards.
+ILogger exposes methods which allows developers to save raw data as files.
 
 ```csharp
-using KissLog;
-
-public class Service
+public void Foo()
 {
-    private readonly ILogger _logger;
-    public Service()
-    {
-        _logger = Logger.Factory.Get();
-    }
+    ILogger logger = Logger.Factory.Get();
 
-    public void Foo()
-    {
-        byte[] archive = File.ReadAllBytes(@"C:\Files\bootstrap.zip");
-        _logger.LogAsFile(archive, "Bootstrap.zip");
-
-        string path = @"C:\Files\Invoice-16-11-2017.pdf";
-        _logger.LogFile(path, "Invoice.pdf");
-    }
+    string path = @"C:\Files\Invoice-16-11-2017.pdf";
+    logger.LogFile(path, "Invoice.pdf");
 }
 ```
 
-## How it works
+## Register the listeners
 
-`ILogger` saves the logs in memory.
+[ILogListener](ILogListener) represents the component used by KissLog to save the logs.
 
-Only at the end of the HTTP request, the messages will be persisted to the output locations.
+An application can use any number of log listeners.
 
-As a result, when saving the logs, the `ILogListener` will have access to all the HTTP properties including: Url, StatusCode, FormData, QueryString etc.
+```csharp
+protected void Application_Start()
+{
+    // KissLog.net cloud listener
+    KissLogConfiguration.Listeners.Add(new KissLogApiListener(new KissLog.Apis.v1.Auth.Application(
+        ConfigurationManager.AppSettings["KissLog.OrganizationId"],
+        ConfigurationManager.AppSettings["KissLog.ApplicationId"])
+    ));
+
+    // local text file listener
+    KissLogConfiguration.Listeners.Add(new LocalTextFileListener(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Logs"))
+    {
+        FlushTrigger = FlushTrigger.OnFlush
+    });
+}
+```
+
+### Configuration
+
+Additional configuration options ara available using the [KissLogConfiguration.Options](Configuration) options.
+
+```csharp
+protected void Application_Start()
+{
+    KissLogConfiguration.Options
+        .AppendExceptionDetails((Exception ex) =>
+        {
+            // log EntityFramework validation errors
+            if (ex is DbEntityValidationException dbException)
+            {
+                StringBuilder sb = new StringBuilder();
+                sb.AppendLine("DbEntityValidationException:");
+
+                foreach (var error in dbException.EntityValidationErrors.SelectMany(p => p.ValidationErrors))
+                {
+                    sb.AppendLine($"Field: {error.PropertyName}, Error: {error.ErrorMessage}");
+                }
+
+                return sb.ToString();
+            }
+
+            return null;
+        });
+}
+```
 
 ---
 
-### Related references
+Related references
 
-* [Configuration](Configuration) - KissLog configuration
-* [ILogger](ILogger) - Core logging component
-* [Logs output](Logs-Output) - How to save the logs
+- [Configuration](Configuration) - KissLog configuration
+* [Logs output](Logs-Output) - saving the logs
+* [ILogger](ILogger) - the component used to write log messages

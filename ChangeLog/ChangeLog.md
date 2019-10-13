@@ -1,28 +1,91 @@
+## KissLog 3.5.0
+
+KissLog.AspNetCore 2.5.0 | KissLog.AspNet.Mvc 3.5.0 | KissLog.AspNet.WebApi 3.5.0
+
+Release date: 12-10-2019
+
+### Breaking changes
+
+The changes will affect only the custom implementations of LogListeners.
+
+`ILogListener` implements two additional methods:
+
+- `void OnBeginRequest(HttpRequest httpRequest, ILogger logger)`
+
+- `void OnMessage(LogMessage message, ILogger logger)`
+
+```csharp
+namespace KissLog
+{
+    public interface ILogListener
+    {
+        int MinimumResponseHttpStatusCode { get; }
+        LogLevel MinimumLogMessageLevel { get; }
+        LogListenerParser Parser { get; }
+
+        void OnBeginRequest(HttpRequest httpRequest, ILogger logger);
+
+        void OnMessage(LogMessage message, ILogger logger);
+
+        void OnFlush(FlushLogArgs args, ILogger logger);
+    }
+}
+```
+
+`OnBeginRequest(HttpRequest httpRequest)` is executed at the beginning of the HTTP request.
+
+`OnMessage(LogMessage message)` is executed each time a log message is created.
+
+`OnFlush(FlushLogArgs args)` is executed at the end of the HTTP request, or when `Logger.NotifyListeners(logger)` is called.
+
+These changes allows for more flexibility when creating custom LogListeners.
+
+For example, a `TextLogListener` can write the logs as soon as they get created, by using the `void OnMessage(LogMessage message)` event.
+
+An `SqlLogListener` can write the logs only at the end of the HTTP request, by using the `void OnFlush(FlushLogArgs args)`, therefore reducing the database overhead.
+
+### Improvements
+
+Updated `LocalTextFileListener` log listener, which now can write the logs as soon as they get created.
+
+Usage
+
+```csharp
+private void ConfigureKissLog()
+{
+    KissLogConfiguration.Listeners.Add(
+        new LocalTextFileListener(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Logs"))
+        {
+            FlushTrigger = FlushTrigger.OnMessage // OnFlush | OnMessage
+        }
+    ;
+}
+```
+
+Implemented `NLogTargetListener` log listener, which writes the `KissLog.ILogger` logs to the `NLog` targets.
+
+This is useful when you want to save the logs to both KissLog.net cloud and to the NLog targets - defined in `NLog.config`.
+
+Usage
+
+```csharp
+private void ConfigureKissLog()
+{
+    KissLogConfiguration.Listeners.Add(new NLogTargetListener());
+}
+```
+
 ## KissLog.AspNetCore 2.4.2
 
-Release date: 26-09-2019
+KissLog.AspNet.Mvc 3.4.1 | KissLog.AspNet.WebApi 3.4.1
 
-Commit: https://github.com/KissLog-net/KissLog.Sdk/commit/8c9e2885f1629b6118932f25774d05ce7261fcda
+Release date: 26-09-2019
 
 Fixes: https://github.com/KissLog-net/KissLog.Sdk/issues/15
 
 KissLog.AspNetCore is now compatible with **.NET Core 3.0**
 
-## KissLog.AspNet.Mvc 3.4.1
-
-Release date: 26-09-2019
-
-Commit: https://github.com/KissLog-net/KissLog.Sdk/commit/8c9e2885f1629b6118932f25774d05ce7261fcda
-
-Added exception handling when trying to read Request/Response stream.
-
-## KissLog.AspNet.WebApi 3.4.1
-
-Release date: 26-09-2019
-
-Commit: https://github.com/KissLog-net/KissLog.Sdk/commit/8c9e2885f1629b6118932f25774d05ce7261fcda
-
-Added exception handling when trying to read Request/Response stream.
+Fixed errors caused by the `ILogger` trying to read Request/Response stream.
 
 ## KissLog 3.4.0
 

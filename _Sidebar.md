@@ -17,10 +17,10 @@
 
 ## [Logs output](Logs-Output)
 
-- [Local text files](Local-text-files-output)
-- [KissLog cloud](KissLogApiListener)
-- [Custom implementation](Custom-output)
-  - [MongoDb example](Custom-MongoDb-output)
+- [KissLog.net cloud / on-premises](KissLogApiListener)
+- [Local text files](LocalTextFileListener)
+- [Custom output](Custom-output)
+- [Custom MongoDb output](Custom-MongoDbListener)
 
 ## Adapters
 

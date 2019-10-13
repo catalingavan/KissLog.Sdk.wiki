@@ -1,14 +1,5 @@
 In the following example, we will create a custom [ILogListener](ILogListener) which saves the log messages to MongoDb database.
 
-**Contents**
-
-* [Create entities](Custom-MongoDb-output#Create-entities)
-* [Create MongoDbContext](Custom-MongoDb-output#Create-MongoDbContext)
-* [Create MongoDb listener](Custom-MongoDb-output#Create-MongoDbListener)
-* [Register the listener](Custom-MongoDb-output#Register-the-listener)
-
-#### Create entities
-
 To start, we will define two entities which will store the logs data, respectively **RequestLog** and **Message**.
 
 ```csharp
@@ -47,9 +38,7 @@ namespace MyApplication.Models
 }
 ```
 
-#### Create MongoDbContext
-
-Next, we create the MongoDbContext, which will help us query the MongoDb database.
+Next, we create the `MongoDbContext`, which will help us query the MongoDb database.
 
 ```csharp
 using MongoDB.Driver;
@@ -72,9 +61,7 @@ namespace MyApplication.MongoDb
 }
 ```
 
-#### Create MongoDbListener
-
-Finally, we create the MongoDbListener, which will save the log messages to MongoDb.
+Finally, we create the `MongoDbListener`, which will save the log messages to MongoDb.
 
 ```csharp
 using MyApplication.Models;
@@ -90,12 +77,22 @@ namespace MyApplication
         public LogLevel MinimumLogMessageLevel { get; set; } = LogLevel.Trace;
         public LogListenerParser Parser { get; set; } = new LogListenerParser();
 
-        public void OnFlush(FlushLogArgs args)
+        public void OnBeginRequest(HttpRequest httpRequest, ILogger logger)
+        {
+            // do nothing
+        }
+
+        public void OnMessage(LogMessage message, ILogger logger)
+        {
+            // do nothing
+        }
+
+        public void OnFlush(FlushLogArgs args, ILogger logger)
         {
             var logMessages = args.MessagesGroups.SelectMany(p => p.Messages).OrderBy(p => p.DateTime).ToList();
 
             // create the entities
-            RequestLog requestLog = ToModel(args.WebRequestProperties);
+            RequestLog requestLog = ToModel(args.WebProperties);
             requestLog.Messages = logMessages.Select(p => ToModel(p)).ToList();
 
             // save the entities to MongoDb
@@ -114,23 +111,24 @@ namespace MyApplication
             };
         }
 
-        private RequestLog ToModel(WebRequestProperties webRequest)
+        private RequestLog ToModel(WebProperties webProperties)
         {
-            double durationInMs = (webRequest.EndDateTime - webRequest.StartDateTime).TotalMilliseconds;
+            HttpRequest request = webProperties.Request;
+            HttpResponse response = webProperties.Response;
+
+            double durationInMs = (response.EndDateTime - request.StartDateTime).TotalMilliseconds;
 
             return new RequestLog
             {
-                UserAgent = webRequest.UserAgent,
-                HttpMethod = webRequest.HttpMethod,
-                AbsoluteUri = webRequest.Url.AbsoluteUri,
+                UserAgent = request.UserAgent,
+                HttpMethod = request.HttpMethod,
+                AbsoluteUri = request.Url.AbsoluteUri,
                 DurationInMilliseconds = durationInMs
             };
         }
     }
 }
 ```
-
-#### Register the listener
 
 Last step is to register the new MongoDbListener.
 
@@ -144,3 +142,9 @@ protected void Application_Start()
 Checking the MongoDb, we can see the persisted log messages.
 
 ![MongoDb logs](https://kisslog.net/Content/images/documentation/MongoDbListener-Output.png "MongoDb logs")
+
+Related references
+
+- [ILogListener](ILogListener) - component used by KissLog to save the logs
+- [KissLogApiListener](KissLogApiListener) - saves the logs to KissLog.net cloud / on-premises
+- [LocalTextFileListener](LocalTextFileListener) - saves the logs on local text files

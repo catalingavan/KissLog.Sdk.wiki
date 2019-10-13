@@ -67,7 +67,7 @@ using KissLog;
 
 namespace MyApplication.App_Start
 {
-    public static class NinjectWebCommon 
+    public static class NinjectWebCommon
     {
         private static void RegisterServices(IKernel kernel)
         {

@@ -1,11 +1,13 @@
-```csharp
-public interface ILogger
-```
-
-**NuGet Package** &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [KissLog](https://www.nuget.org/packages/KissLog/) <br>
-**Namespace** &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; KissLog
-
 ILogger represents the principal component used to write log messages.
+
+```csharp
+public void Foo()
+{
+    ILogger logger = Logger.Factory.Get();
+
+    logger.Debug("Foo started");
+}
+```
 
 **Contents**
 
@@ -18,25 +20,53 @@ ILogger represents the principal component used to write log messages.
 
 ILogger exposes all the log levels used by [.NET Framework](https://docs.microsoft.com/en-us/aspnet/core/fundamentals/logging/?view=aspnetcore-2.1#log-level).
 
-| Level | Usage |
-| :--- | :--- |
-| Trace | _logger.Trace("Database connection opened"); |
-| Debug | _logger.Debug("Two factor authentication started"); |
-| Information | _logger.Info($"Recover password email sent for email {emailAddress}"); |
-| Warning | _logger.Warn($"Cache entry for {key} was not found"); |
-| Error | _logger.Error($"User with Id = {userId} was not found"); <br> _logger.Error(ex); |
-| Critical | _logger.Critical("There is not enough space on the disk. Save failed."); |
+```csharp
+public void Foo()
+{
+    ILogger logger = Logger.Factory.Get();
+
+    // Trace
+    logger.logger.Trace("Database connection opened");
+
+    // Debug
+    logger.Debug("Two factor authentication started");
+
+    // Information
+    logger.Info($"Recover password email sent for email {emailAddress}");
+
+    // Warning
+    logger.Warn($"Cache entry for {key} was not found");
+
+    // Error
+    logger.Error($"User with Id = {userId} was not found");
+
+    // Critical
+    logger.Critical("There is not enough space on the disk. Save failed.");
+}
+```
 
 ## Log arguments
 
 Each log method accepts multiple arguments overloads.
 
-| Argument | Usage |
-| :--- | :--- |
-| string | _logger.Info("String value"); |
-| object | _logger.Warn(new { Id = 10, Price = 100.4M, Name = "Product 1" }); |
-| System.Exception | _logger.Error(ex); |
-| Args | _logger.Dubug(new Args("Creating product", 30, product)); |
+```csharp
+public void Foo()
+{
+    ILogger logger = Logger.Factory.Get();
+
+    // string
+    logger.Info("String value");
+
+    // object
+    logger.Warn(new { Id = 10, Price = 100.4M, Name = "Product 1" });
+
+    // System.Exception
+    logger.Error(new FileNotFoundException());
+
+    // Args
+    logger.Dubug(new Args("Error creating product", 30, new FileNotFoundException()));
+}
+```
 
 ## Logging files
 
@@ -46,11 +76,21 @@ When a file is logged, a temporary copy is created. The original file is not alt
 
 The temporary files are automaticaly discarded at the end of the Http Request.
 
-| Argument | Usage |
-| :--- | :--- |
-| `byte[]` content | byte[] archive = File.ReadAllBytes(@"C:\Files\bootstrap.zip"); <br> _logger.LogAsFile(archive, "Bootstrap.zip"); |
-| `string` content | string xml = File.ReadAllText(@"C:\Files\cd_catalog.xml"); <br> _logger.LogAsFile(xml, "Catalog.xml"); |
-| filePath | string path = @"C:\Files\Invoice-16-11-2017.pdf"; <br> _logger.LogFile(path, "Invoice.pdf"); |
+```csharp
+public void Foo()
+{
+    ILogger logger = Logger.Factory.Get();
+
+    byte[] archive = File.ReadAllBytes(@"C:\Files\bootstrap.zip");
+    logger.LogAsFile(archive, "Bootstrap.zip");
+
+    string xml = File.ReadAllText(@"C:\Files\cd_catalog.xml");
+    logger.LogAsFile(xml, "Catalog.xml");
+
+    string path = @"C:\Files\Invoice-16-11-2017.pdf";
+    logger.LogFile(path, "Invoice.pdf");
+}
+```
 
 ## Acquiring ILogger instance
 
@@ -60,8 +100,18 @@ To retreive the ILogger, use `Logger.Factory.Get()` factory method.
 
 Calling this method multiple times will return the same `ILogger` instance per Http Request.
 
-| Usage |
-| :--- |
-| `ILogger logger = Logger.Factory.Get(string categoryName = "Default");` |
+```csharp
+public void Foo()
+{
+    ILogger logger = Logger.Factory.Get();
+}
+```
 
-ILogger can be integrated using [Dependency Injection](Dependency-Injection), and, in most of the situations, you won't need to create the ILogger instance manually.
+ILogger can be integrated using [dependency injection](Dependency-Injection), and, in most of the situations, you won't need to create the ILogger instance manually.
+
+---
+
+Related references
+
+- [Usage](Usage)
+- [Configuration](Configuration) - KissLog configuration

@@ -1,10 +1,14 @@
-KissLog can be configured by using the `KissLogConfiguration` class.
+KissLog can be configured by using the `KissLogConfiguration` static class.
 
 ```csharp
-public static class KissLogConfiguration
+namespace KissLog
 {
-    public static List<ILogListener> Listeners { get; }
-    public static Options Options { get; }
+    public static class KissLogConfiguration
+    {
+        public static List<ILogListener> Listeners { get; };
+        public static Options Options { get; }
+        public static Action<string, LogLevel> InternalLog { get; set; }
+    }
 }
 ```
 
@@ -20,18 +24,13 @@ public Startup()
         Configuration["KissLog.ApplicationId"])
     ));
 
-    KissLogConfiguration.Listeners.Add(
-        new LocalTextFileListener(
-            new TextFileFormatter(),
-            Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Logs")
-        )
-    );
+    KissLogConfiguration.Listeners.Add(new LocalTextFileListener(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Logs")));
 }
 ```
 
 ## Options
 
-Provides a number of properties and runtime handlers used to customize the logs output and behavior.
+Provides a number of properties and runtime handlers used to customize the KissLog behavior.
 
 ```csharp
 public class Options
@@ -274,10 +273,24 @@ public Startup()
 }
 ```
 
+## InternalLog
+
+Runtime delegate used to debug KissLog internal logs.
+
+```csharp
+public Startup()
+{
+    KissLogConfiguration.InternalLog = (message, logLevel) =>
+    {
+        Debug.WriteLine(message);
+    };
+}
+```
+
 ---
 
-### Related references
+Related references
 
-* [Usage](Usage) - KissLog usage
-* [ILogger](ILogger) - Core logging component
-* [Logs output](Logs-Output) - How to save the logs
+- [Usage](Usage)
+- [ILogger](ILogger) - the component used to write log messages
+- [Logs output](Logs-Output) - saving the logs

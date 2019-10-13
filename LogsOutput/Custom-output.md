@@ -1,50 +1,52 @@
-To create a custom logs output, developers will implement the [ILogListener ](ILogListener) interface.
+Custom log listeners can be created by implementing the [ILogListener](ILogListener) interface.
 
-A basic example of a custom log listener can look like this:
+Below we create `DebugOutputListener` which outputs the log messages to the `Debug` console.
 
 ```csharp
-public class MyCustomLogListener : ILogListener
+public class DebugOutputListener : ILogListener
 {
     public int MinimumResponseHttpStatusCode { get; set; } = 0;
     public LogLevel MinimumLogMessageLevel { get; set; } = LogLevel.Trace;
     public LogListenerParser Parser { get; set; } = new LogListenerParser();
 
-    public void OnFlush(FlushLogArgs args)
+    public void OnBeginRequest(HttpRequest httpRequest, ILogger logger)
     {
-        WebRequestProperties webRequest = args.WebRequestProperties;
+        Debug.WriteLine($"{httpRequest.HttpMethod.ToUpper()} {httpRequest.Url.PathAndQuery}");
+    }
 
-        DateTime startDateTime = webRequest.StartDateTime;
-        long durationInMs = (webRequest.EndDateTime - webRequest.StartDateTime).TotalMilliseconds;
-        string userAgent = webRequest.UserAgent;
-        string httpMethod = webRequest.HttpMethod;
-        string absoluteUri = webRequest.AbsoluteUri;
+    public void OnMessage(LogMessage message, ILogger logger)
+    {
+        Debug.WriteLine($"{message.LogLevel} {message.Message}");
+    }
 
-        IEnumerable<LogMessage> logMessages = args.MessagesGroups.SelectMany(p => p.Messages).OrderBy(p => p.DateTime).ToList();
+    public void OnFlush(FlushLogArgs args, ILogger logger)
+    {
+        HttpRequest request = args.WebProperties.Request;
+        HttpResponse response = args.WebProperties.Response;
 
-        // here goes the persistence logic
+        int httpStatusCode = (int)response.HttpStatusCode;
+        string duration = (response.EndDateTime - request.StartDateTime).TotalMilliseconds;
+
+        Debug.WriteLine($"{httpStatusCode} Duration: {duration}ms");
     }
 }
 ```
 
-Like all other listeners, `MyCustomLogListener` is registered on Application startup code.
-
-Global.asax example:
+We register the `DebugOutputListener` listener at Application startup
 
 ```csharp
 protected void Application_Start()
 {
-    KissLogConfiguration.Listeners.Add(new MyCustomLogListener()
-    {
-        MinimumResponseHttpStatusCode = 200
-    });
+    KissLogConfiguration.Listeners.Add(new DebugOutputListener());
 }
 ```
 
-Please check [MongoDb output](Custom-MongoDb-output) for a complete example.
+Please check the custom [MongoDbListener](Custom-MongoDbListener) for a more complex example.
 
 ---
 
-### Related references
+Related references
 
-* [ILogListener](ILogListener) - component used to persist the logs
-* [FlushLogArgs](FlushLogArgs) - holds all the information captured by KissLog for an Http Request
+- [ILogListener](ILogListener) - component used by KissLog to save the logs
+- [KissLogApiListener](KissLogApiListener) - saves the logs to KissLog.net cloud / on-premises
+- [LocalTextFileListener](LocalTextFileListener) - saves the logs on local text files
