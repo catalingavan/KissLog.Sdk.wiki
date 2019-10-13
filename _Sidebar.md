@@ -4,7 +4,7 @@
 
 - [Windows / Console apps](Usage-for-WindowsApps)
 
-## Install Instructions
+## Install instructions
 
 - [.NET Core](Install-Net-Core)
 - [AspNet WebApi](Install-AspNet-WebApi)
@@ -17,7 +17,7 @@
 
 ## [Logs output](Logs-Output)
 
-- [KissLog.net cloud / on-premises](KissLogApiListener)
+- [KissLog.net cloud](KissLogApiListener)
 - [Local text files](LocalTextFileListener)
 - [Custom output](Custom-output)
 - [Custom MongoDb output](Custom-MongoDbListener)

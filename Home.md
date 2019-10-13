@@ -25,10 +25,10 @@ If you are in trouble, or if you have questions or suggestions, please [open an 
 
 ### [Logs output](Logs-Output)
 
-- [Local text files](Local-text-files-output)
-- [KissLog cloud](KissLogApiListener)
-- [Custom implementation](Custom-output)
-  - [MongoDb example](Custom-MongoDb-output)
+- [KissLog.net cloud](KissLogApiListener)
+- [Local text files](LocalTextFileListener)
+- [Custom output](Custom-output)
+- [Custom MongoDb output](Custom-MongoDbListener)
 
 ### Adapters
 
