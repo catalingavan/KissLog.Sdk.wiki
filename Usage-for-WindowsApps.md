@@ -28,7 +28,7 @@ class Program
 }
 ```
 
-Flushing the logger in the **finally** block ensures that the `ILogListener.OnFlush(FlushLogArgs args)` method will get invoked.
+Flushing the logger in the **finally** block ensures that the `ILogListener.OnFlush()` method will get invoked.
 
 ## Create instance
 
@@ -45,11 +45,11 @@ static void Main(string[] args)
 }
 ```
 
-The `url` parameter is used as an identifier of the current method which is being executed.
+The `url: "Main"` parameter is used as an identifier of the current method which is being executed.
 
-## Separate methods uses different ILoggers
+## Use different instances
 
-Each different method should create and flush a different instance of [ILogger](ILogger).
+Each method should create and flush a different instance of [ILogger](ILogger).
 
 ```csharp
 class Program
@@ -84,7 +84,7 @@ class Program
 }
 ```
 
-## Console application example
+## Console app example
 
 In the following example we have a Console application which is saving the logs to KissLog.net cloud.
 
