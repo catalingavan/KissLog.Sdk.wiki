@@ -41,14 +41,16 @@ namespace ConsoleApp_sample
 
         static void ConfigureKissLog()
         {
-            // replace `Organization ID` and `Application ID` with corresponding values from KissLog account page
-            KissLogConfiguration.Listeners.Add(new KissLogApiListener(new KissLog.Apis.v1.Auth.Application(
-                "Organization ID",
-                "Application ID")
-            )
+            // replace "Organization ID" and "Application ID" with corresponding values from KissLog account page
+            string organizationId = "Organization_ID";
+            string applicationId = "Application ID";
+
+            ILogListener listener = new KissLogApiListener(new KissLog.Apis.v1.Auth.Application(organizationId, applicationId))
             {
                 UseAsync = false
-            });
+            };
+
+            KissLogConfiguration.Listeners.Add(listener);
         }
     }
 }
@@ -77,8 +79,7 @@ namespace ConsoleApp_sample
 
         private static void Foo()
         {
-            // create the logger
-            ILogger logger = new Logger(url: "Foo");
+            ILogger logger = new Logger(url: "Foo");  // Create the logger
 
             try
             {
@@ -95,8 +96,30 @@ namespace ConsoleApp_sample
             {
                 logger.Info("Foo completed");
 
-                // persist the logs
-                Logger.NotifyListeners(logger);
+                Logger.NotifyListeners(logger);  // Notify the listeners
+            }
+        }
+
+        private static void Bar()
+        {
+            ILogger logger = new Logger(url: "Bar");  // Create the logger
+
+            try
+            {
+                logger.Info("Bar started");
+
+                // execute bar
+            }
+            catch(Exception ex)
+            {
+                logger.Error(ex);
+                throw;
+            }
+            finally
+            {
+                logger.Info("Bar completed");
+
+                Logger.NotifyListeners(logger);  // Notify the listeners
             }
         }
     }

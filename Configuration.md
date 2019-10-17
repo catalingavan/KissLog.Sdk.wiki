@@ -1,30 +1,68 @@
-KissLog can be configured by using the `KissLogConfiguration` static class.
+KissLog configuration is achieved using the `KissLogConfiguration` static class.
 
 ```csharp
 namespace KissLog
 {
     public static class KissLogConfiguration
     {
-        public static List<ILogListener> Listeners { get; };
+        public static ListenersContainer Listeners { get; };
         public static Options Options { get; }
         public static Action<string, LogLevel> InternalLog { get; set; }
     }
 }
 ```
 
+```csharp
+protected void Application_Start()
+{
+    // update KissLog default options
+    KissLogConfiguration.Options
+        .JsonSerializerSettings.Converters.Add(new StringEnumConverter());
+
+    // register listeners
+    KissLogConfiguration.Listeners.Add(
+        new LocalTextFileListener(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Logs"))
+    );
+
+    // subscribe to KissLog internal logs
+    KissLogConfiguration.InternalLog = (message, logLevel) =>
+    {
+        Debug.WriteLine(message);
+    };
+}
+```
+
 ## Listeners
 
-Represents the collection of log listeners.
+The collection of registered [ILogListeners](ILogListener).
 
 ```csharp
 public Startup()
 {
-    KissLogConfiguration.Listeners.Add(new KissLogApiListener(new KissLog.Apis.v1.Auth.Application(
-        Configuration["KissLog.OrganizationId"],
-        Configuration["KissLog.ApplicationId"])
-    ));
+    KissLogConfiguration.Listeners.Add(
+        new KissLogApiListener(new KissLog.Apis.v1.Auth.Application(
+            Configuration["KissLog.OrganizationId"],
+            Configuration["KissLog.ApplicationId"])
+        )
+    );
 
-    KissLogConfiguration.Listeners.Add(new LocalTextFileListener(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Logs")));
+    KissLogConfiguration.Listeners.Add(
+        new LocalTextFileListener(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Logs"))
+    );
+}
+```
+
+## InternalLog
+
+Runtime delegate used to debug KissLog internal logs.
+
+```csharp
+public Startup()
+{
+    KissLogConfiguration.InternalLog = (message, logLevel) =>
+    {
+        Debug.WriteLine(message);
+    };
 }
 ```
 
@@ -270,20 +308,6 @@ public Startup()
 
             return true;
         });
-}
-```
-
-## InternalLog
-
-Runtime delegate used to debug KissLog internal logs.
-
-```csharp
-public Startup()
-{
-    KissLogConfiguration.InternalLog = (message, logLevel) =>
-    {
-        Debug.WriteLine(message);
-    };
 }
 ```
 

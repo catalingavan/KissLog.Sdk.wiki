@@ -26,23 +26,43 @@ KissLog listeners are triggered automatically on three separate events:
 
 3. At the end of the HTTP request, using **OnFlush(FlushLogArgs args)**
 
+### For Web applications (.NET Core, AspNet MVC, AspNet WebApi)
+
 ```
-Begin GET /swagger/
-                            <---- OnBeginRequest(HttpRequest httpRequest)
+Begin GET /swagger/         <---- OnBeginRequest(HttpRequest httpRequest)
 
 
 
-_logger.Debug("step 1");    <---- OnMessage(LogMessage message)
+ILogger logger = Logger.Factory.Get();
 
-_logger.Debug("step 2");    <---- OnMessage(LogMessage message)
+logger.Debug("step 1");    <---- OnMessage(LogMessage message)
+
+logger.Debug("step 2");    <---- OnMessage(..)
 
 ...
-_logger.Debug("step n");    <---- OnMessage(LogMessage message)
+logger.Debug("step n");    <---- OnMessage(..)
 
 
 
-END 200 OK GET /swagger/
-                            <---- OnFlush(FlushLogArgs args)
+END 200 OK GET /swagger/    <---- OnFlush(FlushLogArgs args)
+```
+
+### For Windows / Console applications
+
+```csharp
+private void Foo()
+{
+    ILogger logger = new Logger(url: "Foo");    <---- OnBeginRequest(HttpRequest httpRequest)
+
+    logger.Debug("step 1");                     <---- OnMessage(LogMessage message)
+
+    logger.Debug("step 2");                     <---- OnMessage(..)
+
+    ...
+    logger.Debug("step n");                     <---- OnMessage(..)
+
+    Logger.NotifyListeners(logger);             <---- OnFlush(FlushLogArgs args)
+}
 ```
 
 ## Built-in log listeners
@@ -56,14 +76,25 @@ This listener saves the logs to KissLog.net / on-premises server.
 ```csharp
 protected void Application_Start()
 {
-    KissLogConfiguration.Listeners.Add(new KissLogApiListener(new KissLog.Apis.v1.Auth.Application(
+    ILogListener listener = new KissLogApiListener(new KissLog.Apis.v1.Auth.Application(
         ConfigurationManager.AppSettings["KissLog.OrganizationId"],
         ConfigurationManager.AppSettings["KissLog.ApplicationId"])
-    ));
+    );
+
+    KissLogConfiguration.Listeners.Add(listener);
 }
 ```
 
 ### [NLogTargetListener](NLogTargetListener)
+
+```csharp
+protected void Application_Start()
+{
+    ILogListener listener = new NLogTargetListener();
+
+    KissLogConfiguration.Listeners.Add(listener);
+}
+```
 
 This listener saves the KissLog logs to all the NLog targets defined in NLog.config.
 
@@ -76,19 +107,16 @@ This listener saves the logs to local text files.
 ```csharp
 protected void Application_Start()
 {
-    KissLogConfiguration.Listeners.Add(new LocalTextFileListener(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Logs"))
+    ILogListener listener = new LocalTextFileListener(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Logs"))
     {
         FlushTrigger = FlushTrigger.OnFlush // OnFlush | OnMessage
-    });
+    };
+
+    KissLogConfiguration.Listeners.Add(listener);
 }
 ```
 
-```csharp
-protected void Application_Start()
-{
-    KissLogConfiguration.Listeners.Add(new NLogTargetListener());
-}
-```
+
 
 ## Creating custom listeners
 

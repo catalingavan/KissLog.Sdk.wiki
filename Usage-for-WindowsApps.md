@@ -30,13 +30,24 @@ class Program
 
 Flushing the logger in the **finally** block ensures that the `ILogListener.OnFlush(FlushLogArgs args)` method will get invoked.
 
-## Acquire logger instance
+## Create instance
+
+Create and flush the logger manually.
 
 ```csharp
-ILogger logger = new Logger(url: "MethodName");
+static void Main(string[] args)
+{
+    ILogger logger = new Logger(url: "Main");
+
+    // execute Main
+
+    Logger.NotifyListeners(logger);
+}
 ```
 
 The `url` parameter is used as an identifier of the current method which is being executed.
+
+## Separate methods uses different ILoggers
 
 Each different method should create and flush a different instance of [ILogger](ILogger).
 
@@ -73,7 +84,9 @@ class Program
 }
 ```
 
-## Full example
+## Console application example
+
+In the following example we have a Console application which is saving the logs to KissLog.net cloud.
 
 ```csharp
 namespace ConsoleApp_sample
@@ -84,7 +97,7 @@ namespace ConsoleApp_sample
         {
             ConfigureKissLog();
 
-            ILogger logger = new Logger(url: "Main");
+            ILogger logger = new Logger(url: "Main"); // Create the logger
 
             try
             {
@@ -97,7 +110,7 @@ namespace ConsoleApp_sample
             }
             finally
             {
-                Logger.NotifyListeners(logger);
+                Logger.NotifyListeners(logger); // Notify the listeners
             }
         }
 
@@ -106,11 +119,12 @@ namespace ConsoleApp_sample
             string organizationId = "0337cd29-a56e-42c1-a48a-e900f3116aa8";
             string applicationId = "c49f1fa1-00b8-4a43-8bc6-b327c08fb229";
 
-            KissLogConfiguration.Listeners.Add(
-                new KissLogApiListener(new KissLog.Apis.v1.Auth.Application(organizationId,applicationId))
-                {
-                    UseAsync = false
-                });
+            ILogListener listener = new KissLogApiListener(new KissLog.Apis.v1.Auth.Application(organizationId,applicationId))
+            {
+                UseAsync = false
+            };
+
+            KissLogConfiguration.Listeners.Add(listener);
         }
     }
 }
