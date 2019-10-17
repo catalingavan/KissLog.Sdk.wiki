@@ -1,3 +1,44 @@
+## KissLog 3.5.1
+
+KissLog.AspNetCore 2.5.1 |KissLog.AspNet.Mvc 3.5.1 | KissLog.AspNet.WebApi 3.5.1
+
+Release date: 16-10-2019
+
+Fixes: https://github.com/KissLog-net/KissLog.Sdk/issues/19
+
+### Improvements
+
+`LogListenerParser` exposes an additional event:
+
+```csharp
+public class LogListenerParser
+{
+    public virtual bool ShouldLog(BeginRequestArgs args, ILogListener logListener)
+    {
+        HttpRequest request = args.Request;
+
+        return true;
+    }
+}
+```
+
+The event gets executed at the beginning of the request. If returns `false`, the ILogListener will skip the current request.
+
+```text
+Begin GET /swagger/         <---- start of the request
+                            <---- ShouldFlush(BeginRequestArgs args, ILogListener logListener) is executed
+                            <---- if false, skip;
+
+
+_logger.Debug("step 1");    <---- skipped
+_logger.Debug("step 2");    <---- skipped
+...
+_logger.Debug("step n");    <---- skipped
+
+
+END 200 OK GET /swagger/    <---- end of the request
+```
+
 ## KissLog 3.5.0
 
 KissLog.AspNetCore 2.5.0 | KissLog.AspNet.Mvc 3.5.0 | KissLog.AspNet.WebApi 3.5.0

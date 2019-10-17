@@ -6,18 +6,50 @@ namespace KissLog
         public List<string> UrlsToIgnore;
         public List<string> ContentTypesToIgnore;
 
-        public virtual void BeforeFlush(FlushLogArgs args, ILogListener logListener);
-        public virtual bool ShouldLog(FlushLogArgs args, ILogListener logListener);
+        public virtual bool ShouldLog(BeginRequestArgs args, ILogListener logListener);
         public virtual bool ShouldLog(LogMessage logMessage, ILogListener logListener);
+        public virtual bool ShouldLog(FlushLogArgs args, ILogListener logListener);
+
+        public virtual void BeforeFlush(FlushLogArgs args, ILogListener logListener);
     }
 }
 ```
 
 LogListenerParser is the component used by [ILogListener](ILogListener) to determine if a request should be logged or not.
 
-Developers can extend this class and apply custom rules for a log listener.
+`bool ShouldLog(BeginRequestArgs args, ILogListener logListener)` gets executed at the beginning of the request.
+
+`bool ShouldLog(LogMessage logMessage, ILogListener logListener)` gets executed for each log message.
+
+`bool ShouldLog(FlushLogArgs args, ILogListener logListener)` gets executed at the end of the request.
+
+```
+Begin GET /swagger/         <---- start of the request
+                            <---- ShouldLog(BeginRequestArgs args)
+                            <---- (if false, return;)
+
+
+_logger.Debug("step 1");    <---- ShouldLog(LogMessage logMessage)
+                            <---- (if false, skip;)
+
+_logger.Debug("step 2");    <---- ShouldLog(LogMessage logMessage)
+                            <---- (if false, skip;)
+
+...
+_logger.Debug("step n");    <---- ShouldLog(LogMessage logMessage)
+
+
+
+
+END 200 OK GET /swagger/    <---- end of the request
+                            <---- ShouldLog(FlushLogArgs args)
+                            <---- (if false, do not save the logs)
+```
+
 
 ## Example
+
+Developers can extend this class and apply custom rules for a log listener.
 
 ```csharp
 public class MyLogListenerParser : LogListenerParser

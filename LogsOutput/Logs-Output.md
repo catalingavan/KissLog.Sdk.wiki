@@ -1,10 +1,6 @@
-KissLog saves the logs by using log listeners.
+KissLog saves the logs by using [ILogListener](ILogListener) listeners.
 
-Log listeners are registered at Application startup, using `KissLogConfiguration.Listeners` container.
-
-An application can use any number of log listeners.
-
-Example of registering log listeners:
+Listeners are registered at application startup using the `KissLogConfiguration.Listeners` container.
 
 ```csharp
 protected void Application_Start()
@@ -15,23 +11,39 @@ protected void Application_Start()
         ConfigurationManager.AppSettings["KissLog.ApplicationId"])
     ));
 
-    // local text file listener
-    KissLogConfiguration.Listeners.Add(new LocalTextFileListener(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Logs"))
-    {
-        FlushTrigger = FlushTrigger.OnFlush
-    });
+    // NLog listener -> send all the KissLog logs to NLog targets
+    KissLogConfiguration.Listeners.Add(new NLogTargetListener());
 }
 ```
 
 ## How it works
 
-KissLog notifies the log listeners on three events:
+KissLog listeners are triggered automatically on three separate events:
 
-1. At the beggining of the HTTP request
+1. At the beggining of the HTTP request, using **OnBeginRequest(HttpRequest httpRequest)**
 
-2. Each time a log message is created
+2. Each time a log message is created, using **OnMessage(LogMessage message)**
 
-3. At the end of the HTTP request
+3. At the end of the HTTP request, using **OnFlush(FlushLogArgs args)**
+
+```
+Begin GET /swagger/
+                            <---- OnBeginRequest(HttpRequest httpRequest)
+
+
+
+_logger.Debug("step 1");    <---- OnMessage(LogMessage message)
+
+_logger.Debug("step 2");    <---- OnMessage(LogMessage message)
+
+...
+_logger.Debug("step n");    <---- OnMessage(LogMessage message)
+
+
+
+END 200 OK GET /swagger/
+                            <---- OnFlush(FlushLogArgs args)
+```
 
 ## Built-in log listeners
 
@@ -51,6 +63,12 @@ protected void Application_Start()
 }
 ```
 
+### [NLogTargetListener](NLogTargetListener)
+
+This listener saves the KissLog logs to all the NLog targets defined in NLog.config.
+
+This is useful when you want to use both KissLog and NLog in the same application.
+
 ### [LocalTextFileListener](LocalTextFileListener)
 
 This listener saves the logs to local text files.
@@ -65,12 +83,6 @@ protected void Application_Start()
 }
 ```
 
-### [NLogTargetListener](NLogTargetListener)
-
-This listener saves the logs to the NLog targets defined in NLog.config.
-
-This is useful when you want to use both KissLog.net and NLog targets in the same application.
-
 ```csharp
 protected void Application_Start()
 {
@@ -80,7 +92,7 @@ protected void Application_Start()
 
 ## Creating custom listeners
 
-Custom log listeners can be created by implementing the [ILogListener](ILogListener) interface.
+Custom listeners can be created by implementing the [ILogListener](ILogListener) interface.
 
 ```csharp
 public interface ILogListener
@@ -100,15 +112,15 @@ public interface ILogListener
 }
 ```
 
-The persistance logic can be implemented by any of these three events.
+The persistance logic can be implemented by any of the three events: **OnBeginRequest**, **OnMessage** and **OnFlush**.
 
-For example, a **TextLogListener** can write the logs as soon as they get created, by using the `void OnMessage(LogMessage message)` event.
+For example, a TextLogListener can write the logs as soon as they get created, by using the `OnMessage(LogMessage message)` event.
 
-An **SqlLogListener** can write the logs only at the end of the HTTP request, by using the `void OnFlush(FlushLogArgs args)`, therefore reducing the database overhead.
+And, to reduce the database overhead, an SqlLogListener can write the logs at the end of the HTTP request, by using the `OnFlush(FlushLogArgs args)` event.
 
-### Custom example
+### Custom listener example
 
-Below we created a custom log listener which writes the logs to the `Debug` console.
+Below we have a custom listener which writes the logs to the `Debug` console.
 
 ```csharp
 public class DebugOutputListener : ILogListener
@@ -140,7 +152,7 @@ public class DebugOutputListener : ILogListener
 }
 ```
 
-Registering the custom log listener:
+Registering the custom listener:
 
 ```csharp
 protected void Application_Start()
@@ -155,7 +167,5 @@ Please check the custom [MongoDbListener](Custom-MongoDbListener) for a more com
 
 Related references
 
-- [KissLogApiListener](KissLogApiListener) - saves the logs to KissLog.net cloud / on-premises
-- [LocalTextFileListener](LocalTextFileListener) - saves the logs on local text files
-- [Custom output](Custom-output) - create custom log listeners
 - [ILogListener](ILogListener) - component used by KissLog to save the logs
+- [ILogger](ILogger) - the component used to write log messages

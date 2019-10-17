@@ -14,27 +14,61 @@ namespace KissLog
 }
 ```
 
-**ILogListener** represents the component used by KissLog to save the logs.
+ILogListener represents the component used by KissLog to save the logs.
 
-All the KissLog listeners are implementing this interface.
+ILogListener methods are triggered automatically on three separate events:
 
-## Methods
+* OnBeginRequest([HttpRequest](HttpRequest) httpRequest)
 
-### void OnBeginRequest(HttpRequest httpRequest, ILogger logger)
+* OnMessage(LogMessage message)
 
-This method is triggered at the beggining of the HTTP request.
+* OnFlush([FlushLogArgs](FlushLogArgs) args)
 
-[HttpRequest](HttpRequest) argument contains all the HTTP request properties, including: DateTime, Url, QueryString, FormData etc.
+Events example for a web application (.NET Core, AspNet MVC, AspNet WebApi):
 
-### void OnMessage(LogMessage message, ILogger logger)
+```
+Begin GET /swagger/
+                            <---- OnBeginRequest(HttpRequest httpRequest)
 
-This method is triggered each time a log message is created.
 
-### void OnFlush(FlushLogArgs args, ILogger logger)
 
-This method is triggered at the end of the HTTP request.
+_logger.Debug("step 1");    <---- OnMessage(LogMessage message)
 
-[FlushLogArgs](FlushLogArgs) argument contains all the information captured by KissLog, including: Request, Response, log messages
+_logger.Debug("step 2");    <---- OnMessage(LogMessage message)
+
+...
+_logger.Debug("step n");    <---- OnMessage(LogMessage message)
+
+
+
+END 200 OK GET /swagger/
+                            <---- OnFlush(FlushLogArgs args)
+```
+
+Events example for a Console applicatation:
+
+```csharp
+private static void Foo()
+{
+    ILogger logger = new Logger(url: "Foo");
+                                        <---- OnBeginRequest(HttpRequest httpRequest)
+
+
+    try
+    {
+        logger.Info("Foo started");     <---- OnMessage(LogMessage message)
+    }
+    catch(Exception ex)
+    {
+        logger.Error(ex);               <---- OnMessage(LogMessage message)
+        throw;
+    }
+    finally
+    {
+        Logger.NotifyListeners(logger);
+    }                                   <---- OnFlush(FlushLogArgs args)
+}
+```
 
 ## Properties
 
@@ -68,11 +102,11 @@ protected void Application_Start()
 }
 ```
 
-### LogListenerParser Parser
+### [LogListenerParser](LogListenerParser) Parser
 
-This property allows for more configuration when registering the log listeners.
+This property allows for more configuration when subscribing to log events.
 
-For example, you can extend the default `LogListenerParser` to ignore the **OK "/api/healthCheck"** requests.
+For example, you can extend the default [LogListenerParser](LogListenerParser) to ignore the **OK "/api/healthCheck"** requests.
 
 ```csharp
 public class MyLogListenerParser : LogListenerParser

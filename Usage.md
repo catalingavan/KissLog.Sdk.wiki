@@ -13,26 +13,33 @@ public void Foo(string productId, double price)
 }
 ```
 
-## Acquire logger instance
+## Create instance
 
-```csharp
-public void Foo()
-{
-    ILogger logger = Logger.Factory.Get([string categoryName = "Default"]);
-}
-```
+### For Web applications (.NET Core, AspNet MVC, AspNet WebApi)
 
-## Log files
+Use `Logger.Factory.Get()` factory method to receive an instance of the [ILogger](ILogger).
 
-ILogger exposes methods which allows developers to save raw data as files.
+Calling this method multiple times reuturns the same instance of [ILogger](ILogger).
 
 ```csharp
 public void Foo()
 {
     ILogger logger = Logger.Factory.Get();
+}
+```
 
-    string path = @"C:\Files\Invoice-16-11-2017.pdf";
-    logger.LogFile(path, "Invoice.pdf");
+### For Windows / Console applications
+
+Create and flush the logger manually.
+
+```csharp
+static void Main(string[] args)
+{
+    ILogger logger = new Logger(url: "Main");
+
+    // execute Main
+
+    Logger.NotifyListeners(logger);
 }
 ```
 
@@ -40,7 +47,7 @@ public void Foo()
 
 [ILogListener](ILogListener) represents the component used by KissLog to save the logs.
 
-An application can use any number of log listeners.
+Listeners are registered at application startup using the `KissLogConfiguration.Listeners` container.
 
 ```csharp
 protected void Application_Start()
@@ -51,15 +58,14 @@ protected void Application_Start()
         ConfigurationManager.AppSettings["KissLog.ApplicationId"])
     ));
 
-    // local text file listener
-    KissLogConfiguration.Listeners.Add(new LocalTextFileListener(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Logs"))
-    {
-        FlushTrigger = FlushTrigger.OnFlush
-    });
+    // NLog listener -> send all the KissLog logs to NLog targets
+    KissLogConfiguration.Listeners.Add(new NLogTargetListener());
 }
 ```
 
-### Configuration
+KissLog listeners are triggered automatically on three separate events: **OnBeginRequest**, **OnMessage** and **OnFlush**.
+
+## Configuration
 
 Additional configuration options ara available using the [KissLogConfiguration.Options](Configuration) options.
 
@@ -88,10 +94,23 @@ protected void Application_Start()
 }
 ```
 
+## Log files
+
+[ILogger](ILogger) exposes methods which allows developers to save raw data as files.
+
+```csharp
+public void Foo()
+{
+    ILogger logger = Logger.Factory.Get();
+
+    string path = @"C:\Files\Invoice-16-11-2017.pdf";
+    logger.LogFile(path, "Invoice.pdf");
+}
+```
+
 ---
 
 Related references
 
-- [Configuration](Configuration) - KissLog configuration
-* [Logs output](Logs-Output) - saving the logs
-* [ILogger](ILogger) - the component used to write log messages
+* [Logs output](Logs-Output) - how KissLog is saving the logs
+* [Configuration](Configuration) - KissLog configuration
