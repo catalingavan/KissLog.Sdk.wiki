@@ -1,4 +1,4 @@
-These steps describe how to install and configure KissLog for a .NET Core Console Application ([sample app](https://github.com/KissLog-net/KissLog.Sdk/tree/master/testApps/ConsoleApp_NetCore)).
+These steps describe how to install and configure KissLog for a .NET Core Console application ([sample app](https://github.com/KissLog-net/KissLog.Sdk/tree/master/testApps/ConsoleApp_NetCore)).
 
 By following the install instructions, you will:
 
@@ -93,9 +93,9 @@ namespace ConsoleApp_NetCore
 
 ## Write logs
 
-Because KissLog extends .NET Core logging framework, logs can be written using ``Microsoft.Extensions.Logging.ILogger<>`` interface.
+Logs can be written using ``Microsoft.Extensions.Logging.ILogger<>`` interface.
 
-At the end of the method execution, call ``Logger.NotifyListeners()``, which will persist the captured logs to the registered listeners.
+Call ``Logger.NotifyListeners()`` at the end of the method execution to flush the logs to all the registered listeners.
 
 ```csharp
 namespace ConsoleApp_NetCore

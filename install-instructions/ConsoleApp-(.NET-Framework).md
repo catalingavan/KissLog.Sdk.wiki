@@ -25,8 +25,8 @@ namespace ConsoleApp_NetFramework
     {
         static void Main(string[] args)
         {
-            // create a "global" logger and update Logger.Factory.Get() to return this instance
-            Logger.SetFactory(new KissLog.LoggerFactory(new Logger(url: "ConsoleApp/Main")));
+            // create a "global" logger and update Logger.Factory.Get() to always return this instance
+            Logger.SetFactory(new LoggerFactory(new Logger(url: "ConsoleApp/Main")));
 
             ConfigureKissLog();
 
@@ -64,9 +64,9 @@ namespace ConsoleApp_NetFramework
 
 Logs can be written using ``KissLog.IKLogger`` interface.
 
-Use ``Logger.Factory.Get()`` to receive the logger instance, which, in this case, is programmed to return the "global" logger created at the begining of the method (line 8).
+Use ``Logger.Factory.Get()`` to receive the logger instance, which, in this case will always return the "global" logger created at the begining of the method (line 8).
 
-Call ``Logger.NotifyListeners()`` ath the end of the method execution, which will flush the logs to all the registered listeners.
+Call ``Logger.NotifyListeners()`` at the end of the method execution to flush the logs to all the registered listeners.
 
 ```csharp
 namespace ConsoleApp_NetCore
