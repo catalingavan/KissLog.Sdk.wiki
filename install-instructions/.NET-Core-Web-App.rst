@@ -2,10 +2,11 @@ These steps describe how to install and configure KissLog for a .NET Core Web Ap
 
 1. Install NuGet Package
 
-.. code-block:: none
+```
     :caption: Package Manager Console
 
     PM> Install-Package KissLog.AspNetCore
+```
 
 2. Update **Startup.cs**
 
