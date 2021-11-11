@@ -1,14 +1,15 @@
 These steps describe how to install and configure KissLog for a .NET Core Console Application ([sample app](https://github.com/KissLog-net/KissLog.Sdk/tree/master/testApps/ConsoleApp_NetCore)).
 
 By following the install instructions, you will:
- - register KissLog as ``Microsoft.Extensions.Logging.ILogger<>`` adapter
- - register ``LocalTextFileListener`` listener which will save the captured data to ``logs`` folder
+
+- register KissLog as ``Microsoft.Extensions.Logging.ILogger<>`` adapter
+- register ``LocalTextFileListener`` listener which will save the captured data to ``logs`` folder
 
 ## Instructions
 
 1. Install NuGet Package
 
-```
+```text
 PM> Install-Package KissLog.AspNetCore
 ```
 
@@ -26,7 +27,7 @@ namespace ConsoleApp_NetCore
     {
         static void Main(string[] args)
         {
-            // create a "global" Logger and update Logger.Factory.Get() to return this instance
+            // create a "global" Logger instance and set Logger.Factory to return it
             Logger.SetFactory(new KissLog.LoggerFactory(new Logger(url: "ConsoleApp/Main")));
 
             ConfigureKissLog();
@@ -104,7 +105,6 @@ namespace ConsoleApp_NetCore
     {
         static void Main(string[] args)
         {
-            // create a "global" Logger and update Logger.Factory.Get() to return this instance
             Logger.SetFactory(new KissLog.LoggerFactory(new Logger(url: "ConsoleApp/Main")));
 
             // [...]
