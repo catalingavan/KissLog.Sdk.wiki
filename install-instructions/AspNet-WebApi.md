@@ -1,0 +1,128 @@
+These steps describe how to install and configure KissLog for a ASP.NET WebApi application ([sample app](https://github.com/KissLog-net/KissLog.Sdk/tree/master/testApps/AspNet.WebApi)).
+
+By following the install instructions, you will:
+ - configure KissLog to capture and log all the unhandled exceptions
+ - register ``LocalTextFileListener`` listener which will save the captured data to ``logs`` folder
+
+## Instructions
+
+1. Install NuGet Package
+
+```
+PM> Install-Package KissLog.AspNet.WebApi
+```
+
+2. Update **Global.asax**
+
+```csharp
+using KissLog;
+using KissLog.AspNet.Mvc;
+using KissLog.AspNet.Web;
+using KissLog.Listeners.FileListener;
+
+namespace AspNet.WebApi
+{
+    public class WebApiApplication : System.Web.HttpApplication
+    {
+        protected void Application_Start()
+        {
+            GlobalConfiguration.Configure(WebApiConfig.Register);
+
+            ConfigureKissLog();
+        }
+
+        protected void Application_Error(object sender, EventArgs e)
+        {
+            Exception exception = Server.GetLastError();
+            if (exception != null)
+            {
+                var logger = Logger.Factory.Get();
+                logger.Error(exception);
+
+                if (logger.AutoFlush() == false)
+                {
+                    Logger.NotifyListeners(logger);
+                }
+            }
+        }
+
+        private void ConfigureKissLog()
+        {
+            KissLogConfiguration.Listeners
+                .Add(new LocalTextFileListener("logs", FlushTrigger.OnFlush));
+        }
+
+        // Register HttpModule
+        public static KissLogHttpModule KissLogHttpModule = new KissLogHttpModule();
+
+        public override void Init()
+        {
+            base.Init();
+
+            KissLogHttpModule.Init(this);
+        }
+    }
+}
+```
+
+3. Update **WebApiConfig.cs**
+
+```csharp
+using KissLog.AspNet.WebApi;
+using System.Web.Http;
+using System.Web.Http.ExceptionHandling;
+
+namespace AspNet.WebApi
+{
+    public static class WebApiConfig
+    {
+        public static void Register(HttpConfiguration config)
+        {
+            // Add KissLog Exception logger
+            config.Services.Replace(typeof(IExceptionLogger), new KissLogExceptionLogger());
+
+            // Add KissLog exception filter
+            config.Filters.Add(new KissLogWebApiExceptionFilterAttribute());
+
+            // Web API routes
+            config.MapHttpAttributeRoutes();
+
+            config.Routes.MapHttpRoute(
+                name: "DefaultApi",
+                routeTemplate: "api/{controller}/{id}",
+                defaults: new { id = RouteParameter.Optional }
+            );
+        }
+    }
+}
+```
+
+## Write logs
+
+Logs can be written using ``KissLog.IKLogger`` interface.
+
+To receive the logger instance, use ``Logger.Factory.Get()`` factory method.
+
+```csharp
+using KissLog;
+using System.Web.Http;
+
+namespace AspNet.WebApi.Controllers
+{
+    public class ValuesController : Controller
+    {
+        private readonly IKLogger _logger;
+        public ValuesController()
+        {
+            _logger = Logger.Factory.Get();
+        }
+
+        public IEnumerable<string> Get()
+        {
+            _logger.Trace("Trace message");
+
+            return new string[] { "value1", "value2" };
+        }
+    }
+}
+```
