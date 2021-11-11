@@ -79,10 +79,6 @@ Logs can be written using ``KissLog.IKLogger`` interface.
 To receive the logger instance, use ``Logger.Factory.Get()`` factory method.
 
 ```csharp
-IKLogger logger = Logger.Factory.Get();
-```
-
-```csharp
 using KissLog;
 using System.Web.Mvc;
 
