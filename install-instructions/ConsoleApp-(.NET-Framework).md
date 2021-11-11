@@ -2,7 +2,7 @@ These steps describe how to install and configure KissLog for a .NET Framework C
 
 By following the install instructions, you will:
 
-- register KissLog as ``Microsoft.Extensions.Logging.ILogger<>`` adapter
+- create a logger instance and use it throughout the ``Main(string[] args)`` method execution
 - register ``LocalTextFileListener`` listener which will save the captured data to ``logs`` folder
 
 ## Instructions
@@ -64,7 +64,9 @@ namespace ConsoleApp_NetFramework
 
 Logs can be written using ``KissLog.IKLogger`` interface.
 
-Use ``Logger.Factory.Get()`` to receive the logger instance, which, in this case, is programmed to return the "global" logger created at the begining of the method.
+Use ``Logger.Factory.Get()`` to receive the logger instance, which, in this case, is programmed to return the "global" logger created at the begining of the method (line 8).
+
+Call ``Logger.NotifyListeners()`` ath the end of the method execution, which will flush the logs to all the registered listeners.
 
 ```csharp
 namespace ConsoleApp_NetCore

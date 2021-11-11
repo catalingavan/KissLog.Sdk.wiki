@@ -6,3 +6,4 @@
 - [ASP.NET MVC](ASP.NET-MVC)
 - [ASP.NET WebApi](ASP.NET-WebApi)
 - [Console App (.NET Core)](ConsoleApp-(.NET-Core))
+- [Console App (.NET Framework)](ConsoleApp-(.NET-Framework))
