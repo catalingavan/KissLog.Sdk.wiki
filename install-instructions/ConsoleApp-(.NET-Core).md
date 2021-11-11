@@ -27,7 +27,7 @@ namespace ConsoleApp_NetCore
     {
         static void Main(string[] args)
         {
-            // create a "global" Logger instance and set Logger.Factory to return it
+            // create a "global" logger and update Logger.Factory.Get() to return this instance
             Logger.SetFactory(new KissLog.LoggerFactory(new Logger(url: "ConsoleApp/Main")));
 
             ConfigureKissLog();
@@ -43,11 +43,10 @@ namespace ConsoleApp_NetCore
             ILogger logger = serviceProvider.GetService<ILogger<Program>>();
             
             logger.LogTrace("Trace log");
-            
-            StringBuilder sb = null;
 
             try
             {
+                StringBuilder sb = null;
                 sb.AppendLine("Will throw NullRef exception");
             }
             catch(Exception ex)
@@ -115,7 +114,6 @@ namespace ConsoleApp_NetCore
             logger.LogDebug("Debug log");
             logger.LogInformation("Information log");
             
-            // notify the listeners
             var loggers = Logger.Factory.GetAll();
             Logger.NotifyListeners(loggers);
         }
