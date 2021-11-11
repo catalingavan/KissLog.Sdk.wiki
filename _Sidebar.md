@@ -2,5 +2,5 @@
 
 ## Install instructions
 
-- [.NET Core Web App](netcore-webApp)
+- [.NET Core Web App](.NET_Core_Web_App)
 
