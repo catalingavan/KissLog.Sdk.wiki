@@ -2,7 +2,7 @@ These steps describe how to install and configure KissLog for a ASP.NET MVC appl
 
 By following the install instructions, you will:
  - configure KissLog to capture and log all the unhandled exceptions
- - configure KissLog to capture all the HTTP properties (User-Agent, QueryString, FormData, Headers, Response StatusCode etc.)
+ - configure KissLog to capture all the HTTP properties (User-Agent, QueryString, FormData, Headers, StatusCode, etc.)
  - register ``LocalTextFileListener`` listener which will save the captured data to ``logs`` folder
 
 ## Instructions
