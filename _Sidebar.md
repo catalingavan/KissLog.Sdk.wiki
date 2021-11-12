@@ -10,4 +10,4 @@
 
 ## Using KissLog
 
-- [Creating loggers](Creating-loggers)
+- [Using the logger](Using-the-logger)
