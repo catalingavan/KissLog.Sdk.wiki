@@ -1,4 +1,4 @@
-## [KissLog-net wiki](Home)
+## [Home](Home)
 
 ## Install instructions
 
@@ -7,3 +7,7 @@
 - [ASP.NET WebApi](ASP.NET-WebApi)
 - [Console App (.NET Core)](ConsoleApp-(.NET-Core))
 - [Console App (.NET Framework)](ConsoleApp-(.NET-Framework))
+
+## Using KissLog
+
+- [Creating loggers](Creating-loggers)
