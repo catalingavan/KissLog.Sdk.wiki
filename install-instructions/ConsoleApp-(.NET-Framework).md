@@ -2,8 +2,9 @@ These steps describe how to install and configure KissLog for a .NET Framework C
 
 By following the install instructions, you will:
 
-- create a logger instance and use it throughout the ``Main(string[] args)`` method execution
+- create a "main" logger instance and use it throughout the ``Main(string[] args)`` method execution
 - register ``LocalTextFileListener`` listener which will save the captured data to ``logs`` folder
+- flush the logs and notify the registered listeners
 
 ## Instructions
 
@@ -25,7 +26,7 @@ namespace ConsoleApp_NetFramework
     {
         static void Main(string[] args)
         {
-            // create a "global" logger and update Logger.Factory.Get() to always return this instance
+            // create a "main" logger and update Logger.Factory.Get() to always return this instance
             Logger.SetFactory(new LoggerFactory(new Logger(url: "ConsoleApp/Main")));
 
             ConfigureKissLog();
@@ -64,9 +65,9 @@ namespace ConsoleApp_NetFramework
 
 Logs can be written using ``KissLog.IKLogger`` interface.
 
-Use ``Logger.Factory.Get()`` to receive the logger instance, which, in this case will always return the "global" logger created at the begining of the method (line 8).
+Use ``Logger.Factory.Get()`` to receive the logger instance, which, in this case, will always return the "main" logger created at line 8.
 
-Call ``Logger.NotifyListeners()`` at the end of the method execution to flush the logs to all the registered listeners.
+Call ``Logger.NotifyListeners()`` at the end of the method execution to flush the logs and notify the registered listeners (line 20).
 
 ```csharp
 namespace ConsoleApp_NetCore
@@ -75,12 +76,12 @@ namespace ConsoleApp_NetCore
     {
         static void Main(string[] args)
         {
-            // "global" logger
+            // "main" logger
             Logger.SetFactory(new KissLog.LoggerFactory(new Logger(url: "ConsoleApp/Main")));
 
             // [...]
 
-            // returns the "global" logger
+            // returns the "main" logger
             IKLogger logger = Logger.Factory.Get();
             
             logger.LogTrace("Trace log");
