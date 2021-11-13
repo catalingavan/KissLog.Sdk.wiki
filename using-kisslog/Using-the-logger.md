@@ -107,3 +107,42 @@ namespace ConsoleApp_NetFramework
 ```
 
 *The example above will not save the logs to any location, because there are no listeners registered.*
+
+## Using ``Logger.NotifyListeners``
+
+When invoked, ``Logger.NotifyListeners`` will collect all the captured events from the provided loggers, and will notify the registered listeners.
+
+A logger can be used after the ``Logger.NotifyListeners`` has been used (though, it is recommended to use this method just before the end of the code execution).
+
+An example of using ``Logger.NotifyListeners()``:
+
+```csharp
+using KissLog;
+using System.Linq;
+
+namespace ConsoleApp_NetFramework
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            // register a text listener
+            KissLogConfiguration.Listeners
+                .Add(new LocalTextFileListener("logs", FlushTrigger.OnFlush));
+
+            Logger logger = new Logger();
+
+            logger.Trace("Trace log");
+            logger.Debug("Debug log");
+
+            // 2 messages
+            int count = logger.DataContainer.LogMessages.Count();
+
+            // listeners .OnFlush() is invoked
+            Logger.NotifyListeners(logger);
+
+            // 0 messages
+            count = logger.DataContainer.LogMessages.Count();
+    }
+}
+```
