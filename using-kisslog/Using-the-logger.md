@@ -41,17 +41,17 @@ Logger.NotifyListeners(logger);
 
 ``Logger.Factory`` is a static class which can be used to manage the creation of Logger instances.
 
-By default, ``Logger.Factory.Get()`` will create a new Logger instance for every invoke.
+By default, ``Logger.Factory.Get()`` will create a new Logger instance for every call.
 
 ```csharp
 // this is
 var logger = Logger.Factory.Get();
 
-// equivalent of this
+// equivalent to this
 var logger = new Logger();
 ```
 
-By updating ``Logger.Factory``, you can control which Logger instance to be returned by ``Logger.Factory.Get()`` method.
+By updating ``Logger.Factory``, you control which Logger instance is returned by ``Logger.Factory.Get()`` method.
 
 This is especially useful when you want to use the same Logger instance throughout the entire application execution (such as console applications).
 
@@ -61,8 +61,49 @@ var mainLogger = new Logger();
 // update the Logger.Factory and make it always return the "mainLogger" instance
 Logger.SetFactory(new LoggerFactory(mainLogger));
 
-// "logger" has the same instance of "mainLogger"
+// logger == mainLogger
 var logger = Logger.Factory.Get();
 ```
 
+A real use-case example of using ``Logger.SetFactory()``:
 
+```csharp
+using KissLog;
+using System.Linq;
+
+namespace ConsoleApp_NetFramework
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            // create a "main" Logger and make Logger.Factory always return this instance
+            Logger.SetFactory(new LoggerFactory(new Logger()));
+
+            var logger = Logger.Factory.Get();
+
+            logger.Trace("Preparing to calculate sum");
+
+            int result = Sum(10, 20);
+
+            // 2 messages
+            int count = logger.DataContainer.LogMessages.Count();
+
+            // flush the logger
+            Logger.NotifyListeners(logger);
+        }
+
+        static int Sum(int a, int b)
+        {
+            // will return the same logger instance created on line 11
+            var logger = Logger.Factory.Get();
+
+            logger.Debug($"a + b = {a + b}");
+
+            return a + b;
+        }
+    }
+}
+```
+
+*The example above will not save the logs to any location, because there are no listeners registered.*
