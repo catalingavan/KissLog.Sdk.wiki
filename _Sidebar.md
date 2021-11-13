@@ -11,3 +11,6 @@
 ## Using KissLog
 
 - [Using the logger](Using-the-logger)
+- [Saving the logs](Saving-the-logs)
+
+
