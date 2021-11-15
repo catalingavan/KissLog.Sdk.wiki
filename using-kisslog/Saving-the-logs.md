@@ -1,6 +1,6 @@
 KissLog saves the logs using log listeners.
 
-Log listeners are services implementing ``ILogListener`` interface, and they are responsible of persisting the log events to an output location, such as a file or a database storage.
+Log listeners are services implementing ``ILogListener`` interface, and they are responsible for persisting the log events to an output location, such as a file or a database storage.
 
 Log listeners are registered at application startup using the ``KissLogConfiguration.Listeners`` configuration object.
 
@@ -22,7 +22,7 @@ static void Main(string[] args)
 
 ``ILogListener`` interface exposes three methods which are invoked automatically on different stages of the Logger usage.
 
-By implementing this interface, you can create custom persistence logic.
+By implementing this interface, you can create any custom persistence logic.
 
 ```csharp
 public interface ILogListener
@@ -56,7 +56,7 @@ static void Main(string[] args)
 
 The nullable ``Interceptor`` property can be used to control the output condition of the log listener.
 
-If not null, the interceptor is invoked before executing the log listener events. If the result is ``false``, the corresponding method is not invoked.
+If not null, the interceptor is invoked before executing the log listener events. If the result is ``false``, the corresponding method is not executed.
 
 Using an interceptor:
 

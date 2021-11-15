@@ -1,10 +1,12 @@
-A logger is a simple container which stores the created logs in memory.
+## Creating a logger
+
+A logger is a simple container which stores the created events in memory.
 
 To create a logger, simply initialize a new ``Logger`` instance.
 
 ```csharp
 var logger = new Logger();
-logger.Trace("Trace log");
+logger.Trace("We have a message");
 
 // 1 message
 int count = logger.DataContainer.LogMessages.Count();
@@ -39,9 +41,9 @@ Logger.NotifyListeners(logger);
 
 ## Using ``Logger.Factory``
 
-``Logger.Factory`` is a static class which can be used to manage the creation of Logger instances.
+``Logger.Factory`` is a static class which can be used to manage the creation of logger instances.
 
-By default, ``Logger.Factory.Get()`` will create a new Logger instance for every call.
+By default, ``Logger.Factory.Get()`` will create a new logger instance for every call.
 
 ```csharp
 // this is
@@ -51,18 +53,18 @@ var logger = Logger.Factory.Get();
 var logger = new Logger();
 ```
 
-By updating ``Logger.Factory``, you control which Logger instance is returned by ``Logger.Factory.Get()`` method.
+By updating ``Logger.Factory`` you can control which logger instance is returned by ``Logger.Factory.Get()`` method.
 
-This is especially useful when you want to use the same Logger instance throughout the entire application execution (such as console applications).
+This is especially useful when you want to use the same logger throughout the entire application execution (such as console applications).
 
 ```csharp
-var mainLogger = new Logger();
+// update the Logger.Factory and make it always return the same Logger instance
+Logger.SetFactory(new LoggerFactory(new Logger()));
 
-// update the Logger.Factory and make it always return the "mainLogger" instance
-Logger.SetFactory(new LoggerFactory(mainLogger));
+var logger1 = Logger.Factory.Get();
+var logger2 = Logger.Factory.Get();
 
-// logger == mainLogger
-var logger = Logger.Factory.Get();
+// logger1 == logger2
 ```
 
 A real use-case example of using ``Logger.SetFactory()``:
@@ -77,7 +79,6 @@ namespace ConsoleApp_NetFramework
     {
         static void Main(string[] args)
         {
-            // create a "main" Logger and make Logger.Factory always return this instance
             Logger.SetFactory(new LoggerFactory(new Logger()));
 
             var logger = Logger.Factory.Get();
@@ -95,7 +96,7 @@ namespace ConsoleApp_NetFramework
 
         static int Sum(int a, int b)
         {
-            // will return the same logger instance created on line 11
+            // will return the same logger instance created on line 10 and used on line 12
             var logger = Logger.Factory.Get();
 
             logger.Debug($"a + b = {a + b}");
@@ -110,7 +111,7 @@ namespace ConsoleApp_NetFramework
 
 ## Using ``Logger.NotifyListeners``
 
-When invoked, ``Logger.NotifyListeners`` will collect all the captured events from the provided loggers, and will notify the registered listeners.
+When invoked, ``Logger.NotifyListeners`` will collect all the captured events from the provided loggers and will notify the registered listeners.
 
 A logger can be used after the ``Logger.NotifyListeners`` has been used (though, it is recommended to use this method just before the end of the code execution).
 
