@@ -12,5 +12,5 @@
 
 - [Using the logger](Using-the-logger)
 - [Saving the logs](Saving-the-logs)
-
+- [Configuration](Configuration)
 

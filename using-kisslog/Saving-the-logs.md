@@ -58,7 +58,7 @@ The nullable ``Interceptor`` property can be used to control the output conditio
 
 If not null, the interceptor is invoked before executing the log listener events. If the result is ``false``, the corresponding method is not executed.
 
-Using an interceptor:
+An example of a custom interceptor which filters the log messages by the specified verbosity level:
 
 ```csharp
 static void Main(string[] args)
@@ -70,10 +70,6 @@ static void Main(string[] args)
         });
 }
 ```
-
-**Example 1:**
-
-A custom interceptor which filters the log messages by their verbosity level.
 
 ```csharp
 public class LogLevelInterceptor : ILogListenerInterceptor

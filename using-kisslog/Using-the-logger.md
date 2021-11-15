@@ -107,11 +107,11 @@ namespace ConsoleApp_NetFramework
 }
 ```
 
-*The example above will not save the logs to any location, because there are no listeners registered.*
+*The example above will not save the logs to any location because there are no listeners registered.*
 
 ## Using ``Logger.NotifyListeners``
 
-When invoked, ``Logger.NotifyListeners`` will collect all the captured events from the provided loggers and will notify the registered listeners.
+When invoked, ``Logger.NotifyListeners`` will collect all the captured events from the provided loggers and will execute _OnFlush()_ method for the registered listeners.
 
 A logger can be used after the ``Logger.NotifyListeners`` has been used (though, it is recommended to use this method just before the end of the code execution).
 
@@ -139,11 +139,23 @@ namespace ConsoleApp_NetFramework
             // 2 messages
             int count = logger.DataContainer.LogMessages.Count();
 
-            // listeners .OnFlush() is invoked
+            // listeners.OnFlush() is invoked
             Logger.NotifyListeners(logger);
-
-            // 0 messages
-            count = logger.DataContainer.LogMessages.Count();
     }
 }
+```
+
+After notifying the listeners, the loggers reset their logs contaier.
+
+```csharp
+var logger = new Logger();
+logger.Trace("Trace log");
+
+// 1 message
+int count = logger.DataContainer.LogMessages.Count();
+
+Logger.NotifyListeners(logger);
+
+// 0 messages
+count = logger.DataContainer.LogMessages.Count();
 ```
