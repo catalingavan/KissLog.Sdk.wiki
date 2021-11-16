@@ -13,4 +13,5 @@
 - [Using the logger](Using-the-logger)
 - [Saving the logs](Saving-the-logs)
 - [Configuration](Configuration)
+- [KissLog for Web apps](KissLog-for-Web-applications)
 
