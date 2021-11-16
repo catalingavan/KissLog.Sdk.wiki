@@ -192,7 +192,7 @@ KissLogConfiguration.Options
 
 ## Configuration example
 
-A real use-case example of using ``AppendExceptionDetails`` handler.
+A real use-case example of using ``AppendExceptionDetails`` handler:
 
 ```csharp
 using KissLog;
@@ -229,6 +229,7 @@ namespace ConsoleApp_NetFramework
             catch (Exception ex)
             {
                 logger.Error(ex);
+                throw;
             }
             finally
             {
