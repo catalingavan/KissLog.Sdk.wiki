@@ -5,7 +5,6 @@ By following the install instructions, you will:
 - create a "main" logger instance and use it throughout the ``Main(string[] args)`` method execution
 - register KissLog as ``Microsoft.Extensions.Logging.ILogger<>`` adapter
 - register ``LocalTextFileListener`` listener which will save the captured data to ``logs`` folder
-- flush the logs and notify the registered listeners
 
 ## Instructions
 
@@ -97,7 +96,7 @@ namespace ConsoleApp_NetCore
 
 Logs can be written using ``Microsoft.Extensions.Logging.ILogger<>`` interface.
 
-Call ``Logger.NotifyListeners()`` at the end of the method execution to flush the logs and notify the registered listeners (line 19).
+We call ``Logger.NotifyListeners`` which will execute _OnFlush()_ method for the registered listeners.
 
 ```csharp
 namespace ConsoleApp_NetCore

@@ -4,7 +4,6 @@ By following the install instructions, you will:
 
 - create a "main" logger instance and use it throughout the ``Main(string[] args)`` method execution
 - register ``LocalTextFileListener`` listener which will save the captured data to ``logs`` folder
-- flush the logs and notify the registered listeners
 
 ## Instructions
 
@@ -65,9 +64,9 @@ namespace ConsoleApp_NetFramework
 
 Logs can be written using ``KissLog.IKLogger`` interface.
 
-Use ``Logger.Factory.Get()`` to receive the logger instance, which, in this case, will always return the "main" logger created at line 8.
+Use ``Logger.Factory.Get()`` to receive the "main" logger instance created at the beginning of the _Main()_ method.
 
-Call ``Logger.NotifyListeners()`` at the end of the method execution to flush the logs and notify the registered listeners (line 20).
+We call ``Logger.NotifyListeners`` which will execute _OnFlush()_ method for the registered listeners.
 
 ```csharp
 namespace ConsoleApp_NetCore
