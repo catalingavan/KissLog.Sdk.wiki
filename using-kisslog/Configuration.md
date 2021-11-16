@@ -13,6 +13,8 @@ KissLogConfiguration.Options
 
 ![AppendExceptionDetails](images/AppendExceptionDetails.png)
 
+_Full working example can be found [below](#Configuration-example)._
+
 ## Configuration options
 
 - [AppendExceptionDetails](#AppendExceptionDetails)
