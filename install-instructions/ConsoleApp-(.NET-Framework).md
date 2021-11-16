@@ -63,33 +63,26 @@ namespace ConsoleApp_NetFramework
 
 ## Write logs
 
-Logs can be written using ``KissLog.IKLogger`` interface.
-
 Use ``Logger.Factory.Get()`` to receive the "main" logger instance created at the beginning of the _Main()_ method.
 
 We call ``Logger.NotifyListeners`` which will execute _OnFlush()_ method for the registered listeners.
 
 ```csharp
-namespace ConsoleApp_NetCore
+namespace ConsoleApp_NetFramework
 {
     class Program
     {
         static void Main(string[] args)
         {
-            // "main" logger
             Logger.SetFactory(new KissLog.LoggerFactory(new Logger(url: "ConsoleApp/Main")));
 
             // [...]
 
-            // returns the "main" logger
-            IKLogger logger = Logger.Factory.Get();
+            var logger = Logger.Factory.Get();
             
-            logger.LogTrace("Trace log");
-            logger.LogDebug("Debug log");
-            logger.LogInformation("Information log");
+            logger.Trace("Hey there!");
             
-            var loggers = Logger.Factory.GetAll();
-            Logger.NotifyListeners(loggers);
+            Logger.NotifyListeners(logger);
         }
     }
 }

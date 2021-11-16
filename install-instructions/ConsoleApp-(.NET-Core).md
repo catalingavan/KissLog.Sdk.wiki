@@ -47,8 +47,8 @@ namespace ConsoleApp_NetCore
 
             try
             {
-                StringBuilder sb = null;
-                sb.AppendLine("Will throw NullRef exception");
+                string value = null;
+                Console.Write($"value.length = {value.Length}");
             }
             catch(Exception ex)
             {
@@ -106,7 +106,6 @@ namespace ConsoleApp_NetCore
     {
         static void Main(string[] args)
         {
-            // "main" logger
             Logger.SetFactory(new KissLog.LoggerFactory(new Logger(url: "ConsoleApp/Main")));
 
             // [...]
