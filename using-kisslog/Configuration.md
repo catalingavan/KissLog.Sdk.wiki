@@ -239,4 +239,4 @@ namespace ConsoleApp_NetFramework
 }
 ```
 
-    ![AppendExceptionDetails](../images/AppendExceptionDetails.png)
+![AppendExceptionDetails](../images/AppendExceptionDetails.png)
