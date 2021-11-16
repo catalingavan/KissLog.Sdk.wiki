@@ -18,6 +18,7 @@ PM> Install-Package KissLog
 ```csharp
 using KissLog;
 using KissLog.Listeners.FileListener;
+using System;
 
 namespace ConsoleApp_NetFramework
 {
@@ -30,24 +31,24 @@ namespace ConsoleApp_NetFramework
 
             ConfigureKissLog();
 
-            IKLogger logger = Logger.Factory.Get();
-            
-            logger.Trace("Trace log");
+            var logger = Logger.Factory.Get();
+
+            logger.Trace("Hey there!");
 
             try
             {
-                StringBuilder sb = null;
-                sb.AppendLine("Will throw NullRef exception");
+                string value = null;
+                Console.Write($"value.length = {value.Length}");
             }
-            catch(Exception ex)
+            catch (Exception ex)
             {
                 logger.Error(ex);
+                throw;
             }
             finally
             {
                 // notify the listeners
-                var loggers = Logger.Factory.GetAll();
-                Logger.NotifyListeners(loggers);
+                Logger.NotifyListeners(logger);
             }
         }
 

@@ -43,7 +43,7 @@ namespace ConsoleApp_NetCore
 
             ILogger logger = serviceProvider.GetService<ILogger<Program>>();
             
-            logger.LogTrace("Trace log");
+            logger.LogTrace("Hey there!");
 
             try
             {
@@ -53,6 +53,7 @@ namespace ConsoleApp_NetCore
             catch(Exception ex)
             {
                 logger.LogError(ex, "Unexpected exception");
+                throw;
             }
             finally
             {
@@ -112,9 +113,7 @@ namespace ConsoleApp_NetCore
 
             ILogger logger = serviceProvider.GetService<ILogger<Program>>();
             
-            logger.LogTrace("Trace log");
-            logger.LogDebug("Debug log");
-            logger.LogInformation("Information log");
+            logger.LogTrace("Hey there!");
             
             var loggers = Logger.Factory.GetAll();
             Logger.NotifyListeners(loggers);
