@@ -2,14 +2,16 @@ KissLog supports various configuration options using the ``KissLogConfiguration.
 
 ```csharp
 KissLogConfiguration.Options
-    .ShouldLogRequestCookie((OptionsArgs.LogListenerCookieArgs args) =>
+    .AppendExceptionDetails((Exception ex) =>
     {
-        if (args.CookieName.StartsWith(".AspNetCore.Antiforgery"))
-            return false;
+        if (ex is DivideByZeroException zeroDivisionEx)
+            return ">>> Should check if the denominator is zero before dividing";
 
-        return true;
+        return null;
     });
 ```
+
+![AppendExceptionDetails](images/AppendExceptionDetails.png)
 
 ## Configuration options
 
