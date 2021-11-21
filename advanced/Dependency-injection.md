@@ -50,7 +50,7 @@ namespace ConsoleApp_NetFramework
 
 ## Web applications
 
-For web applications, the logger is managed automatically by KissLog and can be resolved using ``Logger.Factory.Get()``.
+For web applications, the logger is created automatically by KissLog and can be resolved using ``Logger.Factory.Get()``.
 
 ```csharp
 using KissLog;
