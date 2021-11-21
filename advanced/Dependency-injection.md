@@ -18,6 +18,8 @@ For this reason, it is important to use the same logger instance throughout the 
 
 For console applications, you inject the logger using ``Logger.SetFactory()`` and you resolve it using ``Logger.Factory.Get()``.
 
+Do not use an IoC container to inject the logger as this might not work as expected.
+
 ```csharp
 using KissLog;
 
@@ -86,8 +88,6 @@ For this reason, there is no need to inject the logger, as this is automatically
 Logs are written using ``Microsoft.Extensions.Logging.ILogger<>`` interface.
 
 ## Using an IoC container
-
-For console applications, do not use IoC containers to inject the ``Logger``, as this might not work as expected.
 
 For web applications, IoC containers can be used to resolve at runtime the call to ``Logger.Factory.Get()``.
 
