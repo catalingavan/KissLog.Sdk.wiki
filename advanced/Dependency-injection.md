@@ -79,7 +79,7 @@ namespace AspNet.Mvc.Controllers
 
 ## .NET Core
 
-For .NET Core ([web apps](/.NET-Core-Web-App) and [console apps](/ConsoleApp-(.NET-Core))), KissLog is configured to be used as ``Microsoft.Extensions.Logging.ILogger<>`` adapter.
+For .NET Core ([web apps](.NET-Core-Web-App) and [console apps](ConsoleApp-(.NET-Core))), KissLog is configured to be used as ``Microsoft.Extensions.Logging.ILogger<>`` adapter.
 
 For this reason, there is no need to inject the logger, as this is automatically handled by .NET Core.
 
