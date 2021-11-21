@@ -12,6 +12,10 @@
 
 - [Using the logger](Using-the-logger)
 - [Saving the logs](Saving-the-logs)
-- [Configuration](Configuration)
 - [KissLog for Web applications](KissLog-for-Web-applications)
+- [Configuration](Configuration)
+
+## A bit more advanced
+
+- [Dependency injection](Dependency-injection)
 

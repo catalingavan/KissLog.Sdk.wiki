@@ -19,7 +19,7 @@ Logger is flushed automatically at the end of the http request, hence there is n
 
 ## Http properties
 
-For every request, KissLog captures all the available http properties and makes them available via ``logger.DataContainer.HttpProperties`` container.
+For every request, KissLog captures all the available http properties and saves them to ``logger.DataContainer.HttpProperties`` container.
 
 ```csharp
 public class HomeController : Controller
@@ -31,12 +31,17 @@ public class HomeController : Controller
         // "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/96.0.4664.45 Safari/537.36"
         string userAgent = logger.DataContainer.HttpProperties.Request.UserAgent;
 
+        // "63.69.127.254"
+        string remoteAddress = logger.DataContainer.HttpProperties.Request.RemoteAddress;
+
         return View();
     }
 }
 ```
 
-When notifying the listeners _OnFlush()_ method, the collected http properties are passed to ``FlushLogArgs.HttpProperties`` object.
+### ``FlushLogArgs.HttpProperties``
+
+All the collected http properties are passed to registered log listeners.
 
 ```csharp
 public class MongoDbListener : ILogListener
@@ -54,7 +59,7 @@ public class MongoDbListener : ILogListener
 }
 ```
 
-An example of the ``logger.DataContainer.HttpProperties`` values:
+An example of all the ``HttpProperties`` values:
 
 ```json
 {
