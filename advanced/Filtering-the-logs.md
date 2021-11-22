@@ -4,7 +4,7 @@ It is just before the persistance step where you can filter the events, at the `
 
 Different listeners can apply different filtering rules before saving the logs.
 
-## ``ILogListener.Interceptor``
+## Using ``ILogListener.Interceptor``
 
 The nullable ``ILogListener.Interceptor`` property can be used to control the output condition of a log listener.
 

@@ -19,7 +19,7 @@ Logger is flushed automatically at the end of the http request, hence there is n
 
 ## Http properties
 
-For every request, KissLog captures all the available http properties and saves them to ``logger.DataContainer.HttpProperties`` container.
+For every request, KissLog captures all the http properties and saves them to ``logger.DataContainer.HttpProperties`` container.
 
 ```csharp
 public class HomeController : Controller
