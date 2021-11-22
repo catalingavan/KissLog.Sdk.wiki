@@ -18,5 +18,6 @@
 ## A bit more advanced
 
 - [Logger lifecycle](Logger-lifecycle)
+- [Filtering the logs](Filtering-the-logs)
 
 
