@@ -1,8 +1,8 @@
-If you have a web application which regulary executes a repetitive request, such as ``/api/healthcheck``, logging this event every time can be redundant, or it can pollute the logs output location (such as a text file).
+If a web application regularly executes a repetitive request, such as ``/api/healthcheck``, logging the event for every occurrence can be redundant, or it can pollute the logs output location (such as a text file).
 
-In this example we will create a custom ``MyCustomInterceptor`` which will ignore all the 200 OK ``/api/healthcheck`` requests.
+In this example you will create a custom ``HealthCheckInterceptor`` which is configured to ignore all the 200 OK ``/api/healthcheck`` requests.
 
-Because our logic depends on the Response.StatusCode, we will hook to the ``bool ShouldLog(FlushLogArgs args)`` event, which is executed at the end of the http request.
+Because the logic depends on the Response.StatusCode, the interceptor binds to the ``bool ShouldLog(FlushLogArgs args)`` event, which is executed at the end of the http request.
 
 ```csharp
 using KissLog;
@@ -10,7 +10,7 @@ using KissLog.Http;
 
 namespace MyApplication
 {
-    public class MyCustomInterceptor : ILogListenerInterceptor
+    public class HealthCheckInterceptor : ILogListenerInterceptor
     {
         public bool ShouldLog(FlushLogArgs args, ILogListener listener)
         {
@@ -36,7 +36,7 @@ namespace MyApplication
 }
 ```
 
-Use the custom interceptor when registering the log listener:
+Using the custom interceptor:
 
 ```csharp
 private static void ConfigureKissLog()
@@ -45,7 +45,7 @@ private static void ConfigureKissLog()
         .Add(new RequestLogsApiListener(new Application("KissLog.OrganizationId", "KissLog.ApplicationId"))
         {
             ApiUrl = "https://api.kisslog.net",
-            Interceptor = new MyCustomInterceptor()
+            Interceptor = new HealthCheckInterceptor()
         });
 }
 ```
