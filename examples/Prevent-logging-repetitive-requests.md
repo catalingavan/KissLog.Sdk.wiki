@@ -36,7 +36,7 @@ namespace MyApplication
 }
 ```
 
-Specify the custom interceptor when registering the log listener:
+Use the custom interceptor when registering the log listener:
 
 ```csharp
 private static void ConfigureKissLog()
