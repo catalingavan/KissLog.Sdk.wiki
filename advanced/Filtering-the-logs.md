@@ -2,9 +2,11 @@ KissLog saves all the events in memory, regardless of the verbosity level.
 
 It is just before the persistance step where you can filter the events, at the ``ILogListener`` level.
 
+Different listeners can apply different filtering rules before saving the logs.
+
 ## ``ILogListener.Interceptor``
 
-The nullable ``ILogListener.Interceptor`` property can be used to control the output condition of the log listener.
+The nullable ``ILogListener.Interceptor`` property can be used to control the output condition of a log listener.
 
 If not null, the interceptor is invoked before executing the log listener events. If the result is ``false``, the corresponding method is not executed (the event won't be persisted).
 
