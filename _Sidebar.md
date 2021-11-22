@@ -17,5 +17,6 @@
 
 ## A bit more advanced
 
-- [Dependency injection](Dependency-injection)
+- [Logger lifecycle](Logger-lifecycle)
+
 
