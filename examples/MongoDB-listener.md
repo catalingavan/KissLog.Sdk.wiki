@@ -161,4 +161,4 @@ namespace MongoDbListenerExample.MongoDbListener
 }
 ```
 
-![MongoDB listener](images/MongoDbListener-output.png)
+![MongoDB listener](images/MongoDBListener-output.png)
