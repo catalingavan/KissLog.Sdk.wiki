@@ -20,4 +20,6 @@
 - [Logger lifecycle](Logger-lifecycle)
 - [Filtering the logs](Filtering-the-logs)
 
+## Examples
+- [Prevent logging repetitive requests](Prevent-logging-repetitive-requests)
 
