@@ -1,11 +1,3 @@
-> **Contents**
-> 
-> - [Logger lifetime](#Logger-lifetime)
-> - [Console applications](#Console-applications)
-> - [Web applications](#Web-applications)
-> - [.NET Core](#Net-Core)
-> - [Using an IoC container](#Using-an-IoC-container)
-
 ## Logger lifetime
 
 Logger has a scoped lifetime.
@@ -34,28 +26,8 @@ namespace ConsoleApp_NetFramework
             var logger = Logger.Factory.Get();
             logger.Trace("Hey, I am the same logger created on line 10");
 
-            try
-            {
-                Divide(100, 0);
-            }
-            catch(Exception ex)
-            {
-                logger.Error(ex);
-                throw;
-            }
-            finally
-            {
-                Logger.NotifyListeners(logger);
-            }
-        }
-
-        static int Divide(int a, int b)
-        {
-            // resolve the logger
-            var logger = Logger.Factory.Get();
-            logger.Debug($"Preparing to divide {a} to {b}");
-
-            return a / b;
+            // flush the logger
+            Logger.NotifyListeners(logger);
         }
     }
 }
@@ -63,7 +35,7 @@ namespace ConsoleApp_NetFramework
 
 ## Web applications
 
-For web applications, the logger is managed automatically by KissLog and shared throughout the entire http request.
+For web applications, the logger is created automatically by KissLog and shared throughout the entire http request.
 
 Logger can be resolved using ``Logger.Factory.Get()``.
 
@@ -85,7 +57,6 @@ namespace AspNet.Mvc.Controllers
         public ActionResult Index()
         {
             _logger.Debug("Hey, I am a web application");
-
             return View();
         }
     }
