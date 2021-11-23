@@ -1,4 +1,6 @@
-These steps describe how to install and configure KissLog for a .NET Framework Console application ([sample app](https://github.com/KissLog-net/KissLog.Sdk/tree/master/testApps/ConsoleApp_NetFramework)).
+These steps describe how to install and configure KissLog for a .NET Framework Console application.
+
+A full working example can be found [here](https://github.com/KissLog-net/KissLog.Sdk/tree/master/testApps/ConsoleApp_NetFramework).
 
 By following the install instructions, you will:
 

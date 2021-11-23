@@ -1,4 +1,6 @@
-These steps describe how to install and configure KissLog for a ASP.NET WebApi application ([sample app](https://github.com/KissLog-net/KissLog.Sdk/tree/master/testApps/AspNet.WebApi)).
+These steps describe how to install and configure KissLog for a ASP.NET WebApi application.
+
+A full working example can be found [here](https://github.com/KissLog-net/KissLog.Sdk/tree/master/testApps/AspNet.WebApi).
 
 By following the install instructions, you will:
 

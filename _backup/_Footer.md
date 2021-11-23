@@ -1,1 +1,0 @@
-[KissLog.net](https://kisslog.net)

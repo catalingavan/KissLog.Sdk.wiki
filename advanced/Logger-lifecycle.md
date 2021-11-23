@@ -35,7 +35,7 @@ namespace ConsoleApp_NetFramework
 
 ## Web applications
 
-For web applications, the logger is created automatically by KissLog and shared throughout the entire http request.
+For web applications the logger is created automatically by KissLog and shared throughout the entire http request.
 
 Logger can be resolved using ``Logger.Factory.Get()``.
 

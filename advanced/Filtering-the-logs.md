@@ -1,6 +1,6 @@
-KissLog saves all the events in memory, regardless of the verbosity level.
+KissLog saves all the events in memory regardless of the verbosity level.
 
-It is just before the persistance step where you can filter the events, at the ``ILogListener`` level.
+It is just before the persistance step where KissLog filters the events, at the listeners level.
 
 Different listeners can apply different filtering rules before saving the logs.
 
@@ -52,3 +52,4 @@ public class LogLevelInterceptor : ILogListenerInterceptor
 }
 ```
 
+_Another custom interceptor example can be found [here](Prevent-logging-repetitive-requests)._
