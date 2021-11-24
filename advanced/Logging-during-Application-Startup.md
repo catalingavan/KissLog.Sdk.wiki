@@ -59,6 +59,8 @@ namespace AspNetCore_WebApp
 
 The same concept can be followed for other scenarios.
 
+In the example below you will save **Global.asax** events to a local text file using ``LocalTextFileListener``.
+
 ```csharp
 using KissLog;
 using KissLog.Listeners.FileListener;
