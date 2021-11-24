@@ -2,7 +2,7 @@ In some scenarios you need to log messages during the application startup, prior
 
 This can be achieved by invoking a listener programmatically.
 
-In the example below you will save startup events to a local text file using ``LocalTextFileListener``.
+In the example below you will save **Startup.cs** events to a local text file using ``LocalTextFileListener``.
 
 ```csharp
 using KissLog;
@@ -56,3 +56,49 @@ namespace AspNetCore_WebApp
 ```
 
 ![Application Startup logs](images/Application-Startup-logs.png)
+
+The same concept can be followed for other scenarios.
+
+```csharp
+using KissLog;
+using KissLog.Listeners.FileListener;
+using System;
+
+namespace AspNet.Mvc
+{
+    public class MvcApplication : System.Web.HttpApplication
+    {
+        protected void Application_Start()
+        {
+            AreaRegistration.RegisterAllAreas();
+            RouteConfig.RegisterRoutes(RouteTable.Routes);
+
+            Logger logger = new Logger(url: "Application_Start");
+            try
+            {
+                logger.Debug("Executing an important startup code");
+
+                int value = 0;
+                int result = 100 / value;    // will throw DivideByZeroException
+            }
+            catch (Exception ex)
+            {
+                logger.Error(ex);
+                throw;
+            }
+            finally
+            {
+                FlushLogArgs flushLogArgs = FlushLogArgsFactory.Create(new[] { logger });
+
+                // programmatically invoke LocalTextFileListener
+                var listener = new LocalTextFileListener("logs", FlushTrigger.OnFlush);
+                listener.OnFlush(flushLogArgs);
+            }
+        }
+
+        // [ ... ]
+    }
+}
+```
+
+![ASP.NET MVC Startup logs](images/AspNetMvc-Startup-logs.png)
