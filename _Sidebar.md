@@ -19,7 +19,7 @@
 
 - [Logger lifecycle](Logger-lifecycle)
 - [Filtering the logs](Filtering-the-logs)
-- [Logging on Startup code](Logging-on-Startup-code)
+- [Logging-during-Application-Startup](Logging-during-Application-Startup)
 
 ## Examples
 - [Prevent logging repetitive requests](Prevent-logging-repetitive-requests)
