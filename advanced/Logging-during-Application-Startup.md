@@ -2,7 +2,7 @@ In some scenarios you need to log messages during the application startup, prior
 
 This can be achieved by invoking a listener programmatically.
 
-In the example below you will save the Application Startup events to a local text file using ``LocalTextFileListener``.
+In the example below you will save startup events to a local text file using ``LocalTextFileListener``.
 
 ```csharp
 using KissLog;
