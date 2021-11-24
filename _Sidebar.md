@@ -19,9 +19,9 @@
 
 - [Logger lifecycle](Logger-lifecycle)
 - [Filtering the logs](Filtering-the-logs)
-- [Logging-during-Application-Startup](Logging-during-Application-Startup)
+- [Logging during Application Startup](Logging-during-Application-Startup)
 
 ## Examples
+
 - [Prevent logging repetitive requests](Prevent-logging-repetitive-requests)
 - [MongoDB listener](MongoDB-listener)
-
