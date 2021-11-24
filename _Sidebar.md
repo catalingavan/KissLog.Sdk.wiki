@@ -25,3 +25,4 @@
 
 - [Prevent logging repetitive requests](Prevent-logging-repetitive-requests)
 - [MongoDB listener](MongoDB-listener)
+- [Entity Framework validation](Entity-Framework-validation)
