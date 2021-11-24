@@ -10,6 +10,8 @@ For console applications it is important to use the same logger instance through
 
 You inject the logger using ``Logger.SetFactory()`` and you resolve it using ``Logger.Factory.Get()``.
 
+Logger is flushed at the end of the code execution by calling ``Logger.NotifyListeners(logger)``.
+
 ```csharp
 using KissLog;
 
@@ -38,6 +40,8 @@ namespace ConsoleApp_NetFramework
 For web applications the logger is created automatically by KissLog and shared throughout the entire http request.
 
 Logger can be resolved using ``Logger.Factory.Get()``.
+
+Logger is flushed automatically at the end of the http request, hence there is no need to call ``Logger.NotifyListeners()``.
 
 ```csharp
 using KissLog;
