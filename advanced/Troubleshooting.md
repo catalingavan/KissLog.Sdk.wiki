@@ -21,7 +21,6 @@ Try to use the api key values directly and not read them from the configuration 
 ```csharp
 private static void ConfigureKissLog()
 {
-    // read the values from 
     string organizationId = "87a5d367-96b2-4a8a-927a-0988625e2b3d";
     string applicationId = "cb5b9a65-74d0-4cc8-8566-32e4a9f8e63f";
     string apiUrl = "https://api.kisslog.net";
