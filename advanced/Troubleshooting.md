@@ -1,4 +1,4 @@
-When KissLog behaves unexpectedly, in most of the cases there is a misalignment with the configuration steps.
+When KissLog behaves unexpectedly, it's possible that there is a misalignment with the configuration steps.
 
 Please double check the install instructions and make sure you haven't missed any step.
 
