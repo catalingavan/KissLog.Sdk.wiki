@@ -78,6 +78,7 @@ namespace ConsoleApp_NetFramework
 
             Foo();
             
+            // flush the logger
             Logger.NotifyListeners(logger);
         }
 
