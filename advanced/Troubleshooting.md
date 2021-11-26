@@ -1,8 +1,8 @@
-When KissLog behaves unexpectedly, in most of the cases there is a misalignment with the configuration.
+When KissLog behaves unexpectedly, in most of the cases there is a misalignment with the configuration steps.
 
-Depending on the behavior, there are several troubleshooting steps that you can follow.
+Please double check the install instructions and make sure you haven't missed any step.
 
-As a first step, read the KissLog internal logs, as they might contain useful information such as configuration warnings or HTTP exceptions.
+In addition, read the KissLog internal logs, as they might contain useful information such as configuration warnings or HTTP exceptions.
 
 ```csharp
 KissLogConfiguration.InternalLog = (string message) =>
@@ -10,6 +10,8 @@ KissLogConfiguration.InternalLog = (string message) =>
     Debug.WriteLine(message);
 };
 ```
+
+Depending on the behavior, there are several troubleshooting steps that you can follow.
 
 ## 1. "No data received" on kisslog.net 
 
@@ -47,7 +49,45 @@ private static void ConfigureKissLog()
 }
 ```
 
-d) Check the network access to "https://api.kisslog.net".
+d) Check the network access to "https://api.kisslog.net". Open the URL in a browser - you should receive a "Running" 200 OK response.
 
 If none of the steps above work, please [create a ticket](https://github.com/KissLog-net/KissLog.Sdk/issues).
 
+## 2. Some logs are missing
+
+This misbehavior is mostly common for Console applications.
+
+When writing logs, make sure that you always use the same logger instance throughout the entire code execution.
+
+Use ``Logger.SetFactory()`` to inject the logger and ``Logger.Factory.Get()`` to resolve it:
+
+```csharp
+using KissLog;
+
+namespace ConsoleApp_NetFramework
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            // inject the logger
+            Logger.SetFactory(new LoggerFactory(new Logger()));
+
+            // resolve the logger
+            var logger = Logger.Factory.Get();
+
+            Foo();
+            
+            Logger.NotifyListeners(logger);
+        }
+
+        static void Foo()
+        {
+            // resolve the logger
+            var logger = Logger.Factory.Get();
+
+            // [...]
+        }
+    }
+}
+```
