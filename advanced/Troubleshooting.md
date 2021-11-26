@@ -2,7 +2,7 @@ When KissLog behaves unexpectedly, in most of the cases there is a misalignment 
 
 Depending on the behavior, there are several troubleshooting steps that you can follow.
 
-As a first step, you should read the KissLog internal logs, as they might contain useful information, such as validation or HTTP errors.
+As a first step you should read the KissLog internal logs, as they might contain useful information such as validation or HTTP errors.
 
 ```csharp
 KissLogConfiguration.InternalLog = (string message) =>
@@ -39,9 +39,9 @@ Are you using a Console application? If yes, make sure you set the ``UseAsync`` 
 private static void ConfigureKissLog()
 {
     KissLogConfiguration.Listeners
-        .Add(new RequestLogsApiListener(new Application(organizationId, applicationId))
+        .Add(new RequestLogsApiListener(new Application("87a5d367-96b2-4a8a-927a-0988625e2b3d", "cb5b9a65-74d0-4cc8-8566-32e4a9f8e63f"))
         {
-            ApiUrl = apiUrl,
+            ApiUrl = "https://api.kisslog.net",
             UseAsync = false
         });
 }
