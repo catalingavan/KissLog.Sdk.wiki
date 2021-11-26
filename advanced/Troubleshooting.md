@@ -57,7 +57,7 @@ If none of the steps above work, please [create a ticket](https://github.com/Kis
 
 This misbehavior is mostly common for Console applications and it normally happens when you write the logs using different logger instances.
 
-When writing logs, make sure that you always use the same logger instance throughout the entire code execution.
+To solve this, make sure that you always use the same logger instance throughout the entire code execution.
 
 Use ``Logger.SetFactory()`` to inject the logger and ``Logger.Factory.Get()`` to resolve it:
 
