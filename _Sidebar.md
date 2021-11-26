@@ -20,6 +20,7 @@
 - [Logger lifecycle](Logger-lifecycle)
 - [Filtering the logs](Filtering-the-logs)
 - [Logging during Application Startup](Logging-during-Application-Startup)
+- [Troubleshooting](Troubleshooting)
 
 ## Examples
 
