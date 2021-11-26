@@ -2,7 +2,7 @@ When KissLog behaves unexpectedly, in most of the cases there is a misalignment 
 
 Depending on the behavior, there are several troubleshooting steps that you can follow.
 
-As a first step you should read the KissLog internal logs, as they might contain useful information such as validation or HTTP errors.
+As a first step, read the KissLog internal logs, as they might contain useful information such as configuration warnings or HTTP exceptions.
 
 ```csharp
 KissLogConfiguration.InternalLog = (string message) =>
@@ -13,9 +13,9 @@ KissLogConfiguration.InternalLog = (string message) =>
 
 ## 1. "No data received" on kisslog.net 
 
-Make sure the ``RequestLogsApiListener`` listener is registered. If necessary, use a breakpoint.
+a) Make sure the ``RequestLogsApiListener`` listener is registered. If necessary, use a breakpoint.
 
-Try to use the api key values directly and not read them from the configuration file. 
+b) Use the api key values directly instead of reading them from the configuration file (appsettings.json / web.config). 
 
 ```csharp
 private static void ConfigureKissLog()
@@ -33,7 +33,7 @@ private static void ConfigureKissLog()
 ```
 ![kisslog.net api keys](images/kisslog-ApiKeys.png)
 
-Are you using a Console application? If yes, make sure you set the ``UseAsync`` property to ``false``.
+c) Are you using a Console application? If yes, make sure you set the ``UseAsync`` property to ``false``.
 
 ```csharp
 private static void ConfigureKissLog()
@@ -46,4 +46,8 @@ private static void ConfigureKissLog()
         });
 }
 ```
+
+d) Check the network access to "https://api.kisslog.net".
+
+If none of the steps above work, please [create a ticket](https://github.com/KissLog-net/KissLog.Sdk/issues).
 
