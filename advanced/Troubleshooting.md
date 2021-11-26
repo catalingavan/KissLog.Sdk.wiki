@@ -1,8 +1,8 @@
-When KissLog behaves unexpectedly, it's possible that there is a misalignment with the configuration steps.
+When KissLog behaves unexpectedly, it is possible that there is a misalignment with the configuration.
 
-Please double check the install instructions and make sure you haven't missed any step.
+In general, double check the install instructions and make sure you haven't missed any step. You can also compare your code with the existing [test applications](https://github.com/KissLog-net/KissLog.Sdk/tree/master/testApps).
 
-In addition, read the KissLog internal logs, as they might contain useful information such as configuration warnings or HTTP exceptions.
+In addition, inspect the KissLog internal logs, as they might contain useful information such as configuration warnings or HTTP exceptions.
 
 ```csharp
 KissLogConfiguration.InternalLog = (string message) =>
@@ -55,7 +55,7 @@ If none of the steps above work, please [create a ticket](https://github.com/Kis
 
 ## 2. Some logs are missing
 
-This misbehavior is mostly common for Console applications.
+This misbehavior is mostly common for Console applications and it normally happens when you write the logs using different logger instances.
 
 When writing logs, make sure that you always use the same logger instance throughout the entire code execution.
 
@@ -92,3 +92,6 @@ namespace ConsoleApp_NetFramework
     }
 }
 ```
+
+If you have any other issues, or the troubleshooting steps did not help, please [create a ticket](https://github.com/KissLog-net/KissLog.Sdk/issues).
+
