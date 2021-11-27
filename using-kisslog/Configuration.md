@@ -13,7 +13,7 @@ KissLogConfiguration.Options
 
 ![AppendExceptionDetails](images/AppendExceptionDetails.png)
 
-_Full working example can be found [below](#Configuration-example)._
+_An example of using ``AppendExceptionDetails`` to log Entity Framework validation exceptions can be found [here](Entity-Framework-validation)._
 
 ## Configuration options
 
