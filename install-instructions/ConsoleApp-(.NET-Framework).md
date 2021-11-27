@@ -44,8 +44,8 @@ namespace ConsoleApp_NetFramework
             }
             catch (Exception ex)
             {
+                Console.WriteLine(ex);
                 logger.Error(ex);
-                throw;
             }
             finally
             {

@@ -23,6 +23,7 @@ using KissLog;
 using KissLog.AspNetCore;
 using KissLog.Formatters;
 using KissLog.Listeners.FileListener;
+using System;
 
 namespace ConsoleApp_NetCore
 {
@@ -54,8 +55,8 @@ namespace ConsoleApp_NetCore
             }
             catch(Exception ex)
             {
+                Console.WriteLine(ex);
                 logger.LogError(ex, "Unexpected exception");
-                throw;
             }
             finally
             {
