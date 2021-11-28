@@ -1,6 +1,6 @@
 KissLog saves all the events in memory regardless of the verbosity level.
 
-It is just before the persistance step where KissLog filters the events, at the listeners level.
+It is just before the persistence step where KissLog filters the events, at the listeners level.
 
 Different listeners can apply different filtering rules before saving the logs.
 
