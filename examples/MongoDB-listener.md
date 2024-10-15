@@ -1,7 +1,5 @@
 In this example you will create a custom ``ILogListener`` which saves the logs to MongoDB.
 
-A full working example can be found [here](https://github.com/KissLog-net/KissLog.Sdk/tree/master/testApps/examples/MongoDbListenerExample).
-
 To start, create a custom ``ILogListener`` which instantiates a lazy MongoDb database connection.
 
 ```csharp

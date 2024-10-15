@@ -1,6 +1,6 @@
 When KissLog behaves unexpectedly, it is possible that there is a misalignment with the configuration.
 
-In general, double check the install instructions and make sure you haven't missed any step. You can also compare your code with the existing [test applications](https://github.com/KissLog-net/KissLog.Sdk/tree/master/testApps).
+In general, double check the install instructions and make sure you haven't missed any step. You can also compare your code with the existing [example applications](https://github.com/catalingavan/logbee-integrations-examples/tree/main/KissLog).
 
 In addition, inspect the KissLog internal logs, as they might contain useful information such as configuration warnings or HTTP exceptions.
 

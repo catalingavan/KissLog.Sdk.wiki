@@ -42,7 +42,7 @@ Using the custom interceptor:
 private static void ConfigureKissLog()
 {
     KissLogConfiguration.Listeners
-        .Add(new RequestLogsApiListener(new Application("KissLog.OrganizationId", "KissLog.ApplicationId"))
+        .Add(new RequestLogsApiListener(new Application("_OrganizationId_", "_ApplicationId_"))
         {
             ApiUrl = "https://api.kisslog.net",
             Interceptor = new HealthCheckInterceptor()

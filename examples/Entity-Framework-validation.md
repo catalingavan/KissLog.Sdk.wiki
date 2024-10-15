@@ -2,8 +2,6 @@ When Entity Framework attempts to save an entity and the validation fails, ``db.
 
 You can use ``KissLogConfiguration.Options.AppendExceptionDetails`` handler to intercept the validation exception and log the validation errors.
 
-A full working example can be found [here](https://github.com/KissLog-net/KissLog.Sdk/tree/master/testApps/examples/EntityFrameworkValidationExample).
-
 ```csharp
 private static void ConfigureKissLog()
 {
