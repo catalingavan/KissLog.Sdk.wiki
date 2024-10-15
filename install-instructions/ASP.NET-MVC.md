@@ -1,12 +1,6 @@
 These steps describe how to install and configure KissLog for a ASP.NET MVC application.
 
-A full working example can be found [here](https://github.com/KissLog-net/KissLog.Sdk/tree/master/testApps/AspNet.Mvc).
-
-By following the install instructions, you will:
-
-- configure KissLog to capture and log all the unhandled exceptions
-- configure KissLog to capture all the HTTP properties (User-Agent, QueryString, FormData, Headers, StatusCode, etc.)
-- register ``LocalTextFileListener`` listener which will save the captured data to ``logs`` folder
+A full working example can be found [here](https://github.com/catalingavan/logbee-integrations-examples/tree/main/KissLog/KissLogExample.AspNet.Mvc).
 
 ## Instructions
 
@@ -22,20 +16,21 @@ PM> Install-Package KissLog.AspNet.Mvc
 using KissLog;
 using KissLog.AspNet.Mvc;
 using KissLog.AspNet.Web;
-using KissLog.Listeners.FileListener;
+using KissLog.CloudListeners.Auth;
+using KissLog.CloudListeners.RequestLogsListener;
+using System;
+using System.Web.Mvc;
+using System.Web.Routing;
 
-namespace AspNet.Mvc
+namespace KissLogExample.AspNet.Mvc
 {
     public class MvcApplication : System.Web.HttpApplication
     {
         protected void Application_Start()
         {
             AreaRegistration.RegisterAllAreas();
-            FilterConfig.RegisterGlobalFilters(GlobalFilters.Filters);
             RouteConfig.RegisterRoutes(RouteTable.Routes);
-            BundleConfig.RegisterBundles(BundleTable.Bundles);
 
-            // Add KissLog exception filter
             GlobalFilters.Filters.Add(new KissLogWebMvcExceptionFilterAttribute());
 
             ConfigureKissLog();
@@ -58,11 +53,15 @@ namespace AspNet.Mvc
 
         private void ConfigureKissLog()
         {
-            KissLogConfiguration.Listeners
-                .Add(new LocalTextFileListener("logs", FlushTrigger.OnFlush));
+            KissLogConfiguration.Listeners.Add(new RequestLogsApiListener(new Application(
+                "_OrganizationId_",     // Get from Application configuration page
+                "_ApplicationId_"
+            ))
+            {
+                ApiUrl = "https://api.logbee.net/"
+            });
         }
 
-        // Register HttpModule
         public static KissLogHttpModule KissLogHttpModule = new KissLogHttpModule();
 
         public override void Init()
@@ -85,9 +84,10 @@ For web applications, ``Logger.Factory.Get()`` will return the same logger insta
 
 ```csharp
 using KissLog;
-using System.Web.Mvc;
-
-namespace AspNet.Mvc.Controllers
+using System.Collections.Generic;
+using System.Web.Http;
+ 
+namespace MyApp.Mvc.Controllers
 {
     public class HomeController : Controller
     {
@@ -96,11 +96,11 @@ namespace AspNet.Mvc.Controllers
         {
             _logger = Logger.Factory.Get();
         }
-
+ 
         public ActionResult Index()
         {
-            _logger.Trace("Trace message");
-
+            _logger.Debug("Hello world from ASP.NET MVC!");
+ 
             return View();
         }
     }

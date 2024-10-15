@@ -2,11 +2,10 @@
 
 ## Install instructions
 
-- [.NET Core Web App](.NET-Core-Web-App)
+- [.NET Web App](dotnet-WebApp)
 - [ASP.NET MVC](ASP.NET-MVC)
 - [ASP.NET WebApi](ASP.NET-WebApi)
-- [Console App (.NET Core)](ConsoleApp-(.NET-Core))
-- [Console App (.NET Framework)](ConsoleApp-(.NET-Framework))
+- [Console App](dotnet-ConsoleApp)
 
 ## Using KissLog
 

@@ -20,11 +20,13 @@ PM> Install-Package KissLog.AspNet.WebApi
 
 ```csharp
 using KissLog;
-using KissLog.AspNet.Mvc;
 using KissLog.AspNet.Web;
-using KissLog.Listeners.FileListener;
+using KissLog.CloudListeners.Auth;
+using KissLog.CloudListeners.RequestLogsListener;
+using System;
+using System.Web.Http;
 
-namespace AspNet.WebApi
+namespace KissLogExample.AspNet.WebApi
 {
     public class WebApiApplication : System.Web.HttpApplication
     {
@@ -52,11 +54,15 @@ namespace AspNet.WebApi
 
         private void ConfigureKissLog()
         {
-            KissLogConfiguration.Listeners
-                .Add(new LocalTextFileListener("logs", FlushTrigger.OnFlush));
+            KissLogConfiguration.Listeners.Add(new RequestLogsApiListener(new Application(
+                "_OrganizationId_",     // Get from Application configuration page
+                "_ApplicationId_"
+            ))
+            {
+                ApiUrl = "https://api.logbee.net/"
+            });
         }
 
-        // Register HttpModule
         public static KissLogHttpModule KissLogHttpModule = new KissLogHttpModule();
 
         public override void Init()
@@ -75,22 +81,22 @@ namespace AspNet.WebApi
 using KissLog.AspNet.WebApi;
 using System.Web.Http;
 using System.Web.Http.ExceptionHandling;
-
-namespace AspNet.WebApi
+ 
+namespace MyApp.WebApi
 {
     public static class WebApiConfig
     {
         public static void Register(HttpConfiguration config)
         {
-            // Add KissLog Exception logger
+            // add KissLog Exception logger
             config.Services.Replace(typeof(IExceptionLogger), new KissLogExceptionLogger());
-
-            // Add KissLog exception filter
+ 
+            // add KissLog exception filter
             config.Filters.Add(new KissLogWebApiExceptionFilterAttribute());
-
+ 
             // Web API routes
             config.MapHttpAttributeRoutes();
-
+ 
             config.Routes.MapHttpRoute(
                 name: "DefaultApi",
                 routeTemplate: "api/{controller}/{id}",
@@ -111,22 +117,23 @@ For web applications, ``Logger.Factory.Get()`` will return the same logger insta
 
 ```csharp
 using KissLog;
+using System.Collections.Generic;
 using System.Web.Http;
-
-namespace AspNet.WebApi.Controllers
+ 
+namespace MyApp.WebApi.Controllers
 {
-    public class ValuesController : Controller
+    public class ValuesController : ApiController
     {
         private readonly IKLogger _logger;
         public ValuesController()
         {
             _logger = Logger.Factory.Get();
         }
-
-        public IEnumerable<string> Get()
+ 
+        // GET api/values
+        public IEnumerable Get()
         {
-            _logger.Trace("Trace message");
-
+            _logger.Debug("Hello world from ASP.NET WebApi!");
             return new string[] { "value1", "value2" };
         }
     }
