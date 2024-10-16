@@ -1,18 +1,28 @@
 # Change log
 
+## KissLog 5.3.1
+
+KissLog.AspNetCore 5.3.1 | KissLog.AspNet.Mvc 5.3.1 | KissLog.AspNet.WebApi 5.3.1 | KissLog.CloudListeners 5.3.1
+
+Release date: 16-10-2024
+
+https://github.com/catalingavan/KissLog.Sdk/releases/tag/v5.3.1
+
+Upgraded to `System.Text.Json 8.0.5` to address security vulnerabilities. For more details, see: https://github.com/advisories/GHSA-8g4q-xg66-9fp4.
+
 ## KissLog 5.3.0
 
 KissLog.AspNetCore 5.3.0 | KissLog.AspNet.Mvc 5.3.0 | KissLog.AspNet.WebApi 5.3.0 | KissLog.CloudListeners 5.3.0
 
 Release date: 12-08-2024
 
-https://github.com/KissLog-net/KissLog.Sdk/releases/tag/v5.3.0
+https://github.com/catalingavan/KissLog.Sdk/releases/tag/v5.3.0
 
 ### Improvements
 
 - Set the verbosity of internal logs (such as FileSizeTooLargeException) to Debug, as they were polluting the custom logs created by the application: https://github.com/catalingavan/KissLog.Sdk/blob/master/src/KissLog/LoggerData/FilesContainer.cs#L34
 
-- Internal handled errors (such as FileSizeTooLargeException) are now logged as lo
+- Internal handled errors (such as FileSizeTooLargeException) are now logged as debug message
 
 - Updated the default endpoint from https://api.kisslog.net to https://api.logbee.net
 
@@ -24,7 +34,7 @@ KissLog.AspNetCore 5.2.0 | KissLog.AspNet.Mvc 5.2.0 | KissLog.AspNet.WebApi 5.2.
 
 Release date: 03-04-2024
 
-https://github.com/KissLog-net/KissLog.Sdk/releases/tag/v5.2.0
+https://github.com/catalingavan/KissLog.Sdk/releases/tag/v5.2.0
 
 ### Improvements
 
@@ -44,11 +54,11 @@ KissLog.AspNetCore 5.1.2 | KissLog.AspNet.Mvc 5.1.2 | KissLog.AspNet.WebApi 5.1.
 
 Release date: 02-05-2022
 
-https://github.com/KissLog-net/KissLog.Sdk/releases/tag/5.1.2
+https://github.com/catalingavan/KissLog.Sdk/releases/tag/5.1.2
 
 ### Fixes
 
-- Logging same InnerException throws an error (https://github.com/KissLog-net/KissLog.Sdk/issues/60)
+- Logging same InnerException throws an error (https://github.com/catalingavan/KissLog.Sdk/issues/60)
 
 ## KissLog 5.1.1
 
@@ -56,11 +66,11 @@ KissLog.AspNetCore 5.1.1 | KissLog.AspNet.Mvc 5.1.1 | KissLog.AspNet.WebApi 5.1.
 
 Release date: 27-12-2021
 
-https://github.com/KissLog-net/KissLog.Sdk/releases/tag/5.1.1
+https://github.com/catalingavan/KissLog.Sdk/releases/tag/5.1.1
 
 ### Fixes
 
-- MachineName is null for ConsoleApps (https://github.com/KissLog-net/KissLog.Sdk/issues/56)
+- MachineName is null for ConsoleApps (https://github.com/catalingavan/KissLog.Sdk/issues/56)
 
 ## KissLog 5.1.0
 
@@ -68,11 +78,11 @@ KissLog.AspNetCore 5.1.0 | KissLog.AspNet.Mvc 5.1.0 | KissLog.AspNet.WebApi 5.1.
 
 Release date: 26-12-2021
 
-https://github.com/KissLog-net/KissLog.Sdk/releases/tag/5.1.0
+https://github.com/catalingavan/KissLog.Sdk/releases/tag/5.1.0
 
 ### Fixes
 
-- MirrorStreamDecorator: Cannot access a closed Stream (https://github.com/KissLog-net/KissLog.Sdk/issues/54)
+- MirrorStreamDecorator: Cannot access a closed Stream (https://github.com/catalingavan/KissLog.Sdk/issues/54)
 
 ## KissLog 5.0.0
 
@@ -80,7 +90,7 @@ KissLog.AspNetCore 5.0.0 | KissLog.AspNet.Mvc 5.0.0 | KissLog.AspNet.WebApi 5.0.
 
 Release date: 06-11-2021
 
-https://github.com/KissLog-net/KissLog.Sdk/releases/tag/5.0.0
+https://github.com/catalingavan/KissLog.Sdk/releases/tag/5.0.0
 
 ### Improvements
 
@@ -302,7 +312,7 @@ protected void Application_Start()
 
 ## KissLog 4.1.0
 
-https://github.com/KissLog-net/KissLog.Sdk/releases/tag/4.1.0
+https://github.com/catalingavan/KissLog.Sdk/releases/tag/4.1.0
 
 KissLog.AspNetCore 4.1.0 | KissLog.AspNet.Mvc 4.1.0 | KissLog.AspNet.WebApi 4.1.0 | KissLog.CloudListeners 4.1.0
 
@@ -544,7 +554,7 @@ KissLog.AspNetCore 2.5.1 | KissLog.AspNet.Mvc 3.5.1 | KissLog.AspNet.WebApi 3.5.
 
 Release date: 16-10-2019
 
-Fixes: https://github.com/KissLog-net/KissLog.Sdk/issues/19
+Fixes: https://github.com/catalingavan/KissLog.Sdk/issues/19
 
 ### Improvements
 
@@ -639,7 +649,7 @@ KissLog.AspNet.Mvc 3.4.1 | KissLog.AspNet.WebApi 3.4.1
 
 Release date: 26-09-2019
 
-Fixes: https://github.com/KissLog-net/KissLog.Sdk/issues/15
+Fixes: https://github.com/catalingavan/KissLog.Sdk/issues/15
 
 KissLog.AspNetCore is now compatible with **.NET Core 3.0**
 
